@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+
+# Secrets (CLAUDE.md: .env is gitignored, .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend
+node_modules/
+dist/
+frontend/screenshots/
+test-results/
+playwright-report/
