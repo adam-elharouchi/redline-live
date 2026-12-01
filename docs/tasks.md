@@ -8,17 +8,19 @@
 
 ## Budget summary
 
-| Session | Budget | Estimate | Status |
-|---|---|---|---|
-| Adam pre-work (before S3) | 0.75 | 1.65 | ⚠ +0.90 |
-| 3 · Tue | 4.0 | 4.25 | ⚠ +0.25 (U11 + tenq.py kept by Adam) |
-| 4 · Wed | 4.0 | 4.05 | ⚠ +0.05 |
-| Adam · Wed night | 1.5 | 1.60 | ⚠ +0.10 |
-| 5 · Thu | 4.0 | 4.45 | ⚠ +0.45 |
-| 6 · Fri | 4.0 | 4.35 | ⚠ +0.35 |
-| **Total** | **17.0** | **19.90** | **⚠ +2.9 h** |
+| Session | Budget | Estimate | Actual | Status |
+|---|---|---|---|---|
+| Adam pre-work (before S3) | 0.75 | 1.65 | not recorded (1.65 assumed) | ✅ done |
+| 3 · Tue | 4.0 | 4.25 | **2.5** | ✅ done, 1.75 h under its estimate |
+| 4 · Wed | 4.0 | 4.05 | | ⚠ +0.05 |
+| Adam · Wed night | 1.5 | 1.60 | | ⚠ +0.10 |
+| 5 · Thu | 4.0 | 4.45 | | ⚠ +0.45 |
+| 6 · Fri | 4.0 | 4.35 | | ⚠ +0.35 |
+| **Total** | **17.0** | | **18.60** (actuals + remaining estimates) | **⚠ +1.6 h** (was +2.9) |
 
-**Release valve:** ADR-0007's pre-authorized Thursday-night fallbacks (greedy 1:1, then single-level matching) save ~0.75 h in S5. The biggest single overrun is Adam's pre-work, mostly the 10 Item 1A labels (A5).
+**After Session 3 (2026-12-01):** Session 3 took 2.5 h against 4.25 estimated, which brings the plan from +2.9 h to **+1.6 h** over. Sessions 4–6 plus Wednesday night are still estimated at 14.45 h. **Release valve:** ADR-0007's pre-authorized Thursday-night fallbacks (greedy 1:1, then single-level matching) save ~0.75 h in S5; if U11/tenq.py-style extras need to go, they're already built, so nothing more is saved there.
+
+**Session 3 outcome:** checkpoint met. CI is green on `bdb9aa1`. The eval is at **10/10** once the CRL label (pasted 2026-12-01) is committed.
 
 ---
 
