@@ -30,7 +30,7 @@
 | A2 | ~~Ownership pass on every *(Claude-chosen, approved)* value~~ **Done 2026-12-01** | all | Accepted | 0.25 |
 | A3 | Apply the 3 design fixes from sessions.md: heartbeat refreshed between steps and before every EDGAR call (§4.4); `prepare_threshold=None` on every connection (§3); CRM decision (§1.3/§5.4) | §3, §4.4, §1.3 | All three written in DESIGN.md | 0.15 |
 | A4 | ~~Confirm CRM's 2026-02-25 form, or swap it~~ **Done 2026-12-01:** CRM's 2/25 filing was an 8-K (10-K on 3/02); CRM removed from the watchlist (now 13), ZETA replaces it in the fixtures. With §4.4 and §3.7 already written, A3 is done too | §1.3, §5.4 | Watchlist and fixture list agree | 0.1 |
-| A5 | Expected Item 1A text for 10 fixtures in `backend/tests/eval/labels.json`, plus the breakage each one shows | §5.4 | 10 entries; TOC trap, split heading, cross-reference and Item 1C end each covered at least once | 1.0 |
+| A5 | **Done 2026-12-01:** 10 labels in `labels/<TICKER>.txt` (10k–23k words each); cross_reference marked for ALKS, UHS, WBD, WTW. — Expected Item 1A text for 10 fixtures in `backend/tests/eval/labels.json`, plus the breakage each one shows | §5.4 | 10 entries; TOC trap, split heading, cross-reference and Item 1C end each covered at least once | 1.0 |
 
 ---
 
