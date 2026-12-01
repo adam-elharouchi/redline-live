@@ -5,6 +5,16 @@
 > **Drafting note:** drafted by Claude from the decisions Adam made during the 2026-11-30 design review. The remaining values (thresholds, N values, status texts, cut order) were then chosen by Claude and **approved by Adam on 2026-11-30**; they're marked *(Claude-chosen, approved)* so they're easy to revisit. Adam still rewrites every section in his own words before it counts as done (CLAUDE.md: "DESIGN.md written by Adam").
 >
 > `TODO(data)` marks the only open items: facts that need EDGAR or the fixture filings to answer. They become tasks in `docs/tasks.md`.
+>
+> **Superseded by ADR-0007 (accepted 2026-12-01).** Where this file and ADR-0007 disagree, ADR-0007 wins. Affected sections:
+> - §2.2–§2.4: detection is **A only**, with no C failover and no index-page path.
+> - §3.1 and §3.6: **no `edgar_rate_limit` table**; instead a thread-safe in-process 5 req/s limiter, one gunicorn process.
+> - §3.4, §4.1 and §4.6: no background `rules_version` recompute, and no READY → DIFFING transition; reprocessing is done by a CLI command.
+> - §2.6 and §5.3: the feed is **10-K only**. `parse/tenq.py` is still built, because Adam kept it for now.
+> - §6.4: MOVED notes are cut.
+> - §8.4: no `RECONNECTING…` text and no `: ping` keepalive.
+> - §10.5 and §12 row 11: replay is started from the **CLI only**, with no cooldown and no storage guard; it keeps the last 5 runs.
+> - §11.1 and §11.4: the test list follows ADR-0007, plus U11 and U5, which Adam kept. Playwright runs locally, not in CI.
 
 ---
 
@@ -34,7 +44,9 @@
 2. **Useful means:** the analyst sees **which risk disclosures changed within 20 minutes of a 10-K being accepted on EDGAR**, so they can act before the market prices the change in.
    - **Why 20 minutes** *(Claude-chosen, approved)*: 10-Ks often land late in the trading day or after the close, and the analyst needs the risk changes in hand before the evening news cycle and the next open. A tighter target would need sub-5-minute polling and paid always-on hosting (§10); 60 minutes would let news summaries reach the market first.
    - **What makes them stop using it:** a wrong tag that leads to an unnecessary, costly portfolio move. False information is the worst failure (this drives §6.3 and §7.4).
-3. **Watchlist (13 companies):** NVDA, GS, MELI, WTW, WBD, TRMB, AVY, UHS, CRL, ALKS, ZETA, OBK, DRVN.
+3. **Watchlist (12 companies):** NVDA, GS, MELI, WTW, TRMB, AVY, UHS, CRL, ALKS, ZETA, OBK, DRVN.
+   - **WBD removed (2026-12-01):** it isn't in the SEC's `company_tickers.json`, so the poller setup can't resolve it (§2.1).
+   - **Not every company filed on the replay day.** EDGAR shows **10 of the 12** filed a 10-K on 2026-02-25: NVDA, GS, MELI, WTW, TRMB, AVY, UHS, ALKS, ZETA and OBK. **CRL** filed 2026-02-18, and **DRVN** filed late, on 2026-05-19. Adam kept both for live monitoring (decision 2026-12-01); they just don't appear in the 2/25 replay.
    - **Why these:** every one filed a 10-K on **2026-02-25**, the replay day (§9), so the 60-second demo has several filings close together. Each also has a prior-year 10-K to diff against.
    - **CRM removed (2026-12-01):** Adam checked EDGAR. CRM's 2026-02-25 filing was an **8-K**; its 10-K came on 2026-03-02, so it isn't part of the replay day. ZETA replaces CRM in the fixture list (§5.4).
    - TODO(data): record each filing's **acceptance time** (from `acceptanceDateTime`) in the replay manifest, not only the date.
@@ -49,7 +61,7 @@
    - **C (failover):** the latest-filings Atom feed on `www.sec.gov`, filtered to watched CIKs and forms. Used only when A's host fails.
    - A 403 or 429 blocks both endpoints, so C is not a fix for rate blocks.
 3. **Requests and interval.**
-   - A sweeps every **15 min**: 13 requests, about 3 s at 5 req/s, about 830 requests/day over 16 EDGAR hours.
+   - A sweeps every **15 min**: 12 requests, about 3 s at 4.5 req/s, about 770 requests/day over 16 EDGAR hours.
    - Target budget: 15 min interval + scheduler/wake delay + processing ≤ 20 min, so **under 5 min of slack**. Accepted risk.
    - Each sweep starts on A. If **3 requests fail within one sweep**, that sweep switches to C.
 4. **Primary document.**
@@ -189,7 +201,7 @@ COMMIT;
    - Because the filing row is the job, a filing can never exist without its work.
 3. **Storage.**
    - Raw HTML lives in `documents`; extracted Item 1A text lives in `filings.item_1a_text`. Paragraphs aren't stored; they're recomputed from Item 1A with the same pure function.
-   - One raw 10-K ≈ 1–2 MB (TODO(data): measure GS, likely larger). 13 companies × 2 filings ≈ **26–52 MB** of 500 MB, plus 10-Qs and replay rows (§12 row 11).
+   - One raw 10-K ≈ 1–2 MB (TODO(data): measure GS, likely larger). 12 companies × 2 filings ≈ **24–48 MB** of 500 MB, plus 10-Qs and replay rows (§12 row 11).
 4. **Diffs are computed once and saved**, with a `rules_version`. When the severity rules change, the **worker** finds diffs whose version is older than current and recomputes them in the background (READY → DIFFING → READY, re-streamed).
 5. **Previous comparable filing.** The worker looks for the same company's previous filing of the same form. If it isn't stored, the worker fetches it on demand from EDGAR and stores it as a **BASELINE** row (no feed row, never claimed). If no previous filing exists on EDGAR, the filing still reaches READY with the reason `NO PRIOR 10-K` (or `NO PRIOR 10-Q`) *(Claude-chosen, approved)*.
 6. **Shared rate limiter.** Poller and worker both call EDGAR, so every request first claims a slot from `edgar_rate_limit` with an atomic `UPDATE` (slots 200 ms apart = 5 req/s across all processes). Accepted risk: if the database is down or paused, all EDGAR calls stop too.
@@ -278,8 +290,8 @@ RETURNING f.*;
    - `backend/tests/eval/labels.json` lists the fixtures (ticker, filing date, breakage notes) and points each one at a plain-text file in `backend/tests/eval/labels/<TICKER>.txt` holding the expected Item 1A text. Plain-text files avoid escaping thousands of quotes and newlines inside JSON. Accession numbers are filled in by `scripts/fetch_fixtures.py` in Session 3.
    - **Correct = ≥ 95% word overlap.** CI fails below 9/10.
    - Accepted risk: a passing extraction can still miss ~10 of ~200 paragraphs.
-   - **Fixtures** *(Claude-chosen, approved)*: the FY2025 10-Ks of NVDA, GS, ZETA, MELI, WTW, WBD, TRMB, AVY, UHS, ALKS (filed 2026-02-25; ZETA replaced CRM on 2026-12-01), each with its prior-year 10-K. Large, mid and small filers across six sectors, so heading styles vary.
-   - TODO(data): after opening each fixture, record which breakage it shows (TOC trap, split heading, cross-reference, Item 1C end). If a breakage has no fixture, swap in CRL, OBK or DRVN.
+   - **Fixtures** *(Claude-chosen, approved)*: the FY2025 10-Ks of NVDA, GS, ZETA, MELI, WTW, CRL, TRMB, AVY, UHS, ALKS, each with its prior-year 10-K. All were filed 2026-02-25 except CRL (2026-02-18); the eval doesn't depend on the filing day. ZETA replaced CRM on 2026-12-01. CRL replaced WBD the same day, because WBD isn't in the SEC's ticker file (see §1.3). Fetched by `scripts/fetch_fixtures.py`; 20 files, ~98 MB. Large, mid and small filers across six sectors, so heading styles vary.
+   - TODO(data): after opening each fixture, record which breakage it shows (TOC trap, split heading, cross-reference, Item 1C end). If a breakage has no fixture, swap in OBK (filed 2026-02-25). DRVN's FY2025 10-K came late, on 2026-05-19.
 5. **Failure UI.**
    - Not found → FAILED, `PARSE FAILED: ITEM 1A NOT FOUND`.
    - **Content check:** another item heading inside the extraction, or fewer than **10 paragraphs** → FAILED with `PARSE SUSPECT: EXTRACTION FAILED CHECK` *(Claude-chosen, approved)*. A smaller reporting company that legally omits risk factors also lands here; that's acceptable for this watchlist, which has none.
@@ -358,7 +370,7 @@ RETURNING f.*;
 ## §9 Replay mode · Status: ☑ APPROVED
 
 1. **Data.**
-   - Day **2026-02-25**, the 13 watchlist 10-Ks, timed by each filing's `acceptanceDateTime` from the submissions JSON (the daily index has dates only).
+   - Day **2026-02-25**, the **10** watchlist 10-Ks filed that day (CRL and DRVN filed on other days; see §1.3), timed by each filing's `acceptanceDateTime` from the submissions JSON (the daily index has dates only).
    - Documents and previous filings are **fetched live through the real rate-limited client** and cached in `documents`, keyed by accession and shared with live, so a second replay fetches nothing.
    - Eval fixtures are a separate path (committed files, §11.4).
    - Accepted risk: the first replay needs EDGAR to be reachable. Run one full replay before Friday to warm the cache.
@@ -369,8 +381,8 @@ RETURNING f.*;
    - Every live query filters `replay_run_id IS NULL`; replay views filter by run.
    - The UI shows `REPLAY · 60× · 2026-02-25` in place of `● LIVE`.
 4. **60× = strict.**
-   - One real hour = one demo minute, starting at a chosen time. **Rule** *(Claude-chosen, approved)*: the start time is 2 minutes before the first acceptance in the 60-minute window containing the most of the 13 filings.
-   - TODO(data): compute it from the 13 acceptance times and store it as the default `--start` in the replay manifest.
+   - One real hour = one demo minute, starting at a chosen time. **Rule** *(Claude-chosen, approved)*: the start time is 2 minutes before the first acceptance in the 60-minute window containing the most of the 10 filings.
+   - TODO(data): compute it from the 10 acceptance times and store it as the default `--start` in the replay manifest.
    - The banner is literally true.
    - Accepted risks: only filings within ~1 hour of the start appear in the 60-second demo; the worker still runs at 1×, so close filings visibly queue in PARSING.
 

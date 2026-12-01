@@ -11,8 +11,8 @@
       "ticker": "NVDA",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0001045810-26-000021",
+      "prior_accession": "0001045810-25-000023",
       "expected_text_file": "labels/NVDA.txt",
       "breakages": []
     },
@@ -20,8 +20,8 @@
       "ticker": "GS",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0000886982-26-000091",
+      "prior_accession": "0000886982-25-000005",
       "expected_text_file": "labels/GS.txt",
       "breakages": []
     },
@@ -29,8 +29,8 @@
       "ticker": "ZETA",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0001193125-26-068598",
+      "prior_accession": "0000950170-25-027338",
       "expected_text_file": "labels/ZETA.txt",
       "breakages": []
     },
@@ -38,8 +38,8 @@
       "ticker": "MELI",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0001099590-26-000006",
+      "prior_accession": "0001099590-25-000007",
       "expected_text_file": "labels/MELI.txt",
       "breakages": []
     },
@@ -47,30 +47,28 @@
       "ticker": "WTW",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0001193125-26-069307",
+      "prior_accession": "0000950170-25-026278",
       "expected_text_file": "labels/WTW.txt",
       "breakages": [
         "cross_reference"
       ]
     },
     {
-      "ticker": "WBD",
+      "ticker": "CRL",
       "form": "10-K",
-      "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
-      "expected_text_file": "labels/WBD.txt",
-      "breakages": [
-        "cross_reference"
-      ]
+      "filed": "2026-02-18",
+      "accession": "0001100682-26-000022",
+      "prior_accession": "0001100682-25-000011",
+      "expected_text_file": "labels/CRL.txt",
+      "breakages": []
     },
     {
       "ticker": "TRMB",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0000864749-26-000015",
+      "prior_accession": "0000864749-25-000090",
       "expected_text_file": "labels/TRMB.txt",
       "breakages": []
     },
@@ -78,8 +76,8 @@
       "ticker": "AVY",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0000008818-26-000015",
+      "prior_accession": "0000008818-25-000003",
       "expected_text_file": "labels/AVY.txt",
       "breakages": []
     },
@@ -87,8 +85,8 @@
       "ticker": "UHS",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0001193125-26-071676",
+      "prior_accession": "0000950170-25-027785",
       "expected_text_file": "labels/UHS.txt",
       "breakages": [
         "cross_reference"
@@ -98,8 +96,8 @@
       "ticker": "ALKS",
       "form": "10-K",
       "filed": "2026-02-25",
-      "accession": null,
-      "prior_accession": null,
+      "accession": "0001193125-26-068925",
+      "prior_accession": "0000950170-25-019011",
       "expected_text_file": "labels/ALKS.txt",
       "breakages": [
         "cross_reference"

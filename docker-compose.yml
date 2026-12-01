@@ -1,0 +1,42 @@
+# Local development: Postgres 17 + a Python 3.13 backend container.
+#   docker compose up -d db                      # start Postgres
+#   docker compose build backend                 # once, and after pyproject.toml changes
+#   docker compose run --rm backend pytest       # run any backend command
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: redline
+      POSTGRES_PASSWORD: redline
+      POSTGRES_DB: redline
+    ports:
+      - "5432:5432"
+    volumes:
+      - redline-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U redline -d redline"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    working_dir: /app/backend
+    volumes:
+      - ./backend:/app/backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      # Inside the compose network Postgres is reachable as "db", not localhost.
+      DATABASE_URL: postgresql://redline:redline@db:5432/redline
+    ports:
+      - "5001:5001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  redline-pg:

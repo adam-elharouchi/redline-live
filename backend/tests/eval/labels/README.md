@@ -1,6 +1,8 @@
 # Item 1A hand labels
 
-One file per fixture: `NVDA.txt`, `GS.txt`, `ZETA.txt`, `MELI.txt`, `WTW.txt`, `WBD.txt`, `TRMB.txt`, `AVY.txt`, `UHS.txt`, `ALKS.txt`.
+One file per fixture: `NVDA.txt`, `GS.txt`, `ZETA.txt`, `MELI.txt`, `WTW.txt`, `CRL.txt`, `TRMB.txt`, `AVY.txt`, `UHS.txt`, `ALKS.txt`.
+
+CRL replaced WBD on 2026-12-01, because WBD isn't in the SEC's ticker file. The WBD label you already pasted is kept in `unused/WBD.txt`. CRL's label comes from its 10-K filed **2026-02-18**: `tests/fixtures/filings/CRL_2026-02-18.htm`.
 
 For each one:
 1. Open the company's FY2025 10-K (filed 2026-02-25) on EDGAR in a browser.

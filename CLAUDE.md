@@ -155,6 +155,15 @@ npm run lint
 npm run shots                                    # screenshots/{390,768,1440}-{feed,redline,empty}.png
 npm run build
 ```
+**Running the backend in Docker (Adam's machine has no Python 3.13; chosen 2026-12-01).** From the repo root, prefix any backend command above with `docker compose run --rm backend`:
+```bash
+docker compose build backend                                   # once, and after pyproject.toml changes
+docker compose run --rm backend pytest
+docker compose run --rm backend sh -c "ruff check . && ruff format --check ."
+docker compose run --rm backend python -m redline.eval
+```
+The `backend` service mounts `backend/`, so edits apply without rebuilding. It reads `backend/.env`, and it reaches Postgres at `db:5432`.
+
 CI runs on every push: ruff, pytest (Postgres service container), `python -m redline.eval` (fails under 9/10), and frontend typecheck/lint/test/build.
 
 ---

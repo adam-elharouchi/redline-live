@@ -1,0 +1,15 @@
+# Development image: Python 3.13 with the pinned backend + dev dependencies.
+# The backend folder is bind-mounted over /app/backend at run time (docker-compose.yml),
+# so code edits take effect without rebuilding. Rebuild only when pyproject.toml changes.
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app/backend
+
+COPY pyproject.toml ./
+COPY redline/__init__.py redline/__init__.py
+RUN pip install -e ".[dev]"

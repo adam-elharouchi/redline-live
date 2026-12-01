@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    name: backend (ruff, pytest, parser eval)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format
+        run: ruff format --check .
+
+      # Unit tests only for now; integration tests (Postgres service) arrive in Session 4.
+      - name: Unit tests
+        run: pytest -q tests/unit
+
+      # U2: parser accuracy against the hand labels. Offline: committed fixtures only.
+      # EVAL_THRESHOLD is 7 in Session 3 and rises to 9 in Session 4 (DESIGN.md §5.4).
+      - name: Parser eval
+        env:
+          EVAL_THRESHOLD: "7"
+        run: python -m redline.eval
