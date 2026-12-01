@@ -193,6 +193,7 @@ COMMIT;
 4. **Diffs are computed once and saved**, with a `rules_version`. When the severity rules change, the **worker** finds diffs whose version is older than current and recomputes them in the background (READY → DIFFING → READY, re-streamed).
 5. **Previous comparable filing.** The worker looks for the same company's previous filing of the same form. If it isn't stored, the worker fetches it on demand from EDGAR and stores it as a **BASELINE** row (no feed row, never claimed). If no previous filing exists on EDGAR, the filing still reaches READY with the reason `NO PRIOR 10-K` (or `NO PRIOR 10-Q`) *(Claude-chosen, approved)*.
 6. **Shared rate limiter.** Poller and worker both call EDGAR, so every request first claims a slot from `edgar_rate_limit` with an atomic `UPDATE` (slots 200 ms apart = 5 req/s across all processes). Accepted risk: if the database is down or paused, all EDGAR calls stop too.
+7. **Connections** *(design fix, docs/sessions.md)*: every psycopg connection is opened with `prepare_threshold=None`, because the Supabase transaction pooler doesn't support server-side prepared statements. This applies to the app, the migration runner and the tests alike.
 
 ---
 
@@ -214,7 +215,9 @@ COMMIT;
 
 2. **Queue in Postgres** (ADR-0001). It follows from "filing row = job," which makes it impossible to have a filing without its work.
 3. **At-least-once.** The worker computes everything in memory, then in **one transaction** saves the diff, sets READY and inserts the event. A crash before commit leaves nothing behind, so the retry starts clean. A crash after commit means the work is done.
-4. **Worker dies mid-parse:**
+4. **Heartbeat refresh** *(design fix, docs/sessions.md)*: the worker sets `heartbeat_at = now()` **between every pipeline step** (fetch → parse → content check → diff → commit) **and immediately before every EDGAR call**. The longest gap between refreshes is then one EDGAR call with its retries (≤ 60 s × 3 + backoff ≈ 3 min), always under the 4-min stale threshold, so a slow but alive worker is never reclaimed.
+
+   **Worker dies mid-parse:**
    1. The row stays in PARSING with its last heartbeat.
    2. Once the heartbeat is older than **4 min**, it's stale.
    3. The next time any worker looks for work, its claim query picks up the stale row.
