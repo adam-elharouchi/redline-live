@@ -1,9 +1,9 @@
 # ADR-0003: Two-level matching (risk blocks, then paragraphs) with word-set overlap and one-to-many assignment
 
-- **Status:** Accepted (threshold pending the sweep below)
+- **Status:** Accepted 
 - **Date:** 2026-11-30
-- **Author:** Adam El Harouchi (drafted by Claude from the design review; Adam to rewrite)
-- **DESIGN.md section:** §6
+- **Author:** Adam El Harouchi
+-  **DESIGN.md section:** §6
 
 ## Context
 The redline must say which Item 1A paragraphs were added, removed or modified versus last year. Companies split, merge, reorder and lightly reword paragraphs every year. The user (a credit/risk analyst) loses trust after a **false** tag (§1.2), and severity is rule-based, with no LLM or embeddings (CLAUDE.md). Matching has to be lexical and deterministic, and fast enough to stay well inside the 20-minute target.

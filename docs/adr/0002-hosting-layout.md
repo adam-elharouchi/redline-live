@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-30
-- **Author:** Adam El Harouchi (drafted by Claude from the design review; Adam to rewrite)
+- **Author:** Adam El Harouchi
 - **DESIGN.md section:** §10
 
 ## Context

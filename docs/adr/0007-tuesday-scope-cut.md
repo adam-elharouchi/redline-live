@@ -1,8 +1,8 @@
 # ADR-0007: Tuesday scope cut — fit the approved design into the remaining hours
 
-- **Status:** Proposed (Claude-drafted 2026-11-30; Adam to confirm or edit, then mark Accepted)
+- **Status:** Accepted 
 - **Date:** 2026-11-30
-- **Author:** Adam El Harouchi (drafted by Claude)
+- **Author:** Adam El Harouchi
 - **DESIGN.md section:** §2, §3, §4, §5.3, §6.4, §8.4, §10, §11, §12, §13
 - **Precedence:** per docs/sessions.md, this ADR overrides DESIGN.md, docs/tasks.md and docs/sessions.md where they disagree.
 
