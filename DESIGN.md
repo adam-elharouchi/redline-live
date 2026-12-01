@@ -34,9 +34,9 @@
 2. **Useful means:** the analyst sees **which risk disclosures changed within 20 minutes of a 10-K being accepted on EDGAR**, so they can act before the market prices the change in.
    - **Why 20 minutes** *(Claude-chosen, approved)*: 10-Ks often land late in the trading day or after the close, and the analyst needs the risk changes in hand before the evening news cycle and the next open. A tighter target would need sub-5-minute polling and paid always-on hosting (§10); 60 minutes would let news summaries reach the market first.
    - **What makes them stop using it:** a wrong tag that leads to an unnecessary, costly portfolio move. False information is the worst failure (this drives §6.3 and §7.4).
-3. **Watchlist (14 companies):** NVDA, GS, CRM, MELI, WTW, WBD, TRMB, AVY, UHS, CRL, ALKS, ZETA, OBK, DRVN.
+3. **Watchlist (13 companies):** NVDA, GS, MELI, WTW, WBD, TRMB, AVY, UHS, CRL, ALKS, ZETA, OBK, DRVN.
    - **Why these:** every one filed a 10-K on **2026-02-25**, the replay day (§9), so the 60-second demo has several filings close together. Each also has a prior-year 10-K to diff against.
-   - TODO(data): confirm CRM's 2026-02-25 filing is a **10-K**, not an 8-K earnings release. If it isn't, drop CRM (the watchlist stays at 13).
+   - **CRM removed (2026-12-01):** Adam checked EDGAR. CRM's 2026-02-25 filing was an **8-K**; its 10-K came on 2026-03-02, so it isn't part of the replay day. ZETA replaces CRM in the fixture list (§5.4).
    - TODO(data): record each filing's **acceptance time** (from `acceptanceDateTime`) in the replay manifest, not only the date.
 
 ---
@@ -49,7 +49,7 @@
    - **C (failover):** the latest-filings Atom feed on `www.sec.gov`, filtered to watched CIKs and forms. Used only when A's host fails.
    - A 403 or 429 blocks both endpoints, so C is not a fix for rate blocks.
 3. **Requests and interval.**
-   - A sweeps every **15 min**: 14 requests, about 3 s at 5 req/s, about 900 requests/day over 16 EDGAR hours.
+   - A sweeps every **15 min**: 13 requests, about 3 s at 5 req/s, about 830 requests/day over 16 EDGAR hours.
    - Target budget: 15 min interval + scheduler/wake delay + processing ≤ 20 min, so **under 5 min of slack**. Accepted risk.
    - Each sweep starts on A. If **3 requests fail within one sweep**, that sweep switches to C.
 4. **Primary document.**
@@ -189,7 +189,7 @@ COMMIT;
    - Because the filing row is the job, a filing can never exist without its work.
 3. **Storage.**
    - Raw HTML lives in `documents`; extracted Item 1A text lives in `filings.item_1a_text`. Paragraphs aren't stored; they're recomputed from Item 1A with the same pure function.
-   - One raw 10-K ≈ 1–2 MB (TODO(data): measure GS, likely larger). 14 companies × 2 filings ≈ **28–56 MB** of 500 MB, plus 10-Qs and replay rows (§12 row 11).
+   - One raw 10-K ≈ 1–2 MB (TODO(data): measure GS, likely larger). 13 companies × 2 filings ≈ **26–52 MB** of 500 MB, plus 10-Qs and replay rows (§12 row 11).
 4. **Diffs are computed once and saved**, with a `rules_version`. When the severity rules change, the **worker** finds diffs whose version is older than current and recomputes them in the background (READY → DIFFING → READY, re-streamed).
 5. **Previous comparable filing.** The worker looks for the same company's previous filing of the same form. If it isn't stored, the worker fetches it on demand from EDGAR and stores it as a **BASELINE** row (no feed row, never claimed). If no previous filing exists on EDGAR, the filing still reaches READY with the reason `NO PRIOR 10-K` (or `NO PRIOR 10-Q`) *(Claude-chosen, approved)*.
 6. **Shared rate limiter.** Poller and worker both call EDGAR, so every request first claims a slot from `edgar_rate_limit` with an atomic `UPDATE` (slots 200 ms apart = 5 req/s across all processes). Accepted risk: if the database is down or paused, all EDGAR calls stop too.
@@ -275,11 +275,11 @@ RETURNING f.*;
    - No LLM, no alerts. Full 10-Q diffs are stretch goal #2.
 4. **Eval.**
    - 10 fixtures from the watchlist, committed under `backend/tests/fixtures/filings/` with prior-year pairs.
-   - `labels.json` holds the expected Item 1A text per fixture.
+   - `backend/tests/eval/labels.json` lists the fixtures (ticker, filing date, breakage notes) and points each one at a plain-text file in `backend/tests/eval/labels/<TICKER>.txt` holding the expected Item 1A text. Plain-text files avoid escaping thousands of quotes and newlines inside JSON. Accession numbers are filled in by `scripts/fetch_fixtures.py` in Session 3.
    - **Correct = ≥ 95% word overlap.** CI fails below 9/10.
    - Accepted risk: a passing extraction can still miss ~10 of ~200 paragraphs.
-   - **Fixtures** *(Claude-chosen, approved)*: the FY2025 10-Ks of NVDA, GS, CRM, MELI, WTW, WBD, TRMB, AVY, UHS, ALKS (filed 2026-02-25), each with its prior-year 10-K. Large, mid and small filers across six sectors, so heading styles vary.
-   - TODO(data): after opening each fixture, record which breakage it shows (TOC trap, split heading, cross-reference, Item 1C end). If a breakage has no fixture, swap in CRL, ZETA, OBK or DRVN.
+   - **Fixtures** *(Claude-chosen, approved)*: the FY2025 10-Ks of NVDA, GS, ZETA, MELI, WTW, WBD, TRMB, AVY, UHS, ALKS (filed 2026-02-25; ZETA replaced CRM on 2026-12-01), each with its prior-year 10-K. Large, mid and small filers across six sectors, so heading styles vary.
+   - TODO(data): after opening each fixture, record which breakage it shows (TOC trap, split heading, cross-reference, Item 1C end). If a breakage has no fixture, swap in CRL, OBK or DRVN.
 5. **Failure UI.**
    - Not found → FAILED, `PARSE FAILED: ITEM 1A NOT FOUND`.
    - **Content check:** another item heading inside the extraction, or fewer than **10 paragraphs** → FAILED with `PARSE SUSPECT: EXTRACTION FAILED CHECK` *(Claude-chosen, approved)*. A smaller reporting company that legally omits risk factors also lands here; that's acceptable for this watchlist, which has none.
@@ -358,7 +358,7 @@ RETURNING f.*;
 ## §9 Replay mode · Status: ☑ APPROVED
 
 1. **Data.**
-   - Day **2026-02-25**, the 14 watchlist 10-Ks, timed by each filing's `acceptanceDateTime` from the submissions JSON (the daily index has dates only).
+   - Day **2026-02-25**, the 13 watchlist 10-Ks, timed by each filing's `acceptanceDateTime` from the submissions JSON (the daily index has dates only).
    - Documents and previous filings are **fetched live through the real rate-limited client** and cached in `documents`, keyed by accession and shared with live, so a second replay fetches nothing.
    - Eval fixtures are a separate path (committed files, §11.4).
    - Accepted risk: the first replay needs EDGAR to be reachable. Run one full replay before Friday to warm the cache.
@@ -369,8 +369,8 @@ RETURNING f.*;
    - Every live query filters `replay_run_id IS NULL`; replay views filter by run.
    - The UI shows `REPLAY · 60× · 2026-02-25` in place of `● LIVE`.
 4. **60× = strict.**
-   - One real hour = one demo minute, starting at a chosen time. **Rule** *(Claude-chosen, approved)*: the start time is 2 minutes before the first acceptance in the 60-minute window containing the most of the 14 filings.
-   - TODO(data): compute it from the 14 acceptance times and store it as the default `--start` in the replay manifest.
+   - One real hour = one demo minute, starting at a chosen time. **Rule** *(Claude-chosen, approved)*: the start time is 2 minutes before the first acceptance in the 60-minute window containing the most of the 13 filings.
+   - TODO(data): compute it from the 13 acceptance times and store it as the default `--start` in the replay manifest.
    - The banner is literally true.
    - Accepted risks: only filings within ~1 hour of the start appear in the 60-second demo; the worker still runs at 1×, so close filings visibly queue in PARSING.
 
@@ -463,7 +463,7 @@ RETURNING f.*;
 | 9b | Render free hours exhausted | Render suspends the service | Site unreachable | Only one free service in the workspace (24/7 ≈ 720–744 of 750 h); if suspended, move to Starter ($7/month, within budget) |
 | 9c | Keep-awake workflow auto-disabled (60 days without repo activity) | Pings stop; `poll_runs` gaps | Old last-poll time | Re-enable with `gh workflow enable`; irrelevant before Friday |
 | 10 | First replay while EDGAR is unreachable | Fetch errors during replay | Replay rows stall or FAILED | Warm the cache before Friday; later runs use the cache |
-| 11 | Storage approaching 500 MB | Replay start checks `pg_database_size()`; above **400 MB** it refuses | `REPLAY UNAVAILABLE: STORAGE LIMIT` | Starting a replay deletes replay runs older than the last **5**, matching only non-NULL `replay_run_id`. Estimate: one run ≈ 14 × (Item 1A text ~0.2 MB + diff JSON ~0.3 MB) + baselines ≈ **10 MB**, so 5 runs ≈ 50 MB + ~56 MB raw HTML + live rows ≈ 150 MB, well under 400. TODO(data): measure a real run and correct the estimate |
+| 11 | Storage approaching 500 MB | Replay start checks `pg_database_size()`; above **400 MB** it refuses | `REPLAY UNAVAILABLE: STORAGE LIMIT` | Starting a replay deletes replay runs older than the last **5**, matching only non-NULL `replay_run_id`. Estimate: one run ≈ 13 × (Item 1A text ~0.2 MB + diff JSON ~0.3 MB) + baselines ≈ **10 MB**, so 5 runs ≈ 50 MB + ~56 MB raw HTML + live rows ≈ 150 MB, well under 400. TODO(data): measure a real run and correct the estimate |
 
 ---
 

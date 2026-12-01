@@ -27,9 +27,9 @@
 | # | Task | Section | Acceptance check | Est. |
 |---|---|---|---|---|
 | A1 | ~~Review ADR-0007; edit if needed; mark it Accepted~~ **Done 2026-12-01** (all ADRs accepted) | ADR-0007 | Status: Accepted | 0.15 |
-| A2 | Ownership pass on every *(Claude-chosen, approved)* value | all | Each value kept or changed in DESIGN.md / ADRs / severity.md | 0.25 |
+| A2 | ~~Ownership pass on every *(Claude-chosen, approved)* value~~ **Done 2026-12-01** | all | Accepted | 0.25 |
 | A3 | Apply the 3 design fixes from sessions.md: heartbeat refreshed between steps and before every EDGAR call (§4.4); `prepare_threshold=None` on every connection (§3); CRM decision (§1.3/§5.4) | §3, §4.4, §1.3 | All three written in DESIGN.md | 0.15 |
-| A4 | Confirm CRM's 2026-02-25 form, or swap it | §1.3, §5.4 | Watchlist and fixture list agree | 0.1 |
+| A4 | ~~Confirm CRM's 2026-02-25 form, or swap it~~ **Done 2026-12-01:** CRM's 2/25 filing was an 8-K (10-K on 3/02); CRM removed from the watchlist (now 13), ZETA replaces it in the fixtures. With §4.4 and §3.7 already written, A3 is done too | §1.3, §5.4 | Watchlist and fixture list agree | 0.1 |
 | A5 | Expected Item 1A text for 10 fixtures in `backend/tests/eval/labels.json`, plus the breakage each one shows | §5.4 | 10 entries; TOC trap, split heading, cross-reference and Item 1C end each covered at least once | 1.0 |
 
 ---
@@ -60,7 +60,7 @@
 | 4.1 | Explain-back: 3 questions on Session 3 code | CLAUDE.md | — | All 3 answered | 0.25 |
 | 4.2 | Fix the largest eval failure group (max 45 min); raise `EVAL_THRESHOLD` to 9 | §5.4 | U2 | Eval ≥ 9/10 in CI, or a list of tickers to drop goes to Adam | 0.75 |
 | 4.3 | Numbered SQL migrations from §3.1 **without `edgar_rate_limit`**; `redline/db/migrate.py`; `prepare_threshold=None` everywhere | §3.1, ADR-0007 | — | Migrate applies once; second run is a no-op | 0.4 |
-| 4.4 | Setup command: `company_tickers.json` → `companies`; poller refuses unknown tickers | §2.1 | — | 14 rows (or 13 if CRM dropped); a fake ticker stops the poller | 0.25 |
+| 4.4 | Setup command: `company_tickers.json` → `companies`; poller refuses unknown tickers | §2.1 | — | 13 rows; a fake ticker stops the poller | 0.25 |
 | 4.5 | Poller, **A only**: `poll_runs` + heartbeat (dead after 4 min); high-water mark; **10-K only**; §3.2 insert + RECEIVED event in one transaction with `pg_advisory_xact_lock`; 403 ends the run; `--once` | §2, §3.2, §8.2, ADR-0007 | — | `python -m redline.edgar.poller --once` completes one sweep and logs a `poll_runs` row | 0.75 |
 | 4.6 | Worker: §4.6 claim query (`SKIP LOCKED`, stale reclaim; **no READY → DIFFING query**); attempts + 1 on claim; FAILED after 3 with §12 strings; `next_attempt_at = now() + 4 min`; heartbeat between steps and before every EDGAR call; previous filing per §3.5 (BASELINE, `NO PRIOR 10-K`); fetch → parse → check; stub DIFFING → READY; CLI to reset a filing to RECEIVED | §3.5, §4, §12, ADR-0007 | — | `python -m redline.jobs.worker` takes a RECEIVED row to READY with an empty diff | 0.9 |
 | 4.7 | Integration tests + Postgres service in CI: **I1** (double poll → zero duplicates), **I2** (subprocess worker, ~2 s stale threshold via config, hanging local server, SIGKILL, second worker → READY) | §11.1, §11.2 | I1, I2 | Both pass in CI; Claude names the DESIGN.md answer each proves | 0.75 |

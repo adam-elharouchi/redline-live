@@ -1,0 +1,16 @@
+{
+  "_about": "Hand labels for the Item 1A parser eval (DESIGN.md §5.4). Adam fills expected text in labels/<TICKER>.txt and the breakages list below. accession / prior_accession are filled by scripts/fetch_fixtures.py in Session 3.",
+  "_breakage_values": ["toc_trap", "split_heading", "cross_reference", "item_1c_end"],
+  "fixtures": [
+    {"ticker": "NVDA", "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/NVDA.txt", "breakages": []},
+    {"ticker": "GS",   "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/GS.txt",   "breakages": []},
+    {"ticker": "ZETA", "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/ZETA.txt", "breakages": []},
+    {"ticker": "MELI", "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/MELI.txt", "breakages": []},
+    {"ticker": "WTW",  "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/WTW.txt",  "breakages": []},
+    {"ticker": "WBD",  "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/WBD.txt",  "breakages": []},
+    {"ticker": "TRMB", "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/TRMB.txt", "breakages": []},
+    {"ticker": "AVY",  "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/AVY.txt",  "breakages": []},
+    {"ticker": "UHS",  "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/UHS.txt",  "breakages": []},
+    {"ticker": "ALKS", "form": "10-K", "filed": "2026-02-25", "accession": null, "prior_accession": null, "expected_text_file": "labels/ALKS.txt", "breakages": []}
+  ]
+}
