@@ -12,11 +12,15 @@
 |---|---|---|---|---|
 | Adam pre-work (before S3) | 0.75 | 1.65 | not recorded (1.65 assumed) | ✅ done |
 | 3 · Tue | 4.0 | 4.25 | **2.5** | ✅ done, 1.75 h under its estimate |
-| 4 · Wed | 4.0 | 4.05 | | ⚠ +0.05 |
+| 4 · Wed | 4.0 | 4.05 | **2.0** | ✅ done, 2.05 h under its estimate |
 | Adam · Wed night | 1.5 | 1.60 | | ⚠ +0.10 |
 | 5 · Thu | 4.0 | 4.45 | | ⚠ +0.45 |
 | 6 · Fri | 4.0 | 4.35 | | ⚠ +0.35 |
-| **Total** | **17.0** | | **18.60** (actuals + remaining estimates) | **⚠ +1.6 h** (was +2.9) |
+| **Total** | **17.0** | | **16.55** (actuals + remaining estimates) | **✅ 0.45 h under** (was +1.6, then +2.9) |
+
+**After Session 4 (2026-12-02):** Session 4 took 2.0 h against 4.05 estimated. Spent so far: 6.15 h (pre-work 1.65 + S3 2.5 + S4 2.0). Still estimated: 10.4 h (Wednesday night 1.6 + S5 4.45 + S6 4.35). **The plan now fits the 17 h budget, with 0.45 h of slack.** Session 5 (4.45 h) is still the only session over its own 4 h slot, so the Thursday-night fallbacks stay available but aren't expected to be needed.
+
+**Session 4 outcome:** checkpoint met. CI is green on `3be42dc`, with Postgres: 61 unit + 13 integration tests (I1, I2 with a real SIGKILL, I3, I4, I5, I11), eval 10/10 at threshold 9. Found and fixed: lxml rejecting text input with an XML declaration, and non-autocommit connections leaving heartbeats uncommitted (caught by I5).
 
 **After Session 3 (2026-12-01):** Session 3 took 2.5 h against 4.25 estimated, which brings the plan from +2.9 h to **+1.6 h** over. Sessions 4–6 plus Wednesday night are still estimated at 14.45 h. **Release valve:** ADR-0007's pre-authorized Thursday-night fallbacks (greedy 1:1, then single-level matching) save ~0.75 h in S5; if U11/tenq.py-style extras need to go, they're already built, so nothing more is saved there.
 
