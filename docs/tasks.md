@@ -82,8 +82,8 @@
 
 | # | Task | Section | Acceptance check | Est. |
 |---|---|---|---|---|
-| W1 | Paragraph correspondences in 1–2 fixture pairs → `backend/tests/eval/matches.json` | §6.2, ADR-0003 | Loads; covers at least one split and one reworded paragraph | 0.6 |
-| W2 | 10 real before/after examples in `docs/severity.md` (2 per tag) | §7.3 | Quoted from filings; a missing real SOFTENED is noted as ADR-0004 evidence | 0.9 |
+| W1 | **Done 2026-12-02 (UHS; labeled by Claude at Adam's request).** Paragraph correspondences in 1–2 fixture pairs → `backend/tests/eval/matches.json` | §6.2, ADR-0003 | Loads; covers at least one split and one reworded paragraph | 0.6 |
+| W2 | **Done 2026-12-02 (drafted by Claude at Adam's request; 16/16 quotes verified verbatim).** 10 real before/after examples in `docs/severity.md` (2 per tag) | §7.3 | Quoted from filings; a missing real SOFTENED is noted as ADR-0004 evidence | 0.9 |
 | W3 | Pick the 3 filing pairs to check by hand | DoD | 3 tickers written in docs/sessions.md | 0.1 |
 | | | | **Total** | **1.60 ⚠** |
 
