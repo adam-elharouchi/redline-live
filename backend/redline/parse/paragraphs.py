@@ -120,10 +120,11 @@ def split_paragraphs(blocks: list[Block]) -> list[Paragraph]:
         if (
             prev is not None
             and prev.kind in ("body", "heading")
-            and not prev.text.endswith(SENTENCE_END)
-            and text[:1].islower()
+            and not prev.text.rstrip().endswith(SENTENCE_END)
         ):
-            # A paragraph split by a page break: re-join it.
+            # A paragraph split by a page break: the first piece stops mid-sentence.
+            # Not "next piece starts lowercase": UHS breaks before "1115 waiver…" and
+            # "Texas. Most…" (found 2026-12-02 while labeling matches.json).
             out[-1] = Paragraph(f"{prev.text} {text}", prev.kind, prev.category, prev.risk)
             continue
         out.append(Paragraph(text, "body", category, risk))

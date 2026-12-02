@@ -187,3 +187,32 @@ def test_str_input_with_an_xml_encoding_declaration() -> None:
     )
     assert extract_item1a(html).end_heading == "item 1b"
     assert extract_item1a(html.encode()).end_heading == "item 1b"
+
+
+def test_u4_page_split_rejoined_even_when_next_piece_starts_uppercase_or_digit() -> None:
+    """Regression (2026-12-02, UHS): a page break cut "…the previous administration's section"
+    / "1115 waiver policy…" and "…including, most significantly," / "Texas. Most…"."""
+    html = (
+        f"<p {B}>Item 1A. Risk Factors</p>"
+        f"<p {B}>We depend on government programs.</p>"
+        "<p>Funding is volatile.</p>"
+        "<p>The previous administration's section</p><p>14</p>"
+        "<p>1115 waiver policy emphasized work requirements.</p>"
+        "<p>We receive payments in certain states including, most significantly,</p>"
+        "<p>Texas. Most of these programs are approved yearly.</p>"
+        "<p>For example, as discussed elsewhere herein:</p>"
+        "<p>Cumberland is a defendant in lawsuits.</p>"
+    )
+    texts = [p.text for p in split_paragraphs(html_to_blocks(html))]
+    assert texts[1] == (
+        "The previous administration's section 1115 waiver policy emphasized work requirements."
+    )
+    assert texts[2] == (
+        "We receive payments in certain states including, most significantly, "
+        "Texas. Most of these programs are approved yearly."
+    )
+    # A piece ending in ":" is a complete lead-in, not a page split: kept separate.
+    assert texts[3:] == [
+        "For example, as discussed elsewhere herein:",
+        "Cumberland is a defendant in lawsuits.",
+    ]
