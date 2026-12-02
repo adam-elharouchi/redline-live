@@ -94,6 +94,7 @@ Commit: "session-4: schema, poller, worker, crash recovery".
 1. **Threshold sweep labels (ADR-0003):** in 1–2 fixture pairs, list which old paragraph corresponds to which new paragraph. Save as `backend/tests/eval/matches.json`.
 2. **Severity examples (docs/severity.md):** fill the 10-row table with real before/after quotes from the fixture pairs: 2 each of NEW RISK, REMOVED, SOFTENED, STRENGTHENED, REWORDED. If no real SOFTENED exists that the ladder catches, write that down; it's evidence for ADR-0004.
 3. Pick the **3 filing pairs** you'll check by hand on Thursday (Definition of done).
+   **Chosen 2026-12-02: UHS, WTW, TRMB** (FY2024 vs FY2025 10-Ks, all in `backend/tests/fixtures/filings/`).
 
 ---
 
