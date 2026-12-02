@@ -25,8 +25,6 @@ from typing import Any
 from redline.config import BACKEND_DIR, ConfigError
 from redline.edgar.client import EdgarClient, EdgarError, client_from_settings
 from redline.edgar.submissions import (
-    SUBMISSIONS_URL,
-    TICKERS_URL,
     document_url,
     filings_from_columns,
     find_filing_pair,
@@ -34,7 +32,9 @@ from redline.edgar.submissions import (
     older_filings_url,
     pad_cik,
     recent_filings,
+    submissions_url,
     ticker_to_cik,
+    tickers_url,
 )
 
 LABELS = BACKEND_DIR / "tests" / "eval" / "labels.json"
@@ -90,7 +90,7 @@ def main() -> int:
     FILINGS_DIR.mkdir(parents=True, exist_ok=True)
     failures = 0
     with client:
-        ciks = ticker_to_cik(client.get_json(TICKERS_URL))
+        ciks = ticker_to_cik(client.get_json(tickers_url()))
         for fixture in todo:
             ticker, form, filed = fixture["ticker"], fixture["form"], fixture["filed"]
             try:
@@ -101,7 +101,7 @@ def main() -> int:
                         f'Add its 10-digit "cik" to this fixture in labels.json.'
                     )
                 cik = pad_cik(cik)
-                submissions = client.get_json(SUBMISSIONS_URL.format(cik=cik))
+                submissions = client.get_json(submissions_url(cik))
                 filings = recent_filings(submissions)
                 current, prior = find_filing_pair(filings, form, filed)
                 # Heavy filers push last year's 10-K out of `recent`: search older files.

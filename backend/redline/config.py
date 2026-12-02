@@ -62,12 +62,28 @@ class Settings:
     eval_threshold: int
 
 
+DEFAULT_DATABASE_URL = "postgresql://redline:redline@localhost:5432/redline"
+
+
+def edgar_data_base() -> str:
+    """data.sec.gov (submissions JSON). Overridable so tests can use a local server."""
+    return os.environ.get("EDGAR_DATA_BASE", "https://data.sec.gov").rstrip("/")
+
+
+def edgar_www_base() -> str:
+    """www.sec.gov (ticker file, filing documents). Overridable for tests."""
+    return os.environ.get("EDGAR_WWW_BASE", "https://www.sec.gov").rstrip("/")
+
+
+def database_url() -> str:
+    """DB URL alone: migrations and DB tooling must not require an EDGAR User-Agent."""
+    return os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)
+
+
 def load_settings() -> Settings:
     user_agent = validate_user_agent(os.environ.get("EDGAR_USER_AGENT", ""))
     return Settings(
         edgar_user_agent=user_agent,
-        database_url=os.environ.get(
-            "DATABASE_URL", "postgresql://redline:redline@localhost:5432/redline"
-        ),
+        database_url=database_url(),
         eval_threshold=int(os.environ.get("EVAL_THRESHOLD", "7")),
     )

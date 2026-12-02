@@ -5,9 +5,21 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
-SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
-TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
-ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik_int}/{accession_nodash}/{document}"
+from redline.config import edgar_data_base, edgar_www_base
+
+
+# Base URLs come from config (EDGAR_DATA_BASE / EDGAR_WWW_BASE), so tests can point the
+# poller and worker at a local server. Defaults are the real SEC hosts.
+def submissions_url(cik: str) -> str:
+    return f"{edgar_data_base()}/submissions/CIK{cik}.json"
+
+
+def tickers_url() -> str:
+    return f"{edgar_www_base()}/files/company_tickers.json"
+
+
+def older_filings_url(name: str) -> str:
+    return f"{edgar_data_base()}/submissions/{name}"
 
 
 @dataclass(frozen=True)
@@ -36,11 +48,8 @@ def normalize_accession(accession: str) -> str:
 
 
 def document_url(cik: int | str, filing: Filing) -> str:
-    return ARCHIVE_URL.format(
-        cik_int=int(cik),
-        accession_nodash=filing.accession.replace("-", ""),
-        document=filing.primary_document,
-    )
+    nodash = filing.accession.replace("-", "")
+    return f"{edgar_www_base()}/Archives/edgar/data/{int(cik)}/{nodash}/{filing.primary_document}"
 
 
 def ticker_to_cik(tickers_json: dict[str, Any]) -> dict[str, str]:
@@ -77,10 +86,6 @@ def older_filing_files(submissions: dict[str, Any]) -> list[str]:
     year's 10-K out of `recent`; it then lives in one of these files.
     """
     return [f["name"] for f in submissions["filings"].get("files", [])]
-
-
-def older_filings_url(name: str) -> str:
-    return f"https://data.sec.gov/submissions/{name}"
 
 
 def find_filing_pair(

@@ -5,7 +5,7 @@
 For each fixture in tests/eval/labels.json, extract Item 1A from the committed current-year
 10-K (tests/fixtures/manifest.json) and compare it with the hand label. Correct = word
 overlap ≥ 95%. Prints a per-filing table, failures grouped by cause, and the score; exits 1
-when fewer than EVAL_THRESHOLD fixtures are correct (7 in Session 3, 9 from Session 4).
+when fewer than EVAL_THRESHOLD fixtures are correct (9 since Session 4; it was 7 in Session 3).
 
 Offline: reads only committed files and the EVAL_THRESHOLD env var (no EDGAR, no DB).
 """
@@ -112,7 +112,7 @@ def report(results: list[Result], threshold: int) -> str:
 
 
 def main() -> int:
-    threshold = int(os.environ.get("EVAL_THRESHOLD", "7"))
+    threshold = int(os.environ.get("EVAL_THRESHOLD", "9"))
     results = run()
     print(report(results, threshold))
     return 0 if sum(r.correct for r in results) >= threshold else 1

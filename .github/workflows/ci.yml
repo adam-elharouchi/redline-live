@@ -6,11 +6,32 @@ on:
 
 jobs:
   backend:
-    name: backend (ruff, pytest, parser eval)
+    name: backend (ruff, pytest, integration, parser eval)
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
+
+    # Integration tests (I1–I5, I11, migrations) need a real Postgres 17.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: redline
+          POSTGRES_PASSWORD: redline
+          POSTGRES_DB: redline
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U redline -d redline"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+
+    env:
+      DATABASE_URL: postgresql://redline:redline@localhost:5432/redline
+      REQUIRE_DB: "1" # integration tests fail (not skip) if Postgres is unreachable
+
     steps:
       - uses: actions/checkout@v4
 
@@ -29,13 +50,17 @@ jobs:
       - name: Ruff format
         run: ruff format --check .
 
-      # Unit tests only for now; integration tests (Postgres service) arrive in Session 4.
       - name: Unit tests
         run: pytest -q tests/unit
 
+      # Each test creates, migrates and drops its own database. I2 kills a real worker
+      # subprocess with SIGKILL and checks a second worker recovers the job.
+      - name: Integration tests (Postgres)
+        run: pytest -q tests/integration
+
       # U2: parser accuracy against the hand labels. Offline: committed fixtures only.
-      # EVAL_THRESHOLD is 7 in Session 3 and rises to 9 in Session 4 (DESIGN.md §5.4).
+      # EVAL_THRESHOLD was 7 in Session 3; 9 from Session 4 on (DESIGN.md §5.4).
       - name: Parser eval
         env:
-          EVAL_THRESHOLD: "7"
+          EVAL_THRESHOLD: "9"
         run: python -m redline.eval

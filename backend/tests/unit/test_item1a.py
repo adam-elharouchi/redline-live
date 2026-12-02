@@ -177,3 +177,13 @@ def test_u4_risk_headings_without_a_period_are_not_categories() -> None:
         ("heading", "Risks Related to Our Indebtedness, Liquidity and Financial Position"),
     ]
     assert paras[0].text == "Our stock price is volatile Prices swing widely."
+
+
+def test_str_input_with_an_xml_encoding_declaration() -> None:
+    """Regression (2026-12-02): the worker passes text from Postgres; iXBRL files start with
+    an XML declaration, which lxml rejects for str input."""
+    html = '<?xml version="1.0" encoding="utf-8"?>\n' + filing(
+        f"<p {B}>Item 1A. Risk Factors</p>{BODY}<p>Item 1B. Unresolved Staff Comments</p>"
+    )
+    assert extract_item1a(html).end_heading == "item 1b"
+    assert extract_item1a(html.encode()).end_heading == "item 1b"

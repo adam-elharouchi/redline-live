@@ -89,7 +89,15 @@ def _formatting(block: etree._Element) -> tuple[bool, bool]:
     return bold / total >= 0.9, italic / total >= 0.9
 
 
+XML_DECLARATION_RE = re.compile(r"^\s*<\?xml[^>]*\?>", re.I)
+
+
 def html_to_blocks(html: str | bytes) -> list[Block]:
+    if isinstance(html, str):
+        # Inline-XBRL 10-Ks start with <?xml … encoding="…"?>. lxml refuses a str that
+        # declares an encoding; the worker reads documents back from Postgres as str.
+        # (Found 2026-12-02: the eval passed only because it reads fixture files as bytes.)
+        html = XML_DECLARATION_RE.sub("", html, count=1)
     root = lxml.html.fromstring(html)
     for el in list(root.iter()):
         tag = _tag(el)
