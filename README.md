@@ -30,7 +30,7 @@ flowchart LR
 - **Processing.** A worker claims one filing at a time with `SELECT … FOR UPDATE SKIP LOCKED`, fetches the current and prior-year documents (each stored once in `documents`, never fetched twice), extracts Item 1A, and writes the diff, the counts and the `READY` event in one transaction. A worker killed mid-job is reclaimed by heartbeat and the job is retried, not lost.
 - **Matching and marks.** Risk blocks are matched first, then paragraphs inside matched blocks, by word-set overlap with one-to-many assignment (ADR-0003). Word-level marks come from a sequence diff on normalized tokens, so typography-only changes produce nothing.
 - **Severity.** Rule-based, no model: `NEW RISK` and `REMOVED` only for whole unmatched blocks; `SOFTENED` and `STRENGTHENED` from a modal ladder on the inserted versus deleted words (`SOFTENED: "will" → "can"`); everything else `REWORDED`. The rules are in [docs/severity.md](docs/severity.md).
-- **The desk.** Beside the redline, a reader states a position (`NONE · LONG · SHORT`) and a risk tolerance and asks about the filing; Claude answers from a brief of the rule-tagged changes alone, streamed as it is written, with no trade instruction and a `NOT INVESTMENT ADVICE` footer (ADR-0009). It is the one place a model writes, and it never touches the marks, the counts or the ledes. Off, with a note, when no `ANTHROPIC_API_KEY` is set.
+- **The desk.** Beside the redline, a reader states a position (`NONE · LONG · SHORT`) and a risk tolerance and asks about the filing; a model (Gemini, or Claude) answers from a brief of the rule-tagged changes alone, streamed as it is written, with no trade instruction and a `NOT INVESTMENT ADVICE` footer (ADR-0009). It is the one place a model writes, and it never touches the marks, the counts or the ledes. Off, with a note, when neither `GEMINI_API_KEY` nor `ANTHROPIC_API_KEY` is set.
 - **Delivery.** The browser loads `/api/feed` once, then follows `/api/stream?after=<id>`. One broker thread polls the `events` table every 2 seconds and fans out to every open stream; a dropped connection resumes from `Last-Event-ID` with the missed events replayed in order (ADR-0005). Replay rows carry a `replay_run_id`, are filtered out of the live view, and are always labelled `REPLAY · 60× · 2026-02-25`.
 
 Everything runs in one Render free web service: gunicorn with one gthread worker, and the poller, worker and broker as threads started after fork (ADR-0002, ADR-0007). A GitHub Actions ping every 10 minutes keeps it awake.
@@ -82,7 +82,7 @@ npm test && npm run typecheck && npm run lint && npm run build
 SHOTS_BASE_URL=https://redline-live.onrender.com SHOTS_QUERY='?replay=3' npm run shots   # screenshots/{390,768,1440}-{feed,preview,redline,empty}.png
 ```
 
-Environment: `DATABASE_URL` (Postgres; on Supabase use the session pooler, the client sets `prepare_threshold=None`) and `EDGAR_USER_AGENT` (your name and contact, see below); optionally `ANTHROPIC_API_KEY` to turn the desk on and `DESK_MODEL` (default `claude-opus-5-5`). `backend/.env.example` lists them; `.env` is never committed.
+Environment: `DATABASE_URL` (Postgres; on Supabase use the session pooler, the client sets `prepare_threshold=None`) and `EDGAR_USER_AGENT` (your name and contact, see below); optionally `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`) to turn the desk on and `DESK_MODEL` (default `gemini-2.5-flash`, or `claude-opus-5-5` on the Claude path). `backend/.env.example` lists them; `.env` is never committed.
 
 ## MCP server
 

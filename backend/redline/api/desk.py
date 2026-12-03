@@ -1,5 +1,6 @@
 """The desk (ADR-0009): a reader asks about one filing's redline, with their position and risk
-tolerance stated, and Claude answers from the filing's changes alone.
+tolerance stated, and a model answers from the filing's changes alone: Gemini when
+GEMINI_API_KEY is set, else Claude when ANTHROPIC_API_KEY is set.
 
 This module shapes the request: the brief of what changed (pure, from diffs.result JSON), the
 system prompt, the validation of what the browser sends, and the streamed answer. It never
@@ -9,11 +10,13 @@ reads the marks, it does not make them.
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import Iterator
 from typing import Any
 
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODELS = {"gemini": "gemini-2.5-flash", "anthropic": "claude-opus-5-5"}
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 POSITIONS = ("none", "long", "short")
 RISKS = ("low", "medium", "high")
 MAX_QUESTION_CHARS = 1500
@@ -43,13 +46,22 @@ markdown, no preamble, no closing offer. Three short paragraphs at most unless t
 for more. Name a change by its tag and the risk's heading."""
 
 
+def provider() -> str | None:
+    """Which model answers: "gemini" (GEMINI_API_KEY), else "anthropic" (ANTHROPIC_API_KEY),
+    else None and the UI shows `DESK OFFLINE`."""
+    if os.environ.get("GEMINI_API_KEY"):
+        return "gemini"
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return "anthropic"
+    return None
+
+
 def desk_model() -> str:
-    return os.environ.get("DESK_MODEL", DEFAULT_MODEL)
+    return os.environ.get("DESK_MODEL") or DEFAULT_MODELS[provider() or "gemini"]
 
 
 def desk_available() -> bool:
-    """True when a key is configured; the UI shows `DESK OFFLINE` otherwise."""
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return provider() is not None
 
 
 # ---------- the brief ----------
@@ -201,7 +213,49 @@ def messages_for(req: dict[str, Any], brief_text: str) -> list[dict[str, Any]]:
     return turns
 
 
-def stream_answer(client: Any, req: dict[str, Any], brief_text: str) -> Iterator[str]:
+DECLINED = "\n\nThe desk declined this question."
+
+
+def stream_gemini(http: Any, req: dict[str, Any], brief_text: str) -> Iterator[str]:
+    """Yield the answer's text as Gemini streams it (generateContent over SSE). `http` is an
+    httpx.Client (or a test double with the same `stream(...)` shape)."""
+    body = {
+        "system_instruction": {"parts": [{"text": SYSTEM}]},
+        "contents": [
+            {
+                "role": "model" if m["role"] == "assistant" else "user",
+                "parts": [{"text": m["content"]}],
+            }
+            for m in messages_for(req, brief_text)
+        ],
+        "generationConfig": {"maxOutputTokens": 2048, "temperature": 0.4},
+    }
+    url = f"{GEMINI_BASE}/models/{desk_model()}:streamGenerateContent?alt=sse"
+    headers = {"x-goog-api-key": os.environ.get("GEMINI_API_KEY", "")}
+    with http.stream("POST", url, headers=headers, json=body, timeout=120.0) as res:
+        if res.status_code != 200:
+            yield f"The desk could not answer (Gemini returned HTTP {res.status_code})."
+            return
+        finish = None
+        for line in res.iter_lines():
+            if not line.startswith("data:"):
+                continue
+            try:
+                chunk = json.loads(line[5:].strip())
+            except ValueError:
+                continue
+            for cand in chunk.get("candidates", []):
+                finish = cand.get("finishReason", finish)
+                for part in cand.get("content", {}).get("parts", []):
+                    if part.get("text"):
+                        yield part["text"]
+            if "promptFeedback" in chunk and chunk["promptFeedback"].get("blockReason"):
+                finish = "SAFETY"
+    if finish in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST"):
+        yield DECLINED
+
+
+def stream_anthropic(client: Any, req: dict[str, Any], brief_text: str) -> Iterator[str]:
     """Yield the answer's text as it arrives. `client` is an anthropic.Anthropic (or a test
     double with the same `beta.messages.stream` shape)."""
     with client.beta.messages.stream(
@@ -216,4 +270,4 @@ def stream_answer(client: Any, req: dict[str, Any], brief_text: str) -> Iterator
         yield from stream.text_stream
         final = stream.get_final_message()
     if final.stop_reason == "refusal":
-        yield "\n\nThe desk declined this question."
+        yield DECLINED

@@ -30,14 +30,17 @@ A **desk** beside the redline (`frontend/src/components/Desk.tsx`, `backend/redl
   weaken the reading, and give no trade instruction, target, buy or sell. If the brief does not
   support an answer, it says so. The UI's footer reads `NOT INVESTMENT ADVICE · THE DESK READS
   THE MARKS, IT DOES NOT MAKE THEM`.
-- **Model and transport.** `claude-opus-5-5` by default (`DESK_MODEL` overrides), effort
-  `low`, server-side refusal fallbacks on, a refusal shown as `The desk declined this
-  question.` `POST /api/filings/<id>/desk` streams `text/plain` as the answer is written; the
-  browser renders it in serif paragraphs, with `THE DESK IS READING THE REDLINE…` while it
-  waits (no spinners). Up to 8 prior exchanges travel with each question.
-- **Off without a key.** `GET /api/desk` reports `{available, model}`; without
-  `ANTHROPIC_API_KEY` the route is 503 and the pane reads `THE DESK IS OFFLINE · NO API KEY
-  CONFIGURED ON THIS SERVER`. The SDK is imported on first use only.
+- **Model and transport.** Gemini when `GEMINI_API_KEY` is set (`gemini-2.5-flash` by
+  default, over `streamGenerateContent?alt=sse` with the project's `httpx`, no SDK), else
+  Claude when `ANTHROPIC_API_KEY` is set (`claude-opus-5-5`, effort `low`, server-side
+  refusal fallbacks on). `DESK_MODEL` overrides either. The same system prompt and the same
+  brief go to both. A refusal or safety block is shown as `The desk declined this question.`
+  `POST /api/filings/<id>/desk` streams `text/plain` as the answer is written; the browser
+  renders it in serif paragraphs, with `THE DESK IS READING THE REDLINE…` while it waits (no
+  spinners). Up to 8 prior exchanges travel with each question.
+- **Off without a key.** `GET /api/desk` reports `{available, provider, model}`; with neither
+  key the route is 503 and the pane reads `THE DESK IS OFFLINE · NO API KEY CONFIGURED ON
+  THIS SERVER`. The Anthropic SDK is imported on first use only.
 - **What does not change.** Severity, the ledes, the counts, the previews and the redline are
   rule-based as before; the desk never writes into them. No accounts: the profile is the
   browser's. No alerts.
@@ -47,8 +50,9 @@ A **desk** beside the redline (`frontend/src/components/Desk.tsx`, `backend/redl
   desk follows the text.
 
 ## Consequences
-- A new dependency (`anthropic==2.17.0`) and a new environment variable on Render
-  (`ANTHROPIC_API_KEY`; optional `DESK_MODEL`). Each question costs tokens: roughly the brief
+- A new dependency (`anthropic==2.17.0`, used only on the Claude path) and a new environment
+  variable on Render (`GEMINI_API_KEY`, Adam's choice on 2026-12-03; or `ANTHROPIC_API_KEY`;
+  optional `DESK_MODEL`). Each question costs tokens: roughly the brief
   (up to ~7k tokens) plus the answer.
 - The desk can be wrong in ways the rules cannot: it is a reading of the brief, labelled as
   such. The brief it read is reproducible from the redline JSON, so a wrong answer can be

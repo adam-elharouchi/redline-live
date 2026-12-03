@@ -3,6 +3,7 @@ the conversation keeps role alternation, and the route streams or refuses cleanl
 
 from __future__ import annotations
 
+import json
 from contextlib import contextmanager
 from typing import Any
 
@@ -281,20 +282,56 @@ def app_with(monkeypatch: pytest.MonkeyPatch, client: Any, found: bool = True) -
     return create_app(lambda: FakeConn(found), start_broker=False, desk_client=client).test_client()
 
 
+class FakeResponse:
+    def __init__(self, status: int, lines: list[str]) -> None:
+        self.status_code, self._lines = status, lines
+
+    def iter_lines(self):
+        yield from self._lines
+
+
+class FakeHttp:
+    """An httpx.Client double: records the request, answers with scripted SSE lines."""
+
+    def __init__(self, status: int, lines: list[str]) -> None:
+        self.calls: list[dict[str, Any]] = []
+        self._res = FakeResponse(status, lines)
+
+    @contextmanager
+    def stream(self, method: str, url: str, **kwargs: Any):
+        self.calls.append({"method": method, "url": url, **kwargs})
+        yield self._res
+
+
+def sse(obj: Any) -> str:
+    return "data: " + json.dumps(obj)
+
+
 def test_route_503_without_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("DESK_MODEL", raising=False)
     c = app_with(monkeypatch, FakeClient([]))
-    assert c.get("/api/desk").get_json() == {"available": False, "model": desk.DEFAULT_MODEL}
+    assert c.get("/api/desk").get_json() == {
+        "available": False,
+        "provider": None,
+        "model": "gemini-2.5-flash",
+    }
     r = c.post("/api/filings/7/desk", json={"question": "x"})
     assert r.status_code == 503
 
 
 def test_route_streams_the_answer(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     monkeypatch.setenv("DESK_MODEL", "claude-test")
     fake = FakeClient(["Tariffs ", "are new."])
     c = app_with(monkeypatch, fake)
-    assert c.get("/api/desk").get_json() == {"available": True, "model": "claude-test"}
+    assert c.get("/api/desk").get_json() == {
+        "available": True,
+        "provider": "anthropic",
+        "model": "claude-test",
+    }
     r = c.post(
         "/api/filings/7/desk",
         json={"question": "What is new?", "position": "short", "risk": "high"},
@@ -308,7 +345,68 @@ def test_route_streams_the_answer(monkeypatch: pytest.MonkeyPatch) -> None:
     assert call["messages"][-1]["content"].endswith("What is new?")
 
 
+def test_gemini_wins_and_streams_sse(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "a-key")
+    monkeypatch.delenv("DESK_MODEL", raising=False)
+    http = FakeHttp(
+        200,
+        [
+            sse({"candidates": [{"content": {"parts": [{"text": "Tariffs "}]}}]}),
+            "",
+            "event: ping",
+            sse(
+                {
+                    "candidates": [
+                        {"content": {"parts": [{"text": "are new."}]}, "finishReason": "STOP"}
+                    ]
+                }
+            ),
+        ],
+    )
+    monkeypatch.setattr(
+        "redline.api.app.redline_for",
+        lambda conn, fid: {
+            "filing": FILING,
+            "prior": PRIOR,
+            "redline": REDLINE,
+            "computed_at": "t",
+        },
+    )
+    c = create_app(lambda: FakeConn(True), start_broker=False, desk_http=http).test_client()
+    assert c.get("/api/desk").get_json() == {
+        "available": True,
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+    }
+    history = [{"role": "user", "content": "Earlier?"}, {"role": "assistant", "content": "Yes."}]
+    r = c.post(
+        "/api/filings/7/desk",
+        json={"question": "What is new?", "position": "long", "history": history},
+    )
+    assert r.status_code == 200 and r.get_data(as_text=True) == "Tariffs are new."
+    call = http.calls[0]
+    assert call["url"].endswith("/models/gemini-2.5-flash:streamGenerateContent?alt=sse")
+    assert call["headers"] == {"x-goog-api-key": "g-key"}
+    body = call["json"]
+    assert body["system_instruction"]["parts"][0]["text"] == desk.SYSTEM
+    assert [m["role"] for m in body["contents"]] == ["user", "model", "user"]
+    assert body["contents"][0]["parts"][0]["text"].startswith("BRIEF\nTRIMBLE INC. (TRMB)")
+    assert body["contents"][2]["parts"][0]["text"] == "What is new?"
+
+
+def test_gemini_errors_and_blocks_are_plain_text(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    req = desk.parse_request({"question": "x"})
+    assert list(desk.stream_gemini(FakeHttp(403, []), req, "B")) == [
+        "The desk could not answer (Gemini returned HTTP 403)."
+    ]
+    blocked = FakeHttp(200, [sse({"promptFeedback": {"blockReason": "SAFETY"}, "candidates": []})])
+    assert list(desk.stream_gemini(blocked, req, "B")) == [desk.DECLINED]
+
+
 def test_route_notes_a_refusal(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     c = app_with(monkeypatch, FakeClient([], stop_reason="refusal"))
     r = c.post("/api/filings/7/desk", json={"question": "x"})
@@ -316,6 +414,7 @@ def test_route_notes_a_refusal(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_route_400_and_404(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     assert (
         app_with(monkeypatch, FakeClient([]))

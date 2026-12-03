@@ -6,7 +6,8 @@
     GET /api/desk                         {available, model}: is the desk configured (ADR-0009)
     POST /api/filings/<id>/desk           the desk: streams a plain-text answer to a question
                                           about this filing's redline, for a stated position
-                                          and risk tolerance. 503 without ANTHROPIC_API_KEY.
+                                          and risk tolerance. 503 without GEMINI_API_KEY or
+                                          ANTHROPIC_API_KEY.
     GET /api/stream?after=<id>&replay=<run>
                                           SSE. `Last-Event-ID` (reconnect) wins over `after`.
                                           Replays every event after the cursor, then live.
@@ -142,6 +143,7 @@ def create_app(
     start_broker: bool = True,
     dist_dir: Path | None = None,
     desk_client: Any | None = None,
+    desk_http: Any | None = None,
 ) -> Flask:
     connect_fn = connect_fn or connect
     broker = broker or EventBroker(connect_fn)
@@ -150,6 +152,7 @@ def create_app(
     app.config["BROKER"] = broker
     app.config["CONNECT"] = connect_fn
     app.config["DESK_CLIENT"] = desk_client  # built on first use unless injected (tests)
+    app.config["DESK_HTTP"] = desk_http  # httpx client for Gemini, same rule
     if start_broker:
         broker.start()
 
@@ -204,12 +207,18 @@ def create_app(
 
     @app.get("/api/desk")
     def desk_status() -> Any:
-        return jsonify({"available": desk.desk_available(), "model": desk.desk_model()})
+        return jsonify(
+            {
+                "available": desk.desk_available(),
+                "provider": desk.provider(),
+                "model": desk.desk_model(),
+            }
+        )
 
     @app.post("/api/filings/<int:filing_id>/desk")
     def desk_ask(filing_id: int) -> Any:
         if not desk.desk_available():
-            abort(503, "The desk is offline: no ANTHROPIC_API_KEY is configured.")
+            abort(503, "The desk is offline: no GEMINI_API_KEY or ANTHROPIC_API_KEY is set.")
         try:
             req = desk.parse_request(request.get_json(silent=True))
         except desk.DeskRequestError as e:
@@ -218,12 +227,19 @@ def create_app(
             data = redline_for(conn, filing_id)
         if data is None or data["redline"] is None:
             abort(404, "No redline for this filing yet.")
-        if app.config["DESK_CLIENT"] is None:
-            import anthropic  # the SDK loads only when the desk is used
-
-            app.config["DESK_CLIENT"] = anthropic.Anthropic()
         brief_text = desk.brief(data["filing"], data["prior"], data["redline"])
-        body = desk.stream_answer(app.config["DESK_CLIENT"], req, brief_text)
+        if desk.provider() == "gemini":
+            if app.config["DESK_HTTP"] is None:
+                import httpx
+
+                app.config["DESK_HTTP"] = httpx.Client()
+            body = desk.stream_gemini(app.config["DESK_HTTP"], req, brief_text)
+        else:
+            if app.config["DESK_CLIENT"] is None:
+                import anthropic  # the SDK loads only when the desk is used
+
+                app.config["DESK_CLIENT"] = anthropic.Anthropic()
+            body = desk.stream_anthropic(app.config["DESK_CLIENT"], req, brief_text)
         return Response(
             stream_with_context(body),
             mimetype="text/plain",
