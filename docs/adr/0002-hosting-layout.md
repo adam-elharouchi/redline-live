@@ -36,6 +36,10 @@ Five things need a home: poller (every 15 min), worker (long-running, reclaims s
 ## Decision
 We chose **Option A on the free tier, with a GitHub Actions keep-awake ping every ~10 minutes**, because it keeps the cost at $0/week and gives one place to deploy and debug inside the Friday deadline. The ping keeps the poller and worker threads alive so the 20-min target holds with no visitors. Deploys happen only after CI passes on `main`.
 
+## Render service settings (as configured 2026-12-03)
+- Root directory `backend`; build `pip install -e . && cd ../frontend && npm ci && npm run build`; start `python -m redline.db.migrate && python -m redline.edgar.setup && gunicorn -c gunicorn.conf.py --workers 1 --worker-class gthread --threads 16 --bind 0.0.0.0:$PORT "redline.api.app:create_app()"`; health check `/healthz`; auto-deploy after CI checks pass; build filters `backend/**` and `frontend/**` (once included paths exist, only matching changes build).
+- Env: `DATABASE_URL` (Supabase pooler), `EDGAR_USER_AGENT`, `PYTHON_VERSION`, `NODE_VERSION=22.23.5`, and `GUNICORN_CMD_ARGS="--access-logfile -"`. The last one matters: Render's default `GUNICORN_CMD_ARGS` is `--preload --access-logfile - --bind=…`, and `--preload` loads the app (and starts the broker thread) in the master before fork, so the worker would have a dead broker and no job threads. `gunicorn.conf.py` refuses to start under `--preload` for that reason.
+
 ## Consequences
 - What gets easier: one deploy, one set of env vars, one log stream; replay has a long-running home.
 - What gets harder: background threads inside a web server need careful startup and shutdown; multi-process safety must be tested (I12).

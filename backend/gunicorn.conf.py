@@ -32,7 +32,12 @@ _runner = None
 
 def on_starting(server):  # noqa: ANN001
     if server.cfg.preload_app:
-        raise SystemExit("gunicorn --preload is not supported: job threads must start after fork")
+        # Render's default GUNICORN_CMD_ARGS is "--preload --access-logfile - --bind=…";
+        # the service sets GUNICORN_CMD_ARGS="--access-logfile -" to drop the preload.
+        raise SystemExit(
+            "gunicorn --preload is not supported: the broker and job threads must start after "
+            f"fork (GUNICORN_CMD_ARGS={os.environ.get('GUNICORN_CMD_ARGS')!r})"
+        )
 
 
 def post_worker_init(worker):  # noqa: ANN001
