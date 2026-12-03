@@ -83,9 +83,13 @@ export interface Snapshot {
   last_event_id: number;
   replay_run_id: number | null;
   watchlist: number;
+  /** The watched tickers, sorted: shown in the empty state and on the bar's count. */
+  tickers: string[];
   last_poll_at: string | null;
   /** The RUNNING replay a live viewer can join (§10.5 `WATCH REPLAY IN PROGRESS`). */
   active_run_id: number | null;
+  /** The newest FINISHED replay: the empty live feed links to it. */
+  latest_replay_run_id: number | null;
   replay: ReplayInfo | null;
 }
 

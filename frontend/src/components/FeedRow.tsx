@@ -53,7 +53,12 @@ export function FeedRow({ row, flash, onFlashEnd, replayRunId }: FeedRowProps) {
         {statusText(row.status)}
       </span>
       <span className="row__changes" role="cell">
-        {changes}
+        {changes !== "" && <span>{changes}</span>}
+        {ready && (
+          <a className="row__open" href={href} onClick={open} aria-label="Open the redline">
+            REDLINE →
+          </a>
+        )}
       </span>
     </div>
   );

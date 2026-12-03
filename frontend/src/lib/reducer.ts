@@ -15,7 +15,9 @@ export interface FeedState {
   replayRunId: number | null;
   replay: ReplayInfo | null;
   activeRunId: number | null;
+  latestReplayRunId: number | null;
   watchlist: number;
+  tickers: string[];
   lastPollAt: string | null;
   lastEventId: number;
   rows: FeedRow[];
@@ -39,7 +41,9 @@ export function initialState(replayRunId: number | null): FeedState {
     replayRunId,
     replay: null,
     activeRunId: null,
+    latestReplayRunId: null,
     watchlist: 0,
+    tickers: [],
     lastPollAt: null,
     lastEventId: 0,
     rows: [],
@@ -98,7 +102,9 @@ export function reduce(state: FeedState, action: Action): FeedState {
         replayRunId: s.replay_run_id,
         replay: s.replay,
         activeRunId: s.active_run_id,
+        latestReplayRunId: s.latest_replay_run_id,
         watchlist: s.watchlist,
+        tickers: s.tickers,
         lastPollAt: s.last_poll_at,
         lastEventId: s.last_event_id,
         rows: [...s.rows].sort(compareRows),

@@ -62,8 +62,29 @@
 .row__ticker {
   font-weight: 500;
 }
-.row__ticker a:hover {
+.row__ticker a {
   text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.row__ticker a:hover,
+.row--ready:hover .row__ticker a {
+  text-decoration-color: var(--ink);
+}
+/* READY rows say where they lead; the whole row is the link. */
+.row__changes {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.row__open {
+  flex: none;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  color: var(--graphite);
+}
+.row--ready:hover .row__open {
+  color: var(--ink);
 }
 .row__status {
   color: var(--graphite);
@@ -86,6 +107,29 @@
   color: var(--graphite);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
+  line-height: 1.6;
+}
+.feed__empty p {
+  margin: 0 0 var(--s-3);
+}
+.feed__empty a,
+.feed__note a {
+  color: var(--accent);
+}
+.feed__empty a:hover,
+.feed__note a:hover {
+  text-decoration: underline;
+}
+/* One line above the table: what this view is (replay, or an empty live feed). */
+.feed__note {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: var(--hairline);
+  color: var(--graphite);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.6;
+  max-width: 100ch;
 }
 
 /* A new row: one 600 ms --paper → #efe7d2 flash, no motion (CLAUDE.md). */
@@ -286,6 +330,32 @@
   color: var(--diff-modified);
   border-left-color: var(--diff-modified);
 }
+/* legend under the summary strip: the marks, shown with the marks themselves */
+.legend {
+  margin: var(--s-3) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  color: var(--graphite);
+}
+.legend del {
+  color: var(--diff-delete);
+  text-decoration: line-through;
+}
+.legend ins {
+  color: var(--diff-insert);
+  text-decoration: underline double;
+  text-underline-offset: 2px;
+}
+.legend__item--bar {
+  border-left: 2px solid var(--diff-modified);
+  padding-left: var(--s-2);
+}
+.legend__mobile {
+  display: none;
+}
 .redline__none {
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
@@ -309,6 +379,12 @@
   }
   .para__gutter:empty {
     display: none;
+  }
+  .legend__desk {
+    display: none;
+  }
+  .legend__mobile {
+    display: inline;
   }
 }
 

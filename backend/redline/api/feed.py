@@ -72,7 +72,14 @@ def feed_snapshot(conn: psycopg.Connection, replay_run_id: int | None) -> dict[s
         rows = conn.execute(FEED_SQL.format(view=where), (*params, FEED_LIMIT)).fetchall()
         # Status bar (CLAUDE.md layout): watchlist count, last completed poll, and the
         # §10.5 replay control: the RUNNING run a live viewer can join.
-        watchlist = conn.execute("SELECT count(*) AS n FROM companies").fetchone()
+        tickers = [
+            r["ticker"]
+            for r in conn.execute("SELECT ticker FROM companies ORDER BY ticker").fetchall()
+        ]
+        # The empty live feed points first-time visitors at the latest finished replay.
+        latest = conn.execute(
+            "SELECT id FROM replay_runs WHERE status = 'FINISHED' ORDER BY id DESC LIMIT 1"
+        ).fetchone()
         poll = conn.execute(
             "SELECT max(finished_at) AS t FROM poll_runs WHERE status = 'OK'"
         ).fetchone()
@@ -90,9 +97,11 @@ def feed_snapshot(conn: psycopg.Connection, replay_run_id: int | None) -> dict[s
         "rows": [feed_row(r) for r in rows],
         "last_event_id": last_event_id,
         "replay_run_id": replay_run_id,
-        "watchlist": int(watchlist["n"]) if watchlist else 0,
+        "watchlist": len(tickers),
+        "tickers": tickers,
         "last_poll_at": poll["t"].isoformat() if poll and poll["t"] else None,
         "active_run_id": int(active["id"]) if active else None,
+        "latest_replay_run_id": int(latest["id"]) if latest else None,
         "replay": replay_json(run),
     }
 

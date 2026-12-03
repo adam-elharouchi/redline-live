@@ -88,6 +88,20 @@ export function Redline({ filing, redline, priorFiledOn, replayRunId, formatDate
             </button>
           )}
         </div>
+        <p className="legend" aria-label="How to read the marks">
+          <span className="legend__item">
+            <del>DELETED</del>
+          </span>
+          <span className="legend__item">
+            <ins>INSERTED</ins>
+          </span>
+          <span className="legend__item legend__item--bar">CHANGED PARAGRAPH</span>
+          <span className="legend__item">
+            <span className="legend__desk">NOTES IN THE MARGIN</span>
+            <span className="legend__mobile">NOTES ABOVE EACH PARAGRAPH</span>
+          </span>
+          <span className="legend__item">CLICK A COUNT ABOVE TO FILTER</span>
+        </p>
       </header>
       <div className="redline__body">
         {blocks.map(({ block, paragraphs }, bi) => (

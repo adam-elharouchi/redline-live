@@ -15,6 +15,8 @@ export interface StatusBarProps {
   loaded: boolean;
   lastPollAt: string | null;
   watchlist: number;
+  /** Shown on hover of the count: which companies are watched. */
+  tickers: string[];
   activeRunId: number | null;
   error: string | null;
   formatTime: (iso: string) => string;
@@ -26,6 +28,7 @@ export function StatusBar({
   loaded,
   lastPollAt,
   watchlist,
+  tickers,
   activeRunId,
   error,
   formatTime,
@@ -72,7 +75,11 @@ export function StatusBar({
           </span>
         )}
         {replay !== null && <span className="bar__poll">START {replay.start_time_et} ET</span>}
-        {loaded && <span className="bar__count">{String(watchlist)} COMPANIES</span>}
+        {loaded && (
+          <span className="bar__count" title={`WATCHING ${tickers.join(" · ")}`}>
+            {String(watchlist)} COMPANIES
+          </span>
+        )}
       </span>
     </header>
   );

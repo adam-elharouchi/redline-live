@@ -21,6 +21,7 @@ export function App() {
         loaded={state.loaded}
         lastPollAt={state.lastPollAt}
         watchlist={state.watchlist}
+        tickers={state.tickers}
         activeRunId={state.activeRunId}
         error={state.error}
         formatTime={etTime}
@@ -33,7 +34,10 @@ export function App() {
           flashIds={state.flashIds}
           onFlashEnd={flashDone}
           replayRunId={route.replayRunId}
+          replay={state.replay}
           watchlist={state.watchlist}
+          tickers={state.tickers}
+          latestReplayRunId={state.latestReplayRunId}
           loaded={state.loaded}
         />
       )}
