@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "redline-local",
+      "url": "http://localhost:5001",
+      "port": 5001
+    }
+  ]
+}

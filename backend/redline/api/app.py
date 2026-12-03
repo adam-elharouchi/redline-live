@@ -2,6 +2,7 @@
 
     GET /api/feed?replay=<run>            rows + last_event_id from one snapshot (§8.3)
     GET /api/filings/<id>                 feed row + diffs.result JSON
+    GET /api/filings/<id>/preview         the hover preview: a few lines of what changed
     GET /api/stream?after=<id>&replay=<run>
                                           SSE. `Last-Event-ID` (reconnect) wins over `after`.
                                           Replays every event after the cursor, then live.
@@ -32,6 +33,7 @@ from flask import Flask, Response, abort, jsonify, request, send_from_directory
 
 from redline.api.broker import LIVE, Event, EventBroker, Subscriber, events_after
 from redline.api.feed import feed_snapshot, redline_for
+from redline.api.preview import preview_items
 from redline.config import BACKEND_DIR
 from redline.db.connection import connect
 
@@ -177,6 +179,21 @@ def create_app(
         if data is None:
             abort(404)
         return jsonify(data)
+
+    @app.get("/api/filings/<int:filing_id>/preview")
+    def preview(filing_id: int) -> Any:
+        with connect_fn() as conn:
+            data = redline_for(conn, filing_id)
+        if data is None:
+            abort(404)
+        redline = data["redline"]
+        return jsonify(
+            {
+                "filing": data["filing"],
+                "prior": data["prior"],
+                "preview": None if redline is None else preview_items(redline),
+            }
+        )
 
     @app.get("/api/stream")
     def stream() -> Any:

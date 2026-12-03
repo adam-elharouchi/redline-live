@@ -1,5 +1,5 @@
 // The three endpoints (DESIGN.md §8.3). Same origin in dev (Vite proxy) and prod (Flask).
-import type { FilingDetail, Snapshot } from "./types";
+import type { FilingDetail, PreviewResponse, Snapshot } from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -32,4 +32,8 @@ export function fetchFeed(replayRunId: number | null): Promise<Snapshot> {
 
 export function fetchFiling(id: number): Promise<FilingDetail> {
   return getJson<FilingDetail>(`/api/filings/${String(id)}`);
+}
+
+export function fetchPreview(id: number): Promise<PreviewResponse> {
+  return getJson<PreviewResponse>(`/api/filings/${String(id)}/preview`);
 }

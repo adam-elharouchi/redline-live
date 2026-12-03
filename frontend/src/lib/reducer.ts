@@ -4,7 +4,7 @@
 //   - an event for a filing we don't have inserts a new row (newest first) and flashes it once;
 //   - an event with id ≤ last_event_id was already applied (catch-up overlap, I8) and is dropped;
 //   - `reset` from the server, or a new snapshot, replaces everything (DESIGN.md §8.3).
-import type { Counts, FeedRow, ReplayInfo, Snapshot, Status, StreamEvent } from "./types";
+import type { Company, Counts, FeedRow, ReplayInfo, Snapshot, Status, StreamEvent } from "./types";
 
 export type Connection = "connecting" | "live" | "reconnecting";
 
@@ -18,6 +18,7 @@ export interface FeedState {
   latestReplayRunId: number | null;
   watchlist: number;
   tickers: string[];
+  companies: Company[];
   lastPollAt: string | null;
   lastEventId: number;
   rows: FeedRow[];
@@ -44,6 +45,7 @@ export function initialState(replayRunId: number | null): FeedState {
     latestReplayRunId: null,
     watchlist: 0,
     tickers: [],
+    companies: [],
     lastPollAt: null,
     lastEventId: 0,
     rows: [],
@@ -105,6 +107,7 @@ export function reduce(state: FeedState, action: Action): FeedState {
         latestReplayRunId: s.latest_replay_run_id,
         watchlist: s.watchlist,
         tickers: s.tickers,
+        companies: s.companies,
         lastPollAt: s.last_poll_at,
         lastEventId: s.last_event_id,
         rows: [...s.rows].sort(compareRows),

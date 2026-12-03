@@ -69,6 +69,31 @@ export interface Redline {
 
 // ---------- API envelopes ----------
 
+export interface Company {
+  ticker: string;
+  name: string;
+}
+
+/** One line of the hover preview (GET /api/filings/<id>/preview, api/preview.py). */
+export interface PreviewItem {
+  severity: Severity;
+  heading: string;
+  /** An excerpt for a block, the `"may" → "could"` change for a paragraph, or null. */
+  text: string | null;
+}
+
+export interface Preview {
+  items: PreviewItem[];
+  more: number;
+}
+
+export interface PreviewResponse {
+  filing: FeedRow;
+  prior: { accession: string; form: string; accepted_at: string } | null;
+  /** null until the filing is READY. */
+  preview: Preview | null;
+}
+
 export interface ReplayInfo {
   id: number;
   replay_date: string;
@@ -83,8 +108,10 @@ export interface Snapshot {
   last_event_id: number;
   replay_run_id: number | null;
   watchlist: number;
-  /** The watched tickers, sorted: shown in the empty state and on the bar's count. */
+  /** The watched tickers, sorted: shown on the bar's count. */
   tickers: string[];
+  /** Every watched company, sorted by ticker: the watchlist lists them all (ADR-0008). */
+  companies: Company[];
   last_poll_at: string | null;
   /** The RUNNING replay a live viewer can join (§10.5 `WATCH REPLAY IN PROGRESS`). */
   active_run_id: number | null;

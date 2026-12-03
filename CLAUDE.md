@@ -214,16 +214,18 @@ CI runs on every push: ruff, pytest (Postgres service container), `python -m red
 ```
 
 ### Layout
-- **Feed (default view):** a full-width table. Columns: `TIME (ET)` · `TICKER` · `FORM` · `STATUS` · `CHANGES`. Every row is mono, about 32 px high, with hairline rules between rows.
+- **Watchlist (default view, ADR-0008):** a full-width table with one row per watched company. Columns: `TICKER` · `COMPANY` · `LATEST 10-K` · `STATUS` · `CHANGES VS PRIOR 10-K`. Every row is mono, about 32 px high, with hairline rules between rows. Companies that have filed come first (newest first); the rest read `NO 10-K YET`.
   - STATUS moves through `RECEIVED → PARSING → DIFFING → READY` (or `FAILED`), updating in place.
-  - A new row enters with a single 600 ms `--paper` → `#efe7d2` background flash. No sliding.
+  - A new filing flashes its company's row once, 600 ms `--paper` → `#efe7d2`. No sliding.
+  - ≥ 1024 px: a preview pane beside the list (sticky). Hovering a row shows what changed in its latest 10-K: the filing line, the counts, then up to 6 `NEW RISK` / `REMOVED` / `STRENGTHENED` / `SOFTENED` lines in the marks' colours, and `OPEN THE FULL REDLINE →`. Clicking a READY row opens the redline.
+  - Narrower: tapping a row opens the same preview under it.
 - **Status bar (top):** `● LIVE` (accent dot), last poll time, and the watchlist count. During replay it reads `REPLAY · 60× · 2026-02-26` in place of `● LIVE`.
 - **Redline view:**
   - A filing text column of 68ch max in Source Serif 4 on the left, with margin notes in a 200 px right gutter.
   - Margin notes are mono `--text-xs`, for example `NEW RISK`, `REMOVED`, `SOFTENED: "could" → "may"`.
   - Header line: `NVDA · 10-K · FILED 2026-02-25 · vs 10-K 2025-02-26`.
   - A summary strip lists counts by severity; clicking a count filters to those paragraphs.
-- **Mobile:** the feed drops the CHANGES column into a second line per row. The redline moves margin notes inline, above each paragraph.
+- **Mobile:** the watchlist drops STATUS · CHANGES into a second line per row. The redline moves margin notes inline, above each paragraph.
 
 ### Copy voice
 Wire-service terse. Examples: `6 ADDED · 2 REMOVED · 11 SOFTENED`, `NO MATERIAL CHANGES`, `PARSE FAILED: ITEM 1A NOT FOUND`. No exclamation marks or marketing copy.
@@ -240,7 +242,7 @@ Wire-service terse. Examples: `6 ADDED · 2 REMOVED · 11 SOFTENED`, `NO MATERIA
 - Centered body text
 
 ### Screenshot critique loop (mandatory after any UI change)
-1. Run `npm run shots` against the backend running in replay mode with seeded data.
+1. Run `npm run shots` against the backend running in replay mode with seeded data (feed, preview, redline, empty).
 2. Open every PNG with the Read tool.
 3. Write exactly 3 ranked issues against the anchors, the BANNED list, the spacing scale and mobile layout.
 4. Fix them, re-run, and only then report done.

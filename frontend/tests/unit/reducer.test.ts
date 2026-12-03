@@ -31,6 +31,10 @@ function snapshot(rows: FeedRow[], last_event_id: number, replay_run_id: number 
     replay_run_id,
     watchlist: 12,
     tickers: ["GS", "NVDA"],
+    companies: [
+      { ticker: "GS", name: "GOLDMAN SACHS GROUP INC" },
+      { ticker: "NVDA", name: "NVIDIA CORP" },
+    ],
     last_poll_at: "2026-02-25T22:30:04Z",
     active_run_id: null,
     latest_replay_run_id: 3,

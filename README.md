@@ -46,6 +46,7 @@ Everything runs in one Render free web service: gunicorn with one gthread worker
   - [ADR-0005](docs/adr/0005-sse-delivery.md): Server-Sent Events with Last-Event-ID resume, fed by polling the events table
   - [ADR-0006](docs/adr/0006-edgar-detection.md): detect filings with per-company submissions JSON; fail over to the latest-filings feed
   - [ADR-0007](docs/adr/0007-tuesday-scope-cut.md): Tuesday scope cut, which parts of the approved design shipped
+  - [ADR-0008](docs/adr/0008-watchlist-view.md): the default view is the watchlist with a hover preview, not a bare event feed
 - [docs/severity.md](docs/severity.md): the exact tagging rules with real examples · [docs/tasks.md](docs/tasks.md): the session log with what was verified when.
 
 ## Commands
@@ -76,7 +77,7 @@ gunicorn -c gunicorn.conf.py --workers 1 --worker-class gthread --threads 16 \
 npm ci && npx playwright install chromium
 npm run dev                                      # http://localhost:5173, proxies /api to :5001
 npm test && npm run typecheck && npm run lint && npm run build
-SHOTS_BASE_URL=https://redline-live.onrender.com SHOTS_QUERY='?replay=3' npm run shots   # screenshots/{390,768,1440}-{feed,redline,empty}.png
+SHOTS_BASE_URL=https://redline-live.onrender.com SHOTS_QUERY='?replay=3' npm run shots   # screenshots/{390,768,1440}-{feed,preview,redline,empty}.png
 ```
 
 Environment: `DATABASE_URL` (Postgres; on Supabase use the session pooler, the client sets `prepare_threshold=None`) and `EDGAR_USER_AGENT` (your name and contact, see below). `backend/.env.example` lists them; `.env` is never committed.

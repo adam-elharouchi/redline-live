@@ -33,13 +33,33 @@
   color: var(--graphite);
 }
 
-/* ---------- feed ---------- */
+/* ---------- watchlist (ADR-0008) ---------- */
+/* Wide: the roster with the preview pane beside it, sticky under the bar. */
+.watch {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .watch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46ch;
+    align-items: start;
+  }
+  .preview--aside {
+    position: sticky;
+    top: 0;
+    min-height: calc(100vh - 41px);
+    max-height: calc(100vh - 41px);
+    overflow-y: auto;
+    border-left: var(--hairline);
+  }
+}
 .feed {
   width: 100%;
+  min-width: 0;
 }
 .row {
   display: grid;
-  grid-template-columns: 10ch 7ch 6ch 12ch minmax(0, 1fr);
+  grid-template-columns: 7ch minmax(0, 1fr) 12ch 12ch minmax(0, 32ch) 9ch;
   column-gap: var(--s-4);
   align-items: center;
   min-height: 32px;
@@ -47,6 +67,7 @@
   border-bottom: var(--hairline);
   font-size: var(--text-sm);
   white-space: nowrap;
+  outline: none;
 }
 .row--head {
   font-size: var(--text-xs);
@@ -56,8 +77,14 @@
 .row--ready {
   cursor: pointer;
 }
-.row--ready:hover {
+.row--ready:hover,
+.row--shown,
+.row--expanded,
+.row:focus-visible {
   background: #efe7d2;
+}
+.row:focus-visible {
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .row__ticker {
   font-weight: 500;
@@ -71,21 +98,11 @@
 .row--ready:hover .row__ticker a {
   text-decoration-color: var(--ink);
 }
-/* READY rows say where they lead; the whole row is the link. */
-.row__changes {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s-4);
+.row__company {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.row__open {
-  flex: none;
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  color: var(--graphite);
-}
-.row--ready:hover .row__open {
-  color: var(--ink);
-}
+.row__date,
 .row__status {
   color: var(--graphite);
 }
@@ -96,10 +113,21 @@
 .row[data-status="FAILED"] .row__changes {
   color: var(--accent);
 }
-/* CHANGES wraps rather than truncating: a count cut off is a count lost. */
+/* CHANGES wraps rather than truncating: a count cut off is a count lost. The last column says
+   where the row leads (REDLINE →, or PREVIEW on a narrow screen). */
 .row__changes {
   white-space: normal;
   padding: var(--s-2) 0;
+}
+.row__open {
+  text-align: right;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  color: var(--graphite);
+}
+.row--ready:hover .row__open,
+.row--shown .row__open {
+  color: var(--ink);
 }
 .feed__empty {
   margin: 0;
@@ -109,18 +137,15 @@
   letter-spacing: var(--tracking-label);
   line-height: 1.6;
 }
-.feed__empty p {
-  margin: 0 0 var(--s-3);
-}
-.feed__empty a,
-.feed__note a {
+.feed__note a,
+.preview__open {
   color: var(--accent);
 }
-.feed__empty a:hover,
-.feed__note a:hover {
+.feed__note a:hover,
+.preview__open:hover {
   text-decoration: underline;
 }
-/* One line above the table: what this view is (replay, or an empty live feed). */
+/* One line above the table: what this view is (a replay, or a live list still waiting). */
 .feed__note {
   margin: 0;
   padding: var(--s-3) var(--s-4);
@@ -146,7 +171,94 @@
   animation: row-flash 600ms var(--ease) 1;
 }
 
-/* Mobile: CHANGES drops to a second line per row. */
+/* ---------- preview pane ---------- */
+.preview {
+  padding: var(--s-5) var(--s-4) var(--s-6);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+}
+.preview__hint {
+  margin: 0 0 var(--s-5);
+  padding-bottom: var(--s-3);
+  border-bottom: var(--hairline);
+  color: var(--graphite);
+  line-height: 1.6;
+}
+.preview__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+}
+.preview__meta {
+  margin: 0 0 var(--s-3);
+  color: var(--graphite);
+  line-height: 1.6;
+}
+.preview__items {
+  list-style: none;
+  margin: var(--s-4) 0;
+  padding: 0;
+}
+.preview__item {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0 0 var(--s-4);
+  padding-left: var(--s-3);
+  border-left: 2px solid var(--graphite);
+}
+.preview__item--insert {
+  border-left-color: var(--diff-insert);
+}
+.preview__item--insert .preview__label {
+  color: var(--diff-insert);
+}
+.preview__item--delete {
+  border-left-color: var(--diff-delete);
+}
+.preview__item--delete .preview__label {
+  color: var(--diff-delete);
+}
+.preview__item--modified {
+  border-left-color: var(--diff-modified);
+}
+.preview__item--modified .preview__label {
+  color: var(--diff-modified);
+}
+.preview__label {
+  font-weight: 500;
+}
+/* The filing's own words are set in the redline's serif, as they are on the page. */
+.preview__heading {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.preview__text {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: var(--graphite);
+}
+.preview__open {
+  display: inline-block;
+  margin-top: var(--s-2);
+}
+/* Narrow: the preview opens under its row. */
+.entry > .preview {
+  border-bottom: var(--hairline);
+  background: #faf7f0;
+}
+
+/* Tablet: no pane; COMPANY and CHANGES share the width. */
+@media (max-width: 1023px) {
+  .row {
+    grid-template-columns: 7ch minmax(12ch, 1fr) 12ch 12ch minmax(0, 1.5fr) 8ch;
+  }
+}
+/* Mobile: STATUS · CHANGES drop to a second line. */
 @media (max-width: 767px) {
   .bar {
     gap: var(--s-3);
@@ -159,25 +271,47 @@
     display: none;
   }
   .row {
-    grid-template-columns: 11ch 7ch 5ch minmax(0, 1fr);
+    grid-template-columns: 7ch minmax(0, 1fr) 11ch;
     grid-template-rows: auto auto;
     column-gap: var(--s-2);
     padding-top: var(--s-2);
     padding-bottom: var(--s-2);
     min-height: 0;
   }
-  .row--head .row__changes {
+  .row--head .row__status,
+  .row--head .row__changes,
+  .row--head .row__open {
     display: none;
   }
   .row--head {
     grid-template-rows: auto;
   }
-  .row__changes {
+  .row__status {
+    grid-column: 1 / 2;
+    grid-row: 2;
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    padding-top: var(--s-1);
+    white-space: normal;
+  }
+  .row[data-status="NONE"] .row__status {
     grid-column: 1 / -1;
+  }
+  .row__changes {
+    grid-column: 2 / 3;
+    grid-row: 2;
     padding: var(--s-1) 0 0;
     color: var(--graphite);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
   }
-  .row__changes:empty {
+  .row__open {
+    grid-column: 3 / 4;
+    grid-row: 2;
+    padding-top: var(--s-1);
+  }
+  .row[data-status="NONE"] .row__changes,
+  .row[data-status="NONE"] .row__open {
     display: none;
   }
 }

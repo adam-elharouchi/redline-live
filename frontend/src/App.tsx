@@ -1,8 +1,8 @@
-// Two views over one feed state: the feed at "/" (live) or "/?replay=<run_id>", and the redline
+// Two views over one feed state: the watchlist at "/" (live) or "/?replay=<run_id>", and the redline
 // at "/filings/<id>". The status bar stays on both so the replay banner never disappears.
-import { Feed } from "./components/Feed";
 import { Redline } from "./components/Redline";
 import { StatusBar } from "./components/StatusBar";
+import { Watchlist } from "./components/Watchlist";
 import { etDate, etTime } from "./lib/format";
 import { useRoute } from "./lib/router";
 import { useFeed } from "./lib/useFeed";
@@ -29,14 +29,13 @@ export function App() {
       {route.filingId !== null ? (
         <FilingView id={route.filingId} replayRunId={route.replayRunId} />
       ) : (
-        <Feed
+        <Watchlist
           rows={state.loaded ? state.rows : []}
+          companies={state.companies}
           flashIds={state.flashIds}
           onFlashEnd={flashDone}
           replayRunId={route.replayRunId}
           replay={state.replay}
-          watchlist={state.watchlist}
-          tickers={state.tickers}
           latestReplayRunId={state.latestReplayRunId}
           loaded={state.loaded}
         />
