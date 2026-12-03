@@ -120,6 +120,25 @@
 
 **6.7 done (2026-12-03, Session 6 item 6):** nine shots at 390/768/1440 (`SHOTS_BASE_URL=https://redline-live.onrender.com SHOTS_QUERY='?replay=3' SHOTS_FILING_ID=24 npm run shots`) plus two scrolled to the first margin note. Ranked and fixed (commit 1af2390, re-shot on the deployed build): (1) at 390 px the replay banner filled the bar and `12 COMPANIES` was clipped, so the count is dropped in the replay view on mobile; (2) the first second after load rendered `RECONNECTING…` with `0 COMPANIES` / `LAST POLL —` because the reducer's `connecting` state was treated as down; the bar now shows no mode and no counts until the snapshot and the `: connected` frame arrive; (3) `STRENGTHENED: "may" → "can"` wrapped after the arrow in the 200 px gutter; notes now put the label and the change on two lines. Also: the shots spec waits for real feed content instead of 800 ms (the first pass caught `LOADING…` against Render). Seen, not a UI issue: TRMB's wholly inserted tariff bullet and wholly struck infrastructure bullet are tagged REWORDED by the backend (bar, no note); that is the severity rule, logged for ADR-0004's limitations in the README.
 
+**6.8/6.9 done (2026-12-03, Session 6 items 7–8):** README.md (commit 078acaf). `docs/demo.gif` recorded from the live site on replay run 4 with Playwright frames assembled by Pillow (880 px, 24 frames, 11 s, 1.7 MB): MELI lands, TRMB and UHS tick in with the flash, TRMB opens as the redline, scroll to the first margin note. `docs/linkedin.md` drafted for Adam to edit. Run 4 itself died at +18 s: the Supabase session dropped the idle connection between UHS and NVDA (`SSL error: unexpected eof`), and `finish_run(FAILED)` on the dead connection failed too, leaving the run RUNNING (so `WATCH REPLAY IN PROGRESS` stayed on the live view and the next run would have been refused). Fixed in `replay.py`: a failure now marks the run FAILED on a fresh connection when the original is gone; run 4 was set FAILED by hand. Runs 1–3 FINISHED.
+
+**Definition of done walk (2026-12-03):**
+| Box | | Evidence |
+|---|---|---|
+| DESIGN.md approved, ≥ 4 ADRs | ✅ | 13 of 13 sections `☑ APPROVED`; 7 ADRs in `docs/adr/` |
+| eval ≥ 9/10 in CI | ✅ | `python -m redline.eval` 10/10; CI step "Parser eval" fails under 9 |
+| Poller twice → zero duplicates | ✅ | `test_i1_polling_twice_creates_zero_duplicates` (`tests/integration/test_poller_db.py`) |
+| Worker killed mid-job → retried | ✅ | `test_i2_killed_worker_job_is_reclaimed_and_reaches_ready` (`test_crash_recovery.py`, real SIGKILL) |
+| Diff correct on 3 hand-checked pairs | ✅ | UHS, WTW, TRMB redlines in `backend/tests/eval/redlines/`; Adam 2026-12-03: "they look good" |
+| Replay streams; dropped connection resumes | ✅ | `test_i7_resume_sends_exactly_the_missed_events`, `test_i8_snapshot_then_stream_has_no_gap_and_no_duplicate`; recorded proof: live run 3 with a 28 s socket cut, page == API after (tasks.md 6.5/6.6) |
+| EDGAR User-Agent and ≤ 5 req/s | ✅ | `test_u10_every_request_sends_the_configured_user_agent`, `test_u9_fifteen_requests_never_exceed_five_per_second`, `test_u9_limit_holds_across_threads` (`tests/unit/test_edgar_client.py`) |
+| Deployed live URL; CI green on main | ✅ | https://redline-live.onrender.com serves the feed; CI success on 078acaf |
+| README: GIF, diagram, DESIGN + ADR links, commands, attribution | ✅ | `README.md`; `docs/demo.gif` present; every relative link checked |
+| Screenshot loop, 3 widths, nothing BANNED | ✅ | nine PNGs against the deployed app (6.7); no gradients, rounded corners, spinners, emoji or toasts |
+| LinkedIn post drafted | ✅ | `docs/linkedin.md` (draft; Adam edits and posts) |
+
+Tests: 131 backend (unit + integration), 13 frontend (reducer). Session 6 hours: ~4.5 h against the 4 h budget (Render preload failure and the resume proof took the extra).
+
 **Thursday-night gate:** if the checkpoint isn't green, use ADR-0007's pre-authorized fallbacks (greedy 1:1, then single-level matching), then the rest of §13. Friday becomes UI + deploy only.
 
 ---

@@ -260,7 +260,14 @@ def run(
             if fid is not None:
                 inserted.append(fid)
     except Exception:
-        finish_run(conn, run_id, "FAILED")
+        # The failure may be the connection itself (a pooler dropping an idle session between
+        # two filings). Marking FAILED on a dead connection would leave the run RUNNING forever,
+        # which blocks the next run and keeps WATCH REPLAY IN PROGRESS on the live view.
+        try:
+            finish_run(conn, run_id, "FAILED")
+        except psycopg.OperationalError:
+            with connect() as fresh:
+                finish_run(fresh, run_id, "FAILED")
         raise
     finish_run(conn, run_id)
     return inserted
