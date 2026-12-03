@@ -4,7 +4,7 @@
 
 Live: **https://redline-live.onrender.com** · Replay of 2026-02-25 at 60×: `/?replay=<run_id>` (started from the CLI, see below)
 
-![Demo: a replay starts, company rows tick in, hovering TRMB previews what changed, the 10-K opens as a redline with margin notes](docs/demo.gif)
+![Demo: a replay starts, filings land as the lead and rows with their ledes, hovering TRMB shows the marked galley, the 10-K opens as a redline with margin notes](docs/demo.gif)
 
 ## How it works
 
