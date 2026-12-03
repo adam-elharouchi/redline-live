@@ -12,9 +12,9 @@
 |---|---|---|---|---|
 | Adam pre-work (before S3) | 0.75 | 1.65 | not recorded (1.65 assumed) | ✅ done |
 | 3 · Tue | 4.0 | 4.25 | **2.5** | ✅ done, 1.75 h under its estimate |
-| 4 · Wed | 4.0 | 4.05 | **2.0** | ✅ done, 2.05 h under its estimate |
+| 4 · Wed | 4.0 | 4.05 | **3.0** | ✅ done, 1.05 h under its estimate |
 | Adam · Wed night | 1.5 | 1.60 | | ⚠ +0.10 |
-| 5 · Thu | 4.0 | 4.45 | | ⚠ +0.45 |
+| 5 · Thu | 4.0 | 4.45 | **3.5** | ✅ done, 0.95 h under its estimate |
 | 6 · Fri | 4.0 | 4.35 | | ⚠ +0.35 |
 | **Total** | **17.0** | | **16.55** (actuals + remaining estimates) | **✅ 0.45 h under** (was +1.6, then +2.9) |
 
@@ -104,7 +104,16 @@
 | 5.9 | Redline summaries for the 3 chosen pairs; Adam checks them; one full live replay to warm the cache | DoD, §9.1 | — | Adam signs off on 3 diffs; `documents` holds all replay docs | 0.4 |
 | | | | | **Session total** | **4.45 ⚠** |
 
-*Cut by ADR-0007:* I6, I8, U12, the `: ping` keepalive.
+*Cut by ADR-0007:* I6, I8, U12, the `: ping` keepalive. **Adam kept them all** (2026-12-02: "don't cut anything"); all four are built and green.
+
+**Session 5 status (2026-12-03):** 5.2–5.9 done in **3.5 h** (4.45 estimated); the commit is `session-5: diff, severity, sse resume, replay`. Spent so far: pre-work 1.65 + S3 2.5 + S4 3.0 + Wed night 1.6 + S5 3.5 = **12.25 h**; S6 estimated 4.35 → 16.6 h against the 17 h budget.
+- 5.1 **incomplete at Adam's call**: Q2 and Q3 (1–2) answered correctly; Q1's three specifics and the test name in Q3.3 were left open when Adam said "move to the matcher". Claude explained the answers at the end of the session at Adam's request.
+- 5.3: threshold **0.5** confirmed; table and notes in ADR-0003. Only UHS was labeled (AVY lists exist, unlabeled).
+- 5.5: severity.md example #5 corrected to `"will" → "can"` (the rule was right, the doc had applied it to one of two edits).
+- 5.8: the replay day has **9** fixture filings, not 10 (CRL filed 2026-02-18), and with the §9.4 start of 16:03 ET **5** fire in the demo (MELI, TRMB, UHS, NVDA, GS); DESIGN.md §9.1/§11.4 annotated. The warm-cache replay against EDGAR (5.9, second half) is not done yet: the local run used the fixture seed.
+- 5.9: redlines written to `backend/tests/eval/redlines/{UHS,WTW,TRMB}.txt`; **Adam checked them 2026-12-03: "they look good."** Flagged for the record as probable false tags accepted under ADR-0003/0004: UHS P6 STRENGTHENED (heavy rewrite), TRMB ESG→Sustainability rename (REMOVED + NEW RISK, block Jaccard 0.35).
+- Tests: 126 (unit 86 incl. U6 ×13, U7 ×12, U8 ×14, U12 ×4; integration 40 incl. I6, I7, I8, I9).
+
 **Thursday-night gate:** if the checkpoint isn't green, use ADR-0007's pre-authorized fallbacks (greedy 1:1, then single-level matching), then the rest of §13. Friday becomes UI + deploy only.
 
 ---

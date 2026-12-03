@@ -7,8 +7,12 @@
 One job, with the heartbeat refreshed between every step and before every EDGAR call (§4.4):
   claim (§4.6) → fetch submissions + document → parse Item 1A + content check (§5)
   → previous comparable filing (§3.5: BASELINE row, or READY "NO PRIOR 10-K")
-  → DIFFING → stub diff + READY + event in ONE transaction (§4.3).
-The real diff replaces the stub in Session 5.
+  → DIFFING → redline (§6–§7, pure) → diff row + READY + event in ONE transaction (§4.3).
+
+Replay (§9.2) inserts its RECEIVED rows with `prev_filing_id` already set, from its
+manifest. When both documents are in the `documents` cache (`--seed-from-fixtures`), the
+worker takes `cached_pair` and makes no EDGAR request at all; otherwise it resolves the pair
+from EDGAR exactly like a live filing.
 
 Failures (§4.5, §12):
 - EDGAR trouble is temporary: back to RECEIVED, next_attempt_at = now() + 4 min.
@@ -34,6 +38,8 @@ from psycopg.types.json import Jsonb
 
 from redline.db.connection import connect
 from redline.db.events import insert_event
+from redline.diff.redline import Redline, build_redline
+from redline.diff.severity import RULES_VERSION
 from redline.edgar.client import EdgarClient, EdgarError, EdgarHTTPError, RunAborted
 from redline.edgar.poller import parse_accepted
 from redline.edgar.submissions import (
@@ -54,7 +60,6 @@ log = logging.getLogger("redline.worker")
 MAX_ATTEMPTS = 3  # §4.5
 RETRY_DELAY = "4 minutes"  # §4.5 fixed wait between attempts
 IDLE_SLEEP_S = 5.0
-STUB_RULES_VERSION = 0  # Session 5 replaces the stub diff
 
 
 def stale_seconds() -> int:
@@ -165,6 +170,27 @@ def get_document(conn: psycopg.Connection, client: EdgarClient, cik: str, filing
     return html
 
 
+def cached_document(conn: psycopg.Connection, accession: str) -> str | None:
+    row = conn.execute(
+        "SELECT raw_html FROM documents WHERE accession_number = %s", (accession,)
+    ).fetchone()
+    return None if row is None else str(row["raw_html"])
+
+
+def cached_pair(conn: psycopg.Connection, job: dict[str, Any]) -> tuple[str, str] | None:
+    """(current html, prior html) when the pair is pre-resolved and both are cached."""
+    if job["prev_filing_id"] is None:
+        return None
+    prior = conn.execute(
+        "SELECT accession_number FROM filings WHERE id = %s", (job["prev_filing_id"],)
+    ).fetchone()
+    html = cached_document(conn, job["accession_number"])
+    prior_html = cached_document(conn, prior["accession_number"]) if prior else None
+    if html is None or prior_html is None:
+        return None
+    return html, prior_html
+
+
 def item1a_text(html: str) -> str:
     """Extract + §5.5 content check. Raises PermanentFailure with the §12 string."""
     try:
@@ -250,22 +276,50 @@ def ensure_baseline(
 
 
 def finish_ready(
-    conn: psycopg.Connection, job: dict[str, Any], prev_id: int | None, reason: str | None
+    conn: psycopg.Connection,
+    job: dict[str, Any],
+    prev_id: int | None,
+    reason: str | None,
+    redline: Redline | None = None,
 ) -> None:
-    """§4.3: stub diff + READY + event in ONE transaction. A crash before commit leaves none."""
+    """§4.3: diff row + READY + event in ONE transaction. A crash before commit leaves none.
+
+    The event payload carries the counts and the §7.4 CHANGES text, so the feed row can be
+    updated from the event alone (§8.1).
+    """
+    extra: dict[str, Any] = {"reason": reason}
     with conn.transaction():
-        if prev_id is not None:
+        if prev_id is not None and redline is not None:
+            c = redline.counts
             conn.execute(
                 """
                 INSERT INTO diffs (filing_id, prev_filing_id, rules_version, added_count,
                                    removed_count, softened_count, strengthened_count,
                                    reworded_count, result)
-                VALUES (%s, %s, %s, 0, 0, 0, 0, 0, %s)
-                ON CONFLICT (filing_id) DO UPDATE SET result = EXCLUDED.result,
-                       prev_filing_id = EXCLUDED.prev_filing_id, computed_at = now()
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (filing_id) DO UPDATE SET
+                       prev_filing_id = EXCLUDED.prev_filing_id,
+                       rules_version = EXCLUDED.rules_version,
+                       added_count = EXCLUDED.added_count,
+                       removed_count = EXCLUDED.removed_count,
+                       softened_count = EXCLUDED.softened_count,
+                       strengthened_count = EXCLUDED.strengthened_count,
+                       reworded_count = EXCLUDED.reworded_count,
+                       result = EXCLUDED.result, computed_at = now()
                 """,
-                (job["id"], prev_id, STUB_RULES_VERSION, Jsonb({"stub": True})),
+                (
+                    job["id"],
+                    prev_id,
+                    RULES_VERSION,
+                    c["added"],
+                    c["removed"],
+                    c["softened"],
+                    c["strengthened"],
+                    c["reworded"],
+                    Jsonb(redline.to_json()),
+                ),
             )
+            extra.update(counts=c, changes=redline.summary)
         conn.execute(
             """
             UPDATE filings SET status = 'READY', status_reason = %s, prev_filing_id = %s,
@@ -274,7 +328,7 @@ def finish_ready(
             """,
             (reason, prev_id, job["id"]),
         )
-        insert_event(conn, job["id"], "READY", _payload(job, reason=reason), job["replay_run_id"])
+        insert_event(conn, job["id"], "READY", _payload(job, **extra), job["replay_run_id"])
 
 
 def process(conn: psycopg.Connection, client: EdgarClient, job: dict[str, Any]) -> None:
@@ -287,22 +341,48 @@ def process(conn: psycopg.Connection, client: EdgarClient, job: dict[str, Any]) 
         fail_final(conn, job, f"FAILED: {job['status_reason'] or 'UNKNOWN'} · 3 ATTEMPTS")
         return
     try:
-        current, prior = load_filings(conn, client, job)
-        heartbeat(conn, job["id"])
-        html = get_document(conn, client, job["cik"], current)
-        heartbeat(conn, job["id"])
-        text = item1a_text(html)
-        with conn.transaction():
-            conn.execute("UPDATE filings SET item_1a_text = %s WHERE id = %s", (text, job["id"]))
-        if prior is None:
-            finish_ready(conn, job, None, f"NO PRIOR {job['form']}")
-            return
-        prev_id = ensure_baseline(conn, client, job, prior)
-        heartbeat(conn, job["id"])
+        pair = cached_pair(conn, job)
+        if pair is not None:
+            html, prior_html = pair
+            prev_id = int(job["prev_filing_id"])
+            text = item1a_text(html)
+            with conn.transaction():
+                conn.execute(
+                    "UPDATE filings SET item_1a_text = %s WHERE id = %s", (text, job["id"])
+                )
+            has_text = conn.execute(
+                "SELECT item_1a_text IS NOT NULL AS t FROM filings WHERE id = %s", (prev_id,)
+            ).fetchone()
+            if not (has_text and has_text["t"]):
+                try:
+                    prior_text = item1a_text(prior_html)
+                except PermanentFailure as exc:
+                    raise PermanentFailure(f"{exc.args[0]} (PRIOR {job['form']})") from exc
+                with conn.transaction():
+                    conn.execute(
+                        "UPDATE filings SET item_1a_text = %s WHERE id = %s", (prior_text, prev_id)
+                    )
+        else:
+            current, prior = load_filings(conn, client, job)
+            heartbeat(conn, job["id"])
+            html = get_document(conn, client, job["cik"], current)
+            heartbeat(conn, job["id"])
+            text = item1a_text(html)
+            with conn.transaction():
+                conn.execute(
+                    "UPDATE filings SET item_1a_text = %s WHERE id = %s", (text, job["id"])
+                )
+            if prior is None:
+                finish_ready(conn, job, None, f"NO PRIOR {job['form']}")
+                return
+            prev_id = ensure_baseline(conn, client, job, prior)
+            heartbeat(conn, job["id"])
+            prior_html = get_document(conn, client, job["cik"], prior)  # cache hit: just fetched
         set_status(conn, job, "DIFFING")
         heartbeat(conn, job["id"])
-        finish_ready(conn, job, prev_id, None)
-        log.info("%s %s READY", job["ticker"], job["accession_number"])
+        redline = build_redline(prior_html, html)  # pure; a crash here is reclaimed as DIFFING
+        finish_ready(conn, job, prev_id, None, redline)
+        log.info("%s %s READY: %s", job["ticker"], job["accession_number"], redline.summary)
     except PermanentFailure as exc:
         fail_final(conn, job, exc.args[0])
     except RunAborted:

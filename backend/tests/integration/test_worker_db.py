@@ -94,6 +94,17 @@ def test_i5_crash_before_commit_leaves_no_diff_or_event(
     assert status_of(conn, filing_id)["status"] == "READY"
     assert count(conn, "SELECT 1 FROM diffs") == 1
     assert count(conn, "SELECT 1 FROM events WHERE status = 'READY'") == 1
+    # Session 5: a real diff. The synthetic 10-Ks differ only in the fiscal year on each of
+    # the 14 risk paragraphs → 14 REWORDED, nothing in the feed summary (severity.md).
+    diff = conn.execute("SELECT * FROM diffs WHERE filing_id = %s", (filing_id,)).fetchone()
+    assert diff["rules_version"] == 1 and diff["reworded_count"] == 14
+    assert (diff["added_count"], diff["removed_count"]) == (0, 0)
+    assert diff["result"]["summary"] == "NO MATERIAL CHANGES"
+    ev = conn.execute(
+        "SELECT payload FROM events WHERE status = 'READY' AND filing_id = %s", (filing_id,)
+    ).fetchone()
+    assert ev["payload"]["changes"] == "NO MATERIAL CHANGES"
+    assert ev["payload"]["counts"]["reworded"] == 14
     assert count(conn, "SELECT 1 FROM filings WHERE status = 'BASELINE'") == 1
 
 

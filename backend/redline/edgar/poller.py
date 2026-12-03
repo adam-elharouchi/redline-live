@@ -57,18 +57,21 @@ def insert_filing_with_event(
     ticker: str,
     filing: Filing,
     replay_run_id: int | None = None,
+    prev_filing_id: int | None = None,
 ) -> int | None:
     """§3.2: idempotent insert of a RECEIVED filing + its RECEIVED event, one transaction.
 
     Returns the new filing id, or None if this accession was already recorded.
+    `prev_filing_id` is set only by replay (§9.2), which knows the pair from its manifest;
+    live detection leaves it NULL and the worker resolves the pair from EDGAR.
     """
     accepted = parse_accepted(filing.acceptance_datetime)
     with conn.transaction():
         row = conn.execute(
             """
             INSERT INTO filings (company_id, accession_number, form, accepted_at,
-                                 period_of_report, status, replay_run_id)
-            VALUES (%s, %s, %s, %s, %s, 'RECEIVED', %s)
+                                 period_of_report, status, replay_run_id, prev_filing_id)
+            VALUES (%s, %s, %s, %s, %s, 'RECEIVED', %s, %s)
             ON CONFLICT ON CONSTRAINT filings_accession_run_key DO NOTHING
             RETURNING id
             """,
@@ -79,6 +82,7 @@ def insert_filing_with_event(
                 accepted,
                 filing.report_date or None,
                 replay_run_id,
+                prev_filing_id,
             ),
         ).fetchone()
         if row is None:

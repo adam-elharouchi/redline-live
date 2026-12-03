@@ -307,7 +307,7 @@ RETURNING f.*;
 2. **Matching.**
    - Exact hash first (most paragraphs are identical).
    - Then **word-set overlap (Jaccard)** on normalized words, with each paragraph's word set built once.
-   - Threshold: **0.5, provisional** *(Claude-chosen, approved)*. TODO(data): confirm with the sweep (0.3–0.9 against hand-labeled pairs from 1–2 fixture pairs, counting false and missed matches); results go in ADR-0003. If the sweep favors another value, the sweep wins.
+   - Threshold: **0.5**, confirmed by the ADR-0003 sweep (UHS hand labels, 2026-12-02): 6 false and 2 missed matches out of 87, all explained in the ADR. Both levels use the same value.
 3. **Modified vs removed + added: one-to-many.**
    - An old paragraph may match every new paragraph above the threshold (which handles splits). Anything unmatched is added or removed (§7.1).
    - Accepted risk: a genuinely new paragraph made mostly of boilerplate can be absorbed as "modified."
@@ -371,6 +371,7 @@ RETURNING f.*;
 
 1. **Data.**
    - Day **2026-02-25**, the **10** watchlist 10-Ks filed that day (CRL and DRVN filed on other days; see §1.3), timed by each filing's `acceptanceDateTime` from the submissions JSON (the daily index has dates only).
+   - *Built (2026-12-03):* `replay.py` takes its filings from the fixture manifest, so the replay covers the **9 fixture companies that filed that day** (OBK is not a fixture; CRL is, but filed 2026-02-18). With the §9.4 start of **16:03 ET**, 5 of them fire in the demo (MELI +2 s, TRMB +17 s, UHS +18 s, NVDA +39 s, GS +79 s); ZETA, ALKS, WTW and AVY were accepted in the morning, before the start, so they never appear. Each replay RECEIVED row is inserted with its prior's BASELINE row and `prev_filing_id` already set from the manifest, which is what lets a seeded worker make zero EDGAR requests.
    - Documents and previous filings are **fetched live through the real rate-limited client** and cached in `documents`, keyed by accession and shared with live, so a second replay fetches nothing.
    - Eval fixtures are a separate path (committed files, §11.4).
    - Accepted risk: the first replay needs EDGAR to be reachable. Run one full replay before Friday to warm the cache.
@@ -382,7 +383,7 @@ RETURNING f.*;
    - The UI shows `REPLAY · 60× · 2026-02-25` in place of `● LIVE`.
 4. **60× = strict.**
    - One real hour = one demo minute, starting at a chosen time. **Rule** *(Claude-chosen, approved)*: the start time is 2 minutes before the first acceptance in the 60-minute window containing the most of the 10 filings.
-   - TODO(data): compute it from the 10 acceptance times and store it as the default `--start` in the replay manifest.
+   - *Done (2026-12-03):* computed at run time from the manifest's acceptance times (`replay.default_start`, U12) and recorded in `replay_runs.start_time_et`; for the committed manifest it is **16:03 ET**. `--start HH:MM` overrides it.
    - The banner is literally true.
    - Accepted risks: only filings within ~1 hour of the start appear in the 60-second demo; the worker still runs at 1×, so close filings visibly queue in PARSING.
 
@@ -454,7 +455,7 @@ RETURNING f.*;
    - A slow CI machine can only make requests slower, so neither test fails falsely.
 4. **CI vs manual.**
    - **CI:** ruff; pytest with a Postgres service; eval (fails < 9/10); frontend typecheck/lint/test/build; **Playwright smoke test + screenshots** against Postgres + the app + replay data **seeded from the committed fixtures**, PNGs uploaded as artifacts.
-   - **Seed** *(Claude-chosen, approved)*: `python -m redline.replay --seed-from-fixtures` loads the committed fixture HTML into the `documents` cache (keyed by accession from the fixture manifest), then starts a replay run. Every fetch then hits the cache, so CI makes **zero** EDGAR requests. The CI replay covers the 10 fixture companies.
+   - **Seed** *(Claude-chosen, approved)*: `python -m redline.replay --seed-from-fixtures` loads the committed fixture HTML into the `documents` cache (keyed by accession from the fixture manifest), then starts a replay run. Every fetch then hits the cache, so CI makes **zero** EDGAR requests. The CI replay covers the fixture companies that filed on the replay day (9; see §9.1).
    - **Manual:** the 3 hand-checked filing pairs; the screenshot critique (read the PNGs, write 3 ranked issues).
 
 ---

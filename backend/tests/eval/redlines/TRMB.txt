@@ -1,0 +1,962 @@
+TRMB: Item 1A redline, 2025-04-25 (prior, P) → 2026-02-25 (current, C)
+CHANGES: 1 ADDED · 3 REMOVED · 1 SOFTENED · 3 STRENGTHENED
+counts: 1 NEW RISK · 3 REMOVED · 1 SOFTENED · 3 STRENGTHENED · 75 REWORDED (threshold 0.5; unchanged paragraphs not shown)
+
+Check: is every NEW RISK / REMOVED block really new / gone? Is every SOFTENED / STRENGTHENED a real change in modal strength? Are the pairings (P → C) right?
+
+====================================================================================================
+BLOCK  (old #1, new #1)
+  We operate globally and are subject to significant risks in many jurisdictions, including risks
+  related to adverse economic, political, regulatory, and other global and regional conditions
+    — → C6 [bullet] REWORDED
+      {+imposition of new and changing tariffs, which can increase supply costs, create difficulties
+      in forecasting, and affect our business operations;+}
+    P6 → — [bullet] REWORDED
+      [-inadequate infrastructure and other disruptions, such as supply chain interruptions and
+      large-scale outages or unreliable provision of services from utilities, transportation, data
+      hosting, or telecommunications providers;-]
+    P9 → C7 [bullet] REWORDED
+      imposition of {+other+} new and [-changing-] {+evolving+} trade barriers, including trade
+      sanctions, duties, [-tariffs,-] and import or export licensing requirements or restrictions;
+    P16 → C16 [body] REWORDED
+      A significant trade disruption or the establishment or increase of any trade barrier in any
+      area where we do [-business - such-] {+business-such+} as through increased tariffs imposed on
+      imports into the U.S. and any resulting retaliatory actions taken by other [-countries -
+      could-] {+countries-could+} increase the cost of our products, which could adversely impact
+      the margin that we earn on sales, make our products more expensive for [-customers-]
+      {+customers,+} or create uncertainty around demand for certain types of products, which could
+      make our products less competitive and reduce customer demand or result in supply chain
+      delays. [-The-] {+Uncertainty persists around the ongoing+} heightened trade tensions [-and
+      related imposition of tariffs-] between the U.S. and its trading partners, the [-extent-]
+      {+resulting threats+} and [-duration-] {+imposition+} of [-these tariffs,-] {+tariffs
+      (including those intended for foreign policy objectives),+} and their [-impact-] {+impacts+}
+      on {+the+} global [-economic conditions remain uncertain and depend on various factors,
+      including international negotiations, policy responses, potential exemptions, and shifts in
+      global supply and demand.-] {+economy.+} If there were [-to be-] a deterioration in the global
+      economy, the economies of the countries or regions where our customers are located or do
+      business, or the industries that we or our customers serve, the demand for our products and
+      services would likely decrease. In addition, government or customer efforts, attitudes, laws,
+      or policies may lead to non-U.S. customers favoring domestic suppliers that could compete with
+      or replace our products, which would also have an adverse effect on our business. Changes in
+      economic conditions and political uncertainty surrounding international trade also make it
+      difficult to make financial forecasts. Any of the foregoing factors could adversely affect our
+      business, financial condition, and results of operations.
+
+====================================================================================================
+BLOCK  (old #2, new #2)
+  We have experienced disruption in our supply chain and related events, and are subject to ongoing
+  supply chain risks
+    P17 → C17 [heading] REWORDED
+      We have experienced disruption in our supply chain and related events, and are subject to
+      ongoing supply chain risks We are dependent upon a limited number of contract manufacturers
+      for the manufacture, testing, and assembly of certain products and specific suppliers for a
+      number of our critical components. These arrangements can generally be terminated with a
+      limited notice. {+We are also dependent on a number of suppliers as the sole source of certain
+      materials.+} Our current reliance on a limited group of contract manufacturers and suppliers
+      involves risks, including the potential inability to obtain products or components to meet
+      customers' delivery requirements, reduced control over pricing and delivery schedules, and
+      discontinuation of or increased prices for certain components. {+In addition, substantial
+      increases in demand for certain commodities and components by major AI companies, who are able
+      to pay high prices and acquire significant portions of the available supply, have made it
+      difficult and more expensive to obtain certain commodities and components, and such challenges
+      could continue unless there are increases in supply or decreases in demand by such companies
+      for the affected commodities and components.+}
+    — → C18 [body] REWORDED
+      {+Further, certain components used in our products require long lead times for ordering, and
+      if we do not accurately forecast the need for such components, we may end up with component
+      shortages or excess inventory.+}
+    P18 → C19 [body] REWORDED
+      [-The geopolitical conditions, such as the developments in the conflict between Russia and
+      Ukraine and related events-] {+Geopolitical conditions+} and their impact on our suppliers and
+      [-on-] international trade in [-general,-] {+general+} have previously led to shortfalls in
+      available components we need to make products as well as increased costs to obtain components,
+      to make products, and to transport components and products. The disruptions included extended
+      delivery times for certain components of our hardware products and increased freight costs.
+      {+Catastrophic events, such as pandemics, acts of war, or natural disasters, and their
+      resulting impacts can also cause shortfalls in available components, as we experienced during
+      the global supply chain shortage in 2021 and 2022. These disruptions had an adverse effect on
+      our ability to meet customer demand, which resulted in delays in shipping products to
+      customers and dealers.+}
+    P19 → — [body] REWORDED
+      [-These disruptions had an adverse effect on our ability to meet customer demand and have
+      resulted in delays in shipping products to customers and dealers.-]
+    P23 → — [bullet] REWORDED
+      [-increases in wages that drive up prices of labor;-]
+    P27 → — [bullet] REWORDED
+      [-transportation failures affecting the supply chain and shipment of materials and finished
+      goods;-]
+    P28 → C26 [bullet] REWORDED
+      [-third party-] {+third-party+} interference in the integrity of the products sourced through
+      the supply chain;
+    P29 → C27 [bullet] REWORDED
+      severe weather conditions or natural disasters; {+and+}
+    P30 → C28 [bullet] REWORDED
+      civil unrest, military conflicts, geopolitical developments, war, or [-terrorism; and-]
+      {+terrorism.+}
+    P31 → — [bullet] REWORDED
+      [-disruptions in utility and other services.-]
+
+====================================================================================================
+BLOCK  (old #3, new #3)
+  If we are unable to effectively integrate, streamline, and manage our diverse and complex
+  businesses and operations, our ability to generate growth and revenue from new or existing
+  customers may be adversely affected
+    P34 → C31 [heading] REWORDED
+      If we are unable to effectively integrate, streamline, and manage our diverse and complex
+      businesses and operations, our ability to generate growth and revenue from new or existing
+      customers may be adversely affected Because our operations are [-geographically-] diverse and
+      complex, our personnel resources and infrastructure could become strained, and our reputation
+      in the market and our ability to successfully manage and grow our business may be adversely
+      affected. The size, complexity, and diverse nature of our business and the expansion of our
+      product lines and customer base have placed increased demands on our management and
+      operations, and future growth may place additional strains on our resources in the future. Our
+      ability to effectively compete and to manage our planned future growth will depend on, among
+      other things, the following:
+    P39 → C36 [bullet] REWORDED
+      improving our operational, financial, and management controls; [-and-]
+    P40 → C37 [bullet] REWORDED
+      improving our information reporting systems and [-procedures.-] {+procedures; and+}
+    — → C38 [bullet] REWORDED
+      {+successfully implementing AI initiatives, with proper controls, to assist with achieving
+      these objectives.+}
+    P42 → C40 [body] REWORDED
+      Pursuant to our Connect & Scale strategy, we are [-investing-] {+continuing to invest+}
+      substantial resources in integrating our product offerings and transitioning our businesses to
+      common core services and systems to achieve economies of scale, simplify our operations, and
+      improve the customer experience. These efforts may result in disruptions to our operations,
+      which could have an adverse effect on our customers, may cost more than we anticipate
+      increasing our expenses, and take longer than planned.
+
+====================================================================================================
+BLOCK  (old #4, new #4)
+  Changes in our software and subscription businesses may adversely affect our revenue
+    P44 → C42 [heading] REWORDED
+      Changes in our software and subscription businesses may adversely affect our revenue An
+      increasing portion of our revenue is generated through [-software maintenance and-]
+      subscription revenue, which includes [-Software as a Service ("SaaS")-] {+SaaS+} and new
+      subscription services for integrated solutions. Our customers have no obligation to renew
+      their agreements for our [-software maintenance or-] subscription services after the
+      expiration of their initial contract period, which typically ranges from one to three [-years.
+      This shift reflects an increasing use of subscription models for new products,-] {+years, so
+      we must continually provide compelling solutions, improvements,+} and [-a transition for some
+      existing products from perpetual license sales and distribution in favor of SaaS or other
+      subscription offerings, as well as divestitures of some of our legacy businesses.-] {+customer
+      support to retain customer subscriptions.+}
+    P45 → C43 [body] REWORDED
+      Our customer acquisition and renewal rates may decline or fluctuate as a result of a number of
+      factors, including {+customer preferences and budgetary constraints,+} overall economic
+      conditions, [-the health of their businesses,-] competitive {+products and emerging AI+}
+      offerings, and customer {+satisfaction or+} dissatisfaction with our {+products and+}
+      services. Customer satisfaction with our {+products and+} services is affected by a variety of
+      factors, such as security, reliability, performance, concerns about data privacy, current
+      subscription terms, customer preference, and industry adoption. If customers do not renew
+      their contracts for our products, our [-maintenance and-] subscription revenue will decline,
+      and our financial results will suffer.
+
+====================================================================================================
+BLOCK  (old #5, new #5)
+  We have identified material weaknesses in our internal control over financial reporting, and if
+  our remediation of such material weaknesses is not effective, it could impact our ability to
+  produce timely and accurate financial statements or comply with applicable laws and regulations.
+    P48 → C46 [heading] REWORDED
+      We have identified material weaknesses in our internal control over financial reporting, and
+      if our remediation of such material weaknesses is not effective, it could impact our ability
+      to produce timely and accurate financial statements or comply with applicable laws and
+      regulations. [-We had first identified material weaknesses in-] {+In the course of preparing+}
+      our [-internal control over-] {+consolidated+} financial [-reporting-] {+statements as of
+      and+} for the fiscal year ended December 29, [-2023.-] {+2023, as included in the Annual
+      Report on Form 10-K for the period ended December 29, 2023 (the "2023 Form 10-K"), we had
+      identified a material weakness related to business combination accounting.+} A material
+      weakness is a deficiency, or combination of deficiencies, in internal control over financial
+      reporting, such that there is a reasonable possibility that a material misstatement of our
+      annual or interim financial statements will not be prevented or detected on a timely basis.
+    P49 → — [body] REWORDED
+      [-In the course of preparing our consolidated financial statements as of and for the fiscal
+      year ended December 29, 2023, as included in the Annual Report on Form 10-K for the period
+      ended December 29, 2023 (the “2023 Form 10-K”), we had identified a material weakness related
+      to the accounting for the Company’s business combination of Transporeon, including lack of
+      appropriate oversight of third-party valuation specialists and insufficient design and
+      operating effectiveness of management review controls.-]
+    P50 → — [body] REWORDED
+      [-Subsequent to the filing of the 2023 Form 10-K with the SEC on February 26, 2024, management
+      re-evaluated the effectiveness of our internal control over financial reporting. Based on this
+      re-evaluation, we had identified additional material weaknesses related to certain information
+      technology general controls (“ITGCs”), undue reliance on controls over IT interfaces, and the
+      evaluation of standalone selling prices utilized in the accounting for revenue, all of which
+      support the Company’s financial reporting processes.-]
+    P51 → C47 [body] REWORDED
+      [-As previously disclosed,-] {+After filing+} the {+2023 Form 10-K with the SEC, management
+      re-evaluated the effectiveness of our internal control over financial reporting and identified
+      additional material weaknesses in internal control over financial reporting. The+} Company
+      [-had-] delayed the filing of its Quarterly Reports on Form 10-Q for the first, second, and
+      third quarters of 2024 until the assessment of the impacts [-of the matters described above-]
+      was complete. As a result of the delayed filings, the Company had received notices from the
+      Nasdaq Stock Market LLC ("Nasdaq") indicating that the Company was not in compliance with
+      Nasdaq Listing Rule 5250(c)(1) (the "Listing Rule"), which requires listed companies to timely
+      file all required periodic financial reports with the SEC. [-Subsequently, the Company had
+      delayed the filing of this report for the fiscal year ended January 3, 2025 due-] {+Due+} to
+      the time required to prepare and file the prior delayed [-reports.-] {+reports, the Company
+      delayed the filing of its Annual Report on Form 10-K for the fiscal year ended January 3, 2025
+      (the "2024 Form 10-K").+}
+    P52 → C48 [body] REWORDED
+      [-After filing-] {+The Company filed+} its Amendment No. 1 on Form 10-K/A to the 2023 Form
+      10-K and its Quarterly Reports on Form 10-Q for the first, second, and third quarters of 2024
+      with the SEC on January 16, 2025, and [-subsequently, this report for-] the [-fiscal year
+      ended January 3, 2025-] {+2024 Form 10-K+} with the [-SEC,-] {+SEC on April 25, 2025. Those
+      filings disclosed additional material weaknesses as described more fully therein. After the
+      filings,+} the Company [-has since-] regained compliance with the Listing Rule. As a result of
+      our previous failure to timely meet our SEC reporting obligations, we are unable to use Form
+      S-3 for [-the-] twelve months after that [-date.-] {+date, which will end in April 2026.+}
+      This could make accessing the capital markets during this period more costly or less
+      efficient.
+    P53 → C49 [body] REWORDED
+      [-Additionally, our-] {+Our+} management, under the oversight of the Audit Committee, has been
+      taking actions to [-address-] {+remediate+} the material weaknesses in our internal control
+      over financial [-reporting for the fiscal year ended January 3, 2025 and implement our
+      remediation plan, in each case,-] {+reporting;+} as described more fully in Part II, Item 9A,
+      "Controls and Procedures" of this report. Unless otherwise described herein, the material
+      weaknesses will not be considered remediated until the applicable remedial controls operate
+      for a sufficient period of time and management has concluded through testing that these
+      controls are operating effectively. If we are not able to successfully remediate these
+      material weaknesses, there is a reasonable possibility that a material misstatement of our
+      annual or interim financial statements will not be [-presented-] {+prevented+} or detected on
+      a timely basis. Moreover, if we uncover additional material weaknesses, our financial
+      statements may be inaccurate, and we may be unable to comply with our SEC filing obligations,
+      which could prevent us from using Form S-3 or result in a Nasdaq delisting. In addition, we
+      may be unable to access the capital markets or repurchase our stock if we are not current with
+      our SEC filing obligations.
+
+====================================================================================================
+BLOCK  (old #6, new #6)
+  We may not be able to continue to enter into or maintain important alliances and distribution
+  relationships
+    P55 → C51 [body] REWORDED
+      [-To-] {+Continuing to+} develop and expand {+robust distribution channels is important for
+      maintaining and increasing sales in+} our [-distribution channels,-] {+dynamic and evolving
+      markets. To do so successfully,+} we [-must-] {+must, together with our partners,+} continue
+      to [-expand-] {+invest in developing the sales, marketing, support,+} and [-improve our
+      processes and procedures that support our-] {+infrastructure requirements for a robust+}
+      distribution [-channels, including our investment in systems and training, and those processes
+      and procedures may become increasingly complex and difficult to manage.-] {+channel.+} The
+      time and expense required for sales and marketing organizations of our channel partners to
+      become familiar with our product offerings, including our new product developments, and newer
+      types of offering, such as subscription programs for integrated solutions that include
+      hardware, software maintenance, and other recurring services, may make it more difficult to
+      introduce those products to end users and delay end-user adoption, which could result in lower
+      revenue.
+    P56 → C52 [body] REWORDED
+      As market conditions and our business strategies evolve, we must also evolve our distribution
+      and [-go to market-] {+go-to-market+} strategies. Our efforts to further develop and expand
+      dealer networks may not be successful, and could cause conflict in our channels or disrupt
+      dealer coverage within specific geographic or end-user markets, which could cause difficulties
+      in marketing, selling, or servicing our products and have an adverse effect on our business,
+      financial condition, and results of operations. We utilize dealer networks to market, sell,
+      and service many of our [-products.-] {+products in our Field Systems segment.+} Dealers who
+      carry products that compete with our products may focus their inventory purchases and sales
+      efforts on goods provided by competitors due to industry demand or profitability. Such
+      sourcing decisions can adversely impact our business, financial condition, and results of
+      operations.
+
+====================================================================================================
+BLOCK  (old #7, new #7)
+  Investing in and integrating new acquisitions or divesting businesses could be costly, place a
+  significant strain on our management systems and resources, or fail to deliver expected outcomes
+    P57 → C53 [heading] REWORDED
+      Investing in and integrating new acquisitions or divesting businesses could be costly, place a
+      significant strain on our management systems and resources, or fail to deliver expected
+      outcomes From time to time, we have divested businesses, including the sale of our
+      agricultural business to a joint venture with AGCO and the sale of our Mobility [-business.-]
+      {+business to Platform Science.+} We expect to undertake [-more-] {+additional+} divestitures
+      {+from time to time+} in the future. Any such divestiture may result in:
+    P63 → C59 [body] REWORDED
+      For significant divestitures, these transitional services can take up considerable corporate
+      resources and attention, which may adversely affect our other businesses, operations, and
+      results. In some cases, we have retained an equity position in the entities to which we divest
+      our business units. We have limited control over such [-entities,-] {+entities+} and the value
+      of such equity stake could decline over time.
+    P76 → C72 [body] REWORDED
+      As a result of acquisitions, we have significant assets that include goodwill and other
+      purchased intangibles. The testing of goodwill and intangibles for impairment under
+      [-generally accepted accounting principles ("GAAP")-] {+GAAP+} requires us to make significant
+      judgments and assumptions. Changes in business conditions or in the prospects or results of
+      operations of the acquired business could require adjustments to the valuation of these assets
+      resulting in impairments that would adversely affect our results. In addition, changes in the
+      operating results or the valuation of companies in which we have investments may have a direct
+      impact on our financial statements or could result in our having to write down the value of
+      such investment.
+
+====================================================================================================
+BLOCK  (old #8, new #8)
+  We have non-controlling stakes and ongoing commercial relationships with businesses that we have
+  divested, including a joint venture (JV) with AGCO, which are subject to various risks, including
+  the failure to realize intended benefits, unanticipated challenges, and other uncertainties
+    P78 → C74 [heading] REWORDED
+      [-The contribution of Ag to-] {+We have non-controlling stakes and ongoing commercial
+      relationships with businesses that we have divested, including+} a [-newly formed-] joint
+      venture [-(JV), and the sale of a majority interest in the JV,-] {+(JV) with AGCO, which+} are
+      subject to [-substantial-] {+various+} risks, including {+the+} failure to realize [-the-]
+      intended benefits, unanticipated challenges, and other uncertainties In April 2024, we
+      contributed our [-Ag business,-] {+precision agriculture business ("Ag"),+} excluding certain
+      [-GNSS-] {+Global Navigation Satellite System ("GNSS")+} and guidance technologies, to a JV
+      with AGCO, of which we retained a 15% stake. The risks and uncertainties associated with the
+      [-new-] JV include that (i) we may fail to realize the anticipated benefits of our non-
+      controlling stake in the JV, (ii) the benefits from the various agreements entered into
+      concurrently with forming the JV [-(specifically, a-] {+(including+} long-term supply
+      [-agreement, a technology transfer and license agreement, a trademark license agreement, and a
+      transition services agreement)-] {+agreements)+} will be dependent upon the JV's ability to
+      successfully [-develop-] {+develop, market+} and [-market-] {+distribute+} products, (iii)
+      unanticipated factors may arise that affect the cost of operating the JV as a standalone
+      business, {+and+} (iv) [-we may be unable to successfully integrate AGCO's JCA Technologies
+      business into the JV, and (v)-] the development of technology synergies will depend on the
+      level of research and development spending and the success of future innovation.
+    — → C75 [body] REWORDED
+      {+We also maintain a minority, non-controlling interest in Platform Science, a private company
+      that acquired our Mobility business in February 2025, and we continue to provide products and
+      services to Platform Science under various commercial relationships. The value of our minority
+      equity interest in Platform Science, as well as the commercial benefits that we may realize
+      from our commercial relationships, will depend upon the performance of Platform Science and
+      the Mobility business, which we do not control.+}
+
+====================================================================================================
+BLOCK  (old #9, new #9)
+  We face substantial competition in our markets, which could decrease our revenue and growth rates
+    P79 → C76 [heading] REWORDED
+      We face substantial competition in our markets, which could decrease our revenue and growth
+      rates Our markets are highly competitive, and we expect that both direct and indirect
+      competition will increase in the future. Our overall competitive position depends on a number
+      of factors including the price, quality, and performance of our products, the effectiveness of
+      our distribution channel and direct sales force, the level of customer service, the
+      development of new technology, and our ability to participate in emerging markets. {+AI
+      functionality is becoming increasingly important, and if we do not develop and expand our AI
+      capabilities on pace with our competitors, our product offerings may fall behind. Generative
+      AI may also enable other parties to rapidly develop products and functionality that compete
+      with our product offerings.+} Within each of our markets, we encounter direct competition from
+      other GNSS, software, optical, and laser suppliers, and competition may intensify from various
+      larger U.S. and non-U.S. competitors and new market entrants. Our products, which commonly use
+      GNSS for basic location information, may be subject to competition from alternative location
+      technologies such as simultaneous location and mapping technology. In our software and
+      subscription services businesses, we face competition from a group of large, well-established
+      companies, particularly in the areas of design software, enterprise resource planning ("ERP")
+      solutions, and collaboration and project management offerings. Our integrated hardware and
+      software products may be subject to increasing competition from mass market devices such as
+      smartphones and tablets used in conjunction with relatively inexpensive applications, which
+      have not been heavily used for commercial applications in the past.
+    P80 → C77 [body] STRENGTHENED  — STRENGTHENED: "may" → "can"
+      These competitive developments may require us to rapidly adapt to technological and customer
+      preference changes, including those related to cloud computing, mobile devices, new computing
+      platforms, [-and-] {+and, increasingly,+} AI technology. Such competition [-has in the past
+      resulted, and in the future may result,-] {+can result+} in price reductions, reduced margins,
+      or loss of market share, any of which could decrease our revenue and growth rates. We believe
+      that our ability to compete successfully in the future against existing and additional
+      competitors will depend largely on our ability to execute our strategy to provide products
+      with significantly differentiated features compared to currently available products. We may
+      not be able to implement this strategy successfully, and our products may not be competitive
+      with other technologies or products that may be developed by our competitors, many of whom
+      have significantly greater financial, technical, manufacturing, marketing, sales, and other
+      resources than we do.
+
+====================================================================================================
+BLOCK  (old #10, new #10)
+  If we are unable to attract and retain qualified personnel, our business could be harmed
+    P81 → C78 [heading] SOFTENED  — SOFTENED: "will" → "can"
+      If we are unable to attract and retain qualified personnel, our business could be harmed Our
+      continued success depends, in part, on our ability to hire and retain qualified personnel,
+      advance our corporate strategy, and preserve the key aspects of our corporate culture. Because
+      our future success is dependent on our ability to continue to enhance and introduce new
+      products, we are particularly dependent on our ability to hire and retain qualified engineers,
+      including in areas of technology such as GNSS, software programming, information systems, data
+      analytics, and AI. In addition, to increase revenues, we [-will-] {+may+} be required to
+      increase the size and productivity of our sales and channel management groups. Competition for
+      qualified employees in our major locations [-is-] {+can be+} intense. Our inability to hire
+      and retain qualified management and skilled personnel, particularly engineers, salespeople,
+      and key executive management, could disrupt our development efforts, sales results, business
+      relationships, and our ability to execute our business plan and strategy on a timely basis and
+      could materially and adversely affect our business, financial condition, and results of
+      operations. In addition, any future reductions in force or other restructuring intended to
+      improve operational efficiencies and operating costs, may adversely affect our ability to
+      attract and retain qualified personnel.
+
+====================================================================================================
+BLOCK  (old #11, new #11)
+  Our products are highly technical and may contain undetected errors, product defects, or security
+  vulnerabilities
+    P83 → C80 [heading] REWORDED
+      Our products are highly technical and may contain undetected errors, product defects, or
+      security vulnerabilities Our [-products, including our software products,-] {+products+} are
+      highly technical and complex and, when deployed, may contain errors, defects, or security
+      vulnerabilities. We must develop our products quickly to keep pace with the rapidly changing
+      market, and we have a history of frequently introducing new products. Products and services as
+      sophisticated as ours could contain undetected errors or defects, especially when first
+      introduced or when new models or versions are released. Such occurrences could result in
+      damage to our reputation, lost revenue, diverted development resources, increased customer
+      service and support costs, warranty claims, and litigation.
+    P84 → C81 [body] REWORDED
+      We warrant that our products will be free of [-defect-] {+defects+} for various periods of
+      time, depending on the product. In addition, certain of our contracts include epidemic failure
+      clauses. If invoked, these clauses may entitle the customer to return or obtain credits for
+      products and inventory, or to cancel outstanding purchase orders even if the products
+      themselves are not defective.
+
+====================================================================================================
+BLOCK  (old #12, new #12)
+  Our internal and customer-facing systems, and systems of third parties we rely upon, may be
+  subject to cybersecurity breaches, disruptions, or delays
+    P87 → C84 [heading] REWORDED
+      Our internal and customer-facing systems, and systems of third parties we rely upon, may be
+      subject to cybersecurity breaches, disruptions, or delays A cybersecurity incident in our own
+      systems or the systems of our third-party providers may compromise the confidentiality,
+      integrity, or availability of our own internal data, the availability of our products and
+      websites designed to support our customers, or our customer data. Computer hackers, foreign
+      governments, cybercriminals, or cyber terrorists may attempt to or succeed in penetrating our
+      network security and our website. The {+growing+} availability [-and use-] of [-AI-enabled
+      technologies also increase-] {+AI tools has increased+} the sophistication {+of attacks,
+      enabling more convincing phishing schemes, automated vulnerability discovery,+} and [-threat
+      posed by such actors.-] {+the rapid creation of novel malware.+} Additionally, due to
+      [-geopolitical tensions, such as the developments in the conflict between Russia and Ukraine
+      and other-] geopolitical tensions, we and our third-party vendors may be vulnerable to a
+      heightened risk of cybersecurity attacks, phishing attacks, viruses, malware, ransomware,
+      hacking, or similar breaches and incidents from nation-state actors or affiliated actors,
+      including attacks that could materially disrupt our systems and operations, supply chain, and
+      ability to produce, sell, and distribute our products and services. Unauthorized access to our
+      proprietary business information or customer data may be obtained through break-ins, sabotage,
+      breach of our secure network by an unauthorized party, computer viruses, computer denial-of-
+      service attacks, {+exploitation of zero-day vulnerabilities,+} employee theft or misuse,
+      breach of the security of the networks of our third-party providers, or other misconduct.
+      Additionally, outside parties may attempt to fraudulently induce employees or users to
+      disclose {+user credentials or other+} sensitive or confidential information to gain access to
+      data.
+    P88 → C85 [body] REWORDED
+      We have experienced security breaches in the past, and despite our efforts to maintain the
+      security and integrity of our systems, it is impossible to eliminate this risk. Because the
+      techniques used by computer hackers who may attempt to penetrate and sabotage our network
+      security or our website change frequently, they may take advantage of weaknesses {+and
+      vulnerabilities+} in third-party {+software, hardware and other+} technology or [-standards-]
+      {+standards,+} of which we are unaware or that we do not [-control-] {+control,+} and {+these
+      weaknesses+} may not be recognized until after [-they-] {+such attempts+} have been launched
+      against a target. We may be unable to anticipate or counter these techniques. It is also
+      possible that unauthorized access to customer data or confidential information may be obtained
+      through inadequate [-use of-] {+or ineffective+} security controls {+used+} by {+our+}
+      customers, vendors, or business partners. Efforts to prevent hackers from disrupting our
+      service or otherwise accessing our systems are expensive to develop, implement, and maintain.
+      Such efforts require ongoing monitoring and updating as technologies change, and efforts to
+      overcome security measures become more sophisticated, and may limit the functionality of, or
+      otherwise adversely impact our service offering and systems. A cybersecurity incident
+      affecting our systems may also result in theft of our intellectual property, proprietary data,
+      or trade secrets, which would compromise our competitive position, reputation, and operating
+      results. We also may be required to notify regulators about any actual or perceived personal
+      data breach (including the EU Lead Data Protection Authority) as well as the individuals who
+      are affected by the incident within strict time periods.
+
+====================================================================================================
+BLOCK  (old #13, new #13)
+  We are dependent on new products and services, and if we are unable to successfully introduce them
+  into the market or to effectively compete with new, disruptive product alternatives, our customer
+  base may decline or fail to grow as anticipated
+    P92 → C89 [heading] REWORDED
+      We are dependent on new products and services, and if we are unable to successfully introduce
+      them into the market or to effectively compete with new, disruptive product alternatives, our
+      customer base may decline or fail to grow as anticipated Our future revenue stream depends to
+      a large degree on our ability to bring new products and services to market on a timely basis.
+      We must continue to make significant investments in research and development to continue to
+      develop new products and services, enhance existing products, and achieve market acceptance of
+      such products and services. {+AI functionality is becoming increasingly important, and we must
+      continue to develop and expand our AI capabilities.+} We may encounter problems in the future
+      in innovating and introducing new products and services. Our development-stage products may
+      not be successfully completed or, if developed, may not achieve significant customer
+      acceptance. Development and manufacturing schedules for technology products are difficult to
+      predict, and we might not achieve our goals as to the timing of introducing new technology
+      products, or we could encounter increased costs. The timely availability and cost-effective
+      production of these products in volume and their acceptance by customers are important to our
+      future success. [-This was negatively impacted, for example, by the global supply chain
+      shortage in 2021 and 2022.-] If we are unable to introduce new products and services, if other
+      companies develop competing technology products and services, or if we do not develop
+      compelling new products and services, our number of customers may not grow as anticipated, or
+      may decline, which could harm our operating results.
+
+====================================================================================================
+BLOCK  (old #14, new #14)
+  Our use of artificial intelligence, or AI, and generative AI tools presents risks and challenges
+  that could adversely affect our business and require that we incur substantial costs
+    P94 → C91 [heading] REWORDED
+      Our use of artificial intelligence, or AI, and generative AI tools presents risks and
+      challenges that could adversely affect our business and require that we incur substantial
+      costs We use AI and generative AI tools in [-certain of-] our products, services, and
+      operations, including customer service, data analytics, product development, and code
+      creation. AI is a rapidly evolving and disruptive technology, and the long-term implications
+      of its use are still uncertain. We expect that the increasing adoption and use of AI
+      technologies will continue to accelerate and have significant impacts on our business and the
+      industries we serve. [-Although we continue-] {+Our use of AI exposes us+} to [-invest in AI,
+      there can be no assurance that our investments will be beneficial to our business. Our
+      competitors may incorporate AI more quickly or successfully,-] {+a unique+} and [-our
+      solutions could become less competitive as a result. AI-related laws and regulations in-]
+      {+rapidly evolving set of risks, including+} the [-U.S.-] {+following:+}
+    — → C92 [bullet] REWORDED
+      {+Our AI strategy requires substantial investment in technology and talent, and there can be
+      no assurance that our investments will be beneficial to our business. Our competitors may
+      incorporate AI more quickly or successfully, and our solutions could become less competitive
+      as a result.+}
+    P95 → C93 [body] REWORDED
+      {+AI-related laws and regulations in the U.S.+} and other countries are rapidly evolving and
+      are subject to significant uncertainty, and could impose significant compliance costs,
+      restrict certain AI applications, or require us to alter our AI-related practices.
+    P96 → C94,C95 [body] REWORDED
+      AI may [-also-] produce erroneous or misleading content, and outputs that infringe on the IP
+      or data privacy rights of others. Although we take measures to address the accuracy and
+      appropriate use of generative AI content, including through internal AI policies and training,
+      these efforts may not always be successful. Any failure by our personnel, contractors, or
+      partners to adhere to our AI policies, or otherwise use AI in an inappropriate manner, could
+      result in violations of confidentiality obligations and laws or regulations, jeopardize our IP
+      rights, {+expose us to data privacy risks,+} or expose our products or business systems to
+      defects and [-malware, any of which could damage our business and result in reputational,
+      technical, or competitive harm.-] {+malware.+}
+    — → C96 [body] REWORDED
+      {+If we fail to navigate these challenges effectively, we could suffer reputational,
+      technical, or competitive harm and our business and results of operations could be negatively
+      affected.+}
+
+====================================================================================================
+BLOCK  (old #15, new #15)
+  Some of our products rely on third-party technologies including open-source software, which could
+  result in product incompatibilities or harm availability of our products and services
+    P97 → C97 [heading] REWORDED
+      Some of our products rely on third-party technologies including open-source software, which
+      could result in product incompatibilities or harm availability of our products and services We
+      license software, technologies, and intellectual property underlying some of our software from
+      third parties. The third-party licenses we rely upon may not continue to be available to us on
+      commercially reasonable terms, or at all, and the software and technologies may not be
+      appropriately supported, maintained, or enhanced by the licensors, resulting in development
+      delays. Some software licenses are subject to annual renewals at the discretion of the
+      licensors. In some cases, if we were to breach a provision of these license agreements, the
+      licensor could terminate the agreement immediately. [-The-] {+To the extent that the licensed
+      software or technology is embedded in our products, the+} loss of licenses [-to,-] or
+      [-inability to support, maintain,-] {+a substantial increase in the cost of the license for,
+      or the lack of support+} and [-enhance, any-] {+maintenance of,+} such third-party software or
+      technology could result in increased costs, [-or-] delays in software releases or updates,
+      {+or suspension of sales,+} until such issues have been resolved.
+
+====================================================================================================
+BLOCK  (old #17, new #17)
+  We are dependent on the availability and unimpaired use of allocated bands within the radio
+  frequency spectrum; our products may be subject to harmful interference from new or modified
+  spectrum uses
+    P103 → C103 [body] STRENGTHENED  — STRENGTHENED: "could" → "would"
+      Any ITU or local reallocation of radio frequency bands, including frequency band segmentation
+      and sharing of spectrum, or other modifications of the permitted uses of relevant frequency
+      bands, may materially and adversely affect the utility and reliability of our products and
+      have significant adverse impacts on our customers, both of which could reduce demand for our
+      products. For example, in 2020 the FCC approved a proposal by a private party to repurpose
+      spectrum adjacent to the authorized GNSS bands for terrestrial wireless operations throughout
+      the United [-States.-] {+States, which would have created harmful interference to GNSS
+      receivers.+} The [-company has-] {+Company+} opposed [-and continues to oppose-] this
+      proposal, along with [-a wide range of-] {+other+} participants in commercial and governmental
+      sectors that rely on the use of GNSS in their critical activities. The [-FCC's action is
+      subject-] {+private party involved ultimately disclaimed any plans+} to [-further review as
+      well as potential legislative action. If the FCC's action continues in effect and-]
+      {+implement such+} terrestrial [-operations are implemented-] {+operations, but this proposal
+      or similar ones could be revived+} in the [-affected spectrum, these operations could create
+      harmful interference to GNSS receivers in proximity to such operations-] {+future+} and
+      [-impose costs to retrofit or replace affected receivers. Similarly,-] other countries have
+      considered proposals for use of frequencies [-used by our products as well as adjacent bands-]
+      that could cause harmful interference to our products. {+Such interference could degrade our
+      product performance, damage our customer relationships, and require us to make expensive
+      changes to our network of receivers.+}
+
+====================================================================================================
+BLOCK  (old #18, new #18)
+  Many of our products rely on GNSS technology, GPS and other satellite systems, which may become
+  degraded or inoperable and result in lost revenue
+    P105 → C105 [heading] REWORDED
+      Many of our products rely on GNSS technology, GPS and other satellite systems, which may
+      become degraded or inoperable and result in lost revenue GNSS technology, GPS satellites, and
+      their ground support systems are complex electronic systems subject to electronic and
+      mechanical failures and possible intentional disruption. Many of the GPS satellites currently
+      in orbit have outlived their expected lifespans and are subject to damage by the hostile space
+      environment in which they operate. [-Repair of damaged or malfunctioning satellites is
+      currently not economically feasible.-] If a significant number of satellites were to become
+      inoperable, there could be a substantial delay before they are replaced with new satellites. A
+      reduction in the number of operating satellites below the 24-satellite standard established
+      for GPS may impair the utility of the GPS system and the growth of current and additional
+      market opportunities. In addition, natural phenomena such as solar storms, software updates to
+      GPS satellites and ground control segments, and infrequent known constellation-related events,
+      such as GPS week number rollover, may adversely affect our products and customers. We depend
+      on public access to open technical specifications in advance of system updates to mitigate
+      these problems, which may not be available or complete.
+    P106 → C106 [body] REWORDED
+      We are dependent on {+the+} continued operation of GPS, {+which is one of+} the principal GNSS
+      currently in operation. The GPS constellation is operated by the U. S. government, which is
+      committed to maintenance and improvement of GPS. If supporting policies were to change, or if
+      user fees were imposed, it could have an adverse effect on our business, financial condition,
+      and results of operations.
+    P108 → C108 [body] REWORDED
+      Many of our products use satellite signals available globally from the Russian GLONASS,
+      China's BeiDou, and the European Galileo GNSS Systems. Other countries have developed regional
+      GNSS systems, such as India's NavIC and Japan's QZSS, which we support in some products.
+      National or European authorities may provide preferential access to signals to companies
+      associated with their markets, including our competitors, which could harm our competitive
+      position. Geopolitical tensions could also result in the restriction of our usage of such
+      satellite signals. Use of non-U.S. GNSS signals are also subject to FCC regulation and to
+      restrictions based upon international trade or geopolitical considerations. [-Certain-] {+From
+      time to time,+} government officials and other interested parties have questioned whether
+      continued use of the Russian GLONASS and Chinese BeiDou GNSS signals violates FCC rules and
+      policies. If use of these signals was restricted by the U.S. [-Government,-] {+government,+}
+      we would be unable to develop and offer timely and competitive commercial products using these
+      systems, or obtain timely and equal access to service signals, this could impact the
+      performance of our products, harm our competitive position, and result in lost revenue.
+
+====================================================================================================
+BLOCK  (old #19, new #19)
+  Compliance with international and U.S. laws and regulations that apply to our international
+  operations can be complex, and exposes us to various risks related to potential non-compliance
+    — → C109 [heading] REWORDED
+      {+Compliance with international and U.S. laws and regulations that apply to our international
+      operations can be complex, and exposes us to various risks related to potential non-compliance
+      As a global company, our business is subject to a complex and evolving set of international
+      and U.S. laws and regulations, including export control laws, import and trade restrictions or
+      sanctions, anti-bribery laws, anti-competition regulations, data privacy requirements, labor
+      relations laws, and tax laws.+}
+    P109 → C110 [heading] REWORDED
+      [-Compliance with international and U.S. laws and regulations that apply to our international
+      operations can be complex, and exposes us to various risks related to potential non-compliance
+      These laws and regulations include data privacy requirements, labor relations laws, tax laws,
+      anti-competition regulations, import and trade restrictions or sanctions, export control laws,
+      and laws that prohibit corrupt payments to governmental officials or certain payments or
+      remunerations to customers, including the U.S. Foreign Corrupt Practices Act ("FCPA"), the
+      U.K. Bribery Act, and other anti-corruption laws, that have been the subject of a substantial
+      increase in global enforcement.-] Many of our products are subject to U.S. export law
+      restrictions that limit the destinations and types of customers to which our products may be
+      sold or that require an export license in connection with sales outside the United States.
+      Given the [-high level of-] complexity of these laws, there is a {+heightened+} risk that some
+      provisions may be [-inadvertently-] {+breached, either intentionally+} or [-intentionally
+      breached, for example through fraudulent or negligent behavior of individual employees, our
+      failure to comply with certain formal documentation requirements, or otherwise.-]
+      {+inadvertently.+} Also, we may be held liable for actions taken by our local dealers and
+      partners. Violations of these laws and regulations could result in fines, criminal sanctions
+      against [-us, our officers,-] {+us+} or our employees, and prohibitions or conditions on the
+      conduct of our [-business. Any such violations could include prohibitions-] {+business+} or
+      [-conditions on-] our ability to offer our products in one or more [-countries and could
+      materially damage our reputation, our brand, our international expansion efforts, our ability
+      to attract and retain employees, our business, financial conditions, and results of
+      operations.-] {+countries.+}
+    P110 → C111 [body] REWORDED
+      We operate in many parts of the world that have experienced significant governmental
+      corruption to some [-degree and, in-] {+degree. In response to foreign corruption, some
+      countries have adopted anti-corruption and anti-bribery laws, such as the U.S. Foreign Corrupt
+      Practices Act (FCPA) and the U.K. Bribery Act. In+} certain circumstances, strict compliance
+      with anti-bribery laws may conflict with local customs and practices. We may be subject to
+      competitive disadvantages to the extent that our competitors are able to secure business,
+      licenses, or other preferential treatment by making payments to government officials and
+      others in positions of influence or through other methods that relevant law and regulations
+      prohibit us from using. Our success depends, in part, on our ability to anticipate these risks
+      and manage these difficulties.
+    — → C112 [body] REWORDED
+      {+Changes in any of these areas could increase our compliance burden, raise our operating
+      costs, or require us to alter our business practices. Violations of these diverse regulatory
+      systems could result in financial penalties or operational disruptions and could harm our
+      brand, our international expansion efforts, our ability to attract and retain employees, and
+      our business, financial condition and results of operations.+}
+
+====================================================================================================
+BLOCK  (old #20, new #20)
+  We are subject to evolving and potentially conflicting data privacy and data security laws in the
+  United States and other jurisdictions, which could involve substantial costs and adversely impact
+  our business
+    — → C113 [heading] REWORDED
+      {+We are subject to evolving and potentially conflicting data privacy and data security laws
+      in the United States and other jurisdictions, which could involve substantial costs and
+      adversely impact our business We collect, process, and store sensitive data, including
+      personal information, for our customers and for our own business operations. As a result, we
+      are subject to a complex and evolving patchwork of data privacy and data security laws and
+      regulations in the United States and other jurisdictions in which we operate. These include
+      the EU Data Act, Europe's General Data Protection Regulation (GDPR), which carries fines of up
+      to 4% of global annual revenue, and a growing number of comprehensive state-level privacy laws
+      in the U.S., including the California Privacy Rights Act (CPRA) and similar legislation in
+      other states. These laws and regulations impose numerous obligations on our business,
+      including those relating to the collection, use, disclosure, transfer, destruction, and
+      security of personal information. The requirements under these laws are often complex, vary by
+      jurisdiction, and can be subject to unclear or conflicting interpretations, as well as a lack
+      of interpretive guidance from regulators.+}
+    — → C114 [body] REWORDED
+      {+In addition, our use of AI and machine learning relies on access to large datasets, which
+      creates novel data privacy challenges. Evolving laws and regulations governing AI may impose
+      new restrictions on how we collect and use data to train our models, potentially limiting our
+      ability to innovate.+}
+    — → C115 [body] REWORDED
+      {+As a global company, we regularly transfer personal data across borders. These international
+      transfers of personal data are subject to significant regulatory scrutiny, which present
+      ongoing compliance challenges and can complicate our business transactions and operations. In
+      addition, some countries are considering or have passed legislation that requires local
+      storage and processing of data, including geospatial data, which could impact our ability to
+      deliver cloud-based solutions in an efficient manner.+}
+    — → C116 [body] REWORDED
+      {+Amendments and revisions to existing data privacy legislation, and other developments
+      impacting data privacy and data protection may require us to modify our data processing
+      practices and policies, increase the complexity of providing our products and services and
+      cause us to incur substantial costs in an effort to comply. Failure to comply with these data
+      privacy and data security laws and regulations may lead to significant fines, private
+      litigation, reputational harm, and business interruption.+}
+    P111 → — [heading] REWORDED
+      [-We are subject to evolving and potentially conflicting data privacy and data security laws
+      in the United States and other jurisdictions, which could adversely impact our business and
+      require that we incur substantial costs We are subject to a complex and evolving patchwork of
+      data privacy and data security laws and regulations in the United States and other
+      jurisdictions in which we operate. These laws and regulations impose numerous obligations on
+      our business, including those relating to the collection, use, disclosure, transfer,
+      destruction, and security of personal information. The requirements under these laws are often
+      complex, vary by jurisdiction, and can be subject to unclear or conflicting interpretations.
+      These laws may also carry significant penalties for non-compliance, including substantial
+      fines and private litigation. Despite our efforts to comply with these obligations, our
+      products, services, and operations may not fully comply with all applicable laws and
+      regulations at all times.-]
+    P112 → — [body] REWORDED
+      [-Data privacy and data security laws and regulations may lack clarity and depend on
+      regulators implementing further rules and guidance, which are often significantly delayed.
+      Some countries are considering or have passed legislation that requires local storage and
+      processing of data, including geospatial data, which could impact our ability to deliver
+      cloud-based solutions in an efficient manner. International transfers of personal data present
+      ongoing compliance challenges and complicate our business transactions and operations. In
+      addition, the California Consumer Privacy Rights Act, as amended, gives California residents
+      expanded rights to access and delete their personal information, opt out of certain personal
+      information sharing, and receive detailed information about how their personal information is
+      used. Other U.S. states and the U.S. Congress have introduced, and a number of states have
+      enacted, data privacy legislation, which may impact our business. Such legislation,
+      amendments, and revisions to existing data privacy legislation, and other developments
+      impacting data privacy and data protection may contain unclear and conflicting requirements,
+      and may require us to modify our data processing practices and policies, increase the
+      complexity of providing our products and services, and cause us to incur substantial costs in
+      an effort to comply. Failure to comply may lead to significant fines and business
+      interruption.-]
+
+====================================================================================================
+BLOCK  (old #22, new #22)
+  Our debt could adversely affect our cash flow and prevent us from fulfilling our financial
+  obligations
+    P114 → C118 [heading] REWORDED
+      Our debt could adversely affect our cash flow and prevent us from fulfilling our financial
+      obligations At the end of [-2024,-] {+2025,+} our total debt, comprised of senior notes, was
+      $1.4 billion. When our senior notes mature, we will have to utilize significant resources to
+      repay these senior notes or seek to refinance them. If we decide to refinance the senior
+      notes, we may be required to do so on different or less favorable terms, which may adversely
+      affect our results of operation. Any downgrade by credit rating agencies could adversely
+      affect our cost of borrowing, limit our access to the capital markets, or result in more
+      restrictive covenants in future debt agreements.
+
+====================================================================================================
+BLOCK  (old #23, new #23)
+  Changes in our effective tax rate may reduce our net income in future periods
+    P124 → C128 [heading] REWORDED
+      Changes in our effective tax rate may reduce our net income in future periods We are subject
+      to income and other taxes in the United States and numerous foreign jurisdictions. Significant
+      judgment is required to determine and estimate worldwide tax liabilities. While we believe our
+      tax positions are consistent with the tax laws in the jurisdictions in which we conduct our
+      business, it is possible that these positions may be contested or overturned by jurisdictional
+      tax authorities, which may have a significant impact on our global provision for income taxes.
+      Our effective tax rate is primarily subject to the geographic mix of earnings, statutory
+      rates, [-inter-company-] {+intercompany+} transfer pricing, and enacted tax laws.
+    P135 → C139 [body] REWORDED
+      The jurisdictions where we do business may change tax laws, regulations, and interpretations
+      on a prospective or retroactive basis and these potential changes could adversely affect our
+      effective tax rates and impact our financial results. [-For example, the Tax Cuts and Jobs Act
+      of 2017 is set to expire in 2025.-]
+    P136 → C140 [body] REWORDED
+      The Organization of Economic Cooperation and Development ("OECD") introduced, and member
+      countries agreed to, a framework that imposes a minimum tax of 15% to certain multinational
+      enterprises. [-During 2024,-] {+To date,+} certain member countries have implemented the
+      framework, and while the impact to our [-2024-] {+fiscal year 2025+} financial results was
+      minimal, we will continue to monitor and evaluate the implications.
+
+====================================================================================================
+BLOCK  (old #25, new #25)
+  Our stock price is volatile
+    P139 → C143 [heading] REWORDED
+      Our stock price is volatile The market price of our common stock has been, and may continue to
+      be, highly volatile. During [-2024,-] {+2025,+} our stock price ranged from [-$48.60-]
+      {+$52.91+} to [-$76.97.-] {+$87.50.+} A variety of factors can cause the price of our common
+      stock to fluctuate, [-perhaps-] {+potentially+} substantially, including:
+    P145 → C149 [bullet] REWORDED
+      new products or product enhancements {+(including AI)+} announced or introduced by us or our
+      competitors;
+    — → C153 [bullet] REWORDED
+      {+political, economic, or social uncertainty;+}
+    P149 → — [bullet] REWORDED
+      [-political, economic, or social uncertainty, such as the developments in the conflict between
+      Russia and Ukraine;-]
+
+====================================================================================================
+BLOCK  (old #26, new #26)
+  Our annual and quarterly performance fluctuates, which can adversely impact our stock price
+    — → C171 [bullet] REWORDED
+      {+geopolitical tensions and uncertainties;+}
+    P170 → C175 [body] REWORDED
+      Seasonal variations in demand for our products may also affect our quarterly results. For
+      instance, construction equipment revenue has historically been the highest in early spring. If
+      we do not accurately forecast seasonal demand, we may be left with unsold inventory or have a
+      shortage of inventory, which could adversely impact our business, financial [-conditions,-]
+      {+condition,+} and results of operations.
+
+====================================================================================================
+BLOCK  (old #27, new #27)
+  Claims and lawsuits against us, negative regulatory outcomes, or other events that adversely
+  affect our reputation, could harm our business
+    P173 → C178 [heading] STRENGTHENED  — STRENGTHENED: "may" → "could"
+      [-We have claims-] {+Claims+} and lawsuits against [-us-] {+us, negative regulatory outcomes,
+      or other events+} that [-may result in adverse outcomes-] {+adversely affect our reputation,
+      could harm our business+} We are subject to a variety of claims and lawsuits. Adverse outcomes
+      in some or all of these claims may result in significant monetary damages or injunctive relief
+      that could adversely affect our ability to conduct business. Litigation and other claims are
+      subject to inherent uncertainties, and the outcomes can be difficult to predict. Management
+      may not adequately reserve for a contingent liability, or may suffer unforeseen liabilities,
+      which could then [-impact-] {+adversely affect+} the results of a financial period. A material
+      adverse impact on our consolidated financial statements could occur for the period in which
+      the effect of an unfavorable final outcome becomes probable and reasonably estimable which, if
+      not expected, could harm our business, financial condition, and results of operations.
+    — → C179 [body] REWORDED
+      {+Our ability to attract and retain investors, customers, and employees could be adversely
+      affected by damage to our reputation resulting from various events including litigation or
+      regulatory outcomes, as well as failure to deliver minimum standards of service, quality, and
+      security; compliance failures; employee misconduct or unethical behavior; unintended breach of
+      confidential information; or the activities of our customers and commercial partners. Such
+      events, and the resulting damage to our reputation, could harm our business, financial
+      condition, and results of operations.+}
+
+====================================================================================================
+BLOCK  (old #28, new #28)
+  Catastrophic events or geopolitical conditions could disrupt our operations
+    P174 → C180 [heading] REWORDED
+      Catastrophic events or geopolitical conditions could disrupt our operations Acts of war, acts
+      of terrorism or civil unrest, natural [-disasters-] {+disasters, pandemics,+} and other
+      catastrophic events, especially any events that [-impact-] {+affect+} our larger markets or
+      GNSS signals or systems, could have a material adverse impact on our business. The threat of
+      terrorism and war and heightened security and military activity in response to [-this-] {+such
+      a+} threat, or any future acts of terrorism or hostilities, may involve a redeployment of the
+      satellites used in GNSS or interruptions of the system. Civil unrest, local conflicts, or
+      other political instability may adversely impact regional economies, cause work [-stoppages,-]
+      {+stoppages or trade interruptions,+} or result in limitations on business transactions with
+      the affected jurisdictions. To the extent that such interruptions result in delays or the
+      cancellation of orders, disruption of the manufacturing or shipment of our products, or
+      reduced demand for our products, these interruptions could have a material adverse effect on
+      our business, financial condition, and results of operations.
+    P175 → C181 [body] REWORDED
+      [-The uncertain nature, magnitude,-] {+Geopolitical tensions+} and [-duration of hostilities
+      stemming from-] {+military conflicts, including+} the [-developments in the conflict between
+      Russia and Ukraine, including-] effects of {+significant trade barriers and+} sanctions on the
+      world economy and markets, possible retaliatory cyber-attacks, and supply chain disruptions,
+      have contributed to increased market volatility and uncertainty, and could [-have an adverse
+      impact on-] {+adversely affect+} our business and [-could-] renew the prior supply chain
+      challenges that we [-had faced. As a result of-] {+have faced in+} the [-ongoing military
+      conflict in Ukraine, the United States, the United Kingdom, and the European Union
+      governments, among others, implemented a series of sanctions packages against Russia. Further
+      sanctions; embargoes;-] {+past. Sanctions, embargoes,+} regional [-instability;-]
+      {+instability,+} geopolitical shifts, and adverse effects on macroeconomic [-conditions-]
+      {+conditions,+} could lead to the unavailability and increased cost of raw materials,
+      supplies, freight, and labor, and negatively [-impact-] {+affect+} currency exchange rates and
+      our suppliers, customers, and potential consumer demand for our products, all of which could
+      [-impact-] {+have a negative effect on+} our business, financial condition, and results of
+      operations.
+    — → C182 [body] REWORDED
+      {+In response to the imposition of significant new tariffs on the importation of goods from
+      various countries, we have restructured our global fulfillment network, moving away from a
+      largely centralized inventory in the U.S. to maintaining more commodity, component, and
+      product inventory in several regions around the world. This change has introduced new risks
+      and challenges regarding local inventory management, procurement, and product distribution.
+      Any disruption or damage to our facilities, operations, or inventory at our regional
+      fulfillment sites, whether as a result of natural disasters or other catastrophic events,
+      could impair our ability to fulfill orders for our hardware products, which would negatively
+      affect our results of operations.+}
+    — → C183 [body] REWORDED
+      {+Any of our primary locations may be vulnerable to the adverse effects of climate change. The
+      increasing frequency and impact of extreme weather events on critical infrastructure in the
+      U.S. and elsewhere have the potential to disrupt our business, the business of our third-party
+      suppliers, and the business of our customers, which could negatively affect our financial
+      condition and results of operations.+}
+    P176 → — [body] REWORDED
+      [-Additionally, we rely on our Americas Regional Fulfillment Center (“ARFC”) in Dayton, Ohio
+      to support our hardware product sales in the U.S. and internationally, and we typically
+      maintain a significant concentration of inventory at this location. Any disruption or damage
+      to our facility, operations, or inventory at our ARFC, whether as a result of a natural
+      disaster or other catastrophic event, could significantly impair our ability to fulfill orders
+      for our hardware products, including into Europe, which would negatively affect our results of
+      operations.-]
+
+====================================================================================================
+BLOCK ** REMOVED **  (old #29, new #None)
+  Damage to our reputation could significantly harm our businesses, competitive position, and
+  prospects for growth
+    P177 → — [heading]
+      Damage to our reputation could significantly harm our businesses, competitive position, and
+      prospects for growth Our ability to attract and retain investors, customers, and employees
+      could be adversely affected by damage to our reputation resulting from various events,
+      including environmental, social, and governance (“ESG”) related issues; employee misconduct,
+      litigation, or regulatory outcomes; failure to deliver minimum standards of service and
+      quality; compliance failures; unethical behavior; unintended breach of confidential
+      information; and the activities of our customers and commercial partners.
+    P178 → — [body]
+      In addition, we are committed to aligning our purpose, culture, and corporate strategy with
+      sustainability. Any perceived change in our dedication to these commitments could harm our
+      reputation and could adversely impact our business. Our disclosures on these matters, and
+      standards we set for ourselves or a failure to meet these standards, may influence our
+      reputation and the value of our brand.
+    P179 → — [body]
+      For example, we have elected to share publicly our commitments and ongoing efforts in our
+      Sustainability Report, where we address the importance of sustainability matters to our
+      stakeholders and our Company. Our business may face increased scrutiny related to these
+      activities, including from the investment community, and our failure to achieve progress in
+      these areas on a timely basis, or at all, could adversely affect our reputation, growth,
+      business, financial condition, and results of operations.
+
+====================================================================================================
+BLOCK ** REMOVED **  (old #30, new #None)
+  Climate change could disrupt or harm our business
+    P180 → — [heading]
+      Climate change could disrupt or harm our business While we seek to mitigate our business risks
+      associated with climate change by establishing robust environmental programs and partnering
+      with organizations who are also focused on mitigating their own climate-related risks, we
+      recognize that there are inherent climate-related risks wherever business is conducted. Any of
+      our primary locations may be vulnerable to the adverse effects of climate change. Changing
+      market dynamics, global policy developments, and the increasing frequency and impact of
+      extreme weather events on critical infrastructure in the U.S. and elsewhere, each have the
+      potential to disrupt our business, the business of our third-party suppliers, and the business
+      of our customers, and may cause us to experience higher attrition, losses, and additional
+      costs to maintain or resume operations.
+
+====================================================================================================
+BLOCK ** REMOVED **  (old #31, new #None)
+  Environmental, social, and governance matters and related reporting obligations may cause us to
+  incur additional expenses or adversely impact our business or reputation
+    P181 → — [heading]
+      Environmental, social, and governance matters and related reporting obligations may cause us
+      to incur additional expenses or adversely impact our business or reputation U.S. and
+      international regulators, investors, and other stakeholders are increasingly focused on ESG
+      matters. New domestic and international laws and regulations relating to ESG matters,
+      including human capital, climate change, and cybersecurity are under consideration or being
+      adopted, which may include specific, target-driven disclosure requirements or obligations. We
+      communicate certain sustainability-related initiatives, goals, and/or other matters in our
+      annual Sustainability Report, on our website, in our filings with the SEC, and elsewhere. For
+      example, in 2022, we established science-based targets for Scope 1, 2, and 3 greenhouse gas
+      emissions, certain commitments on sourcing renewable energy, and the goal to engage 70% of our
+      suppliers in setting their own science-based targets. Implementation of our goals and targets
+      may require capital improvements. Our ability to achieve any stated commitment, goal, target,
+      or objective is subject to many factors and conditions, some of which are outside of our
+      control, including the pace of changes in technology and the cooperation and/or availability
+      of suppliers that can meet our sustainability standards. If we fail to achieve, are perceived
+      to have failed or been delayed in achieving, or improperly report our progress toward
+      achieving our publicly stated goals and commitments or compliance with U.S. and international
+      ESG laws and regulations, our business reputation and our financial condition, and results of
+      operations may be negatively impacted.
+
+====================================================================================================
+BLOCK ** NEW RISK **  (old #None, new #29)
+  Sustainability matters and related reporting obligations may cause us to incur additional expenses
+  or adversely affect our business or reputation
+    — → C184 [heading]
+      Sustainability matters and related reporting obligations may cause us to incur additional
+      expenses or adversely affect our business or reputation We are subject to domestic and
+      international laws and regulations relating to sustainability matters, which may include
+      specific, target-driven disclosure requirements or obligations. Complying with these
+      regulations and obligations may involve significant expense. We also communicate certain
+      sustainability-related initiatives, goals, and/or other matters in our annual Sustainability
+      Report, on our website, and elsewhere, and some of our investors and customers have
+      expectations regarding sustainability-related matters. Our disclosures on these matters and
+      the standards we set for ourselves, or a failure to meet these standards or expectations, may
+      influence our reputation and the value of our brand and could adversely affect our business,
+      financial condition, and results of operations.
+

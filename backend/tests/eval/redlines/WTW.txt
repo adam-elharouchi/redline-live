@@ -1,0 +1,1387 @@
+WTW: Item 1A redline, 2025-02-25 (prior, P) → 2026-02-25 (current, C)
+CHANGES: 1 REMOVED · 6 SOFTENED · 1 STRENGTHENED
+counts: 0 NEW RISK · 1 REMOVED · 6 SOFTENED · 1 STRENGTHENED · 78 REWORDED (threshold 0.5; unchanged paragraphs not shown)
+
+Check: is every NEW RISK / REMOVED block really new / gone? Is every SOFTENED / STRENGTHENED a real change in modal strength? Are the pairings (P → C) right?
+
+====================================================================================================
+BLOCK  (old #0, new #0)
+  (no heading)
+    P2 → C2 [body] REWORDED
+      Our success largely depends on our ability to achieve our global business strategy as it
+      evolves, and our results of operations and financial condition could suffer if the Company
+      were unable to successfully establish and execute on its strategy and generate anticipated
+      revenue [-growth-] {+growth, cost savings, efficiencies+} and [-cost savings and
+      efficiencies.-] {+other benefits.+}
+    P3 → — [body] REWORDED
+      [-We may not be able to fully realize the anticipated benefits of our strategy or our expected
+      product, service and transaction pipelines.-]
+    P4 → — [body] REWORDED
+      [-Our ability to successfully manage ongoing organizational changes could impact our business
+      results and may involve significant or evolving costs and/or disruption to the management
+      and/or operations of our business and generate fewer benefits than originally expected.-]
+    P22 → C20 [body] REWORDED
+      We are subject to political, {+geopolitical,+} economic, legal, regulatory, compliance,
+      cultural, market, operational and other risks that are inherent in operating our global
+      businesses.
+    P23 → C21 [body] REWORDED
+      [-Sanctions-] {+Economic and trade sanctions+} imposed by governments, or changes to such
+      sanction regulations (such as sanctions imposed on Russia and China), and related counter-
+      sanctions, could have a material adverse impact on our operations or financial results.
+    P27 → C25 [body] REWORDED
+      Our global operations expose us to [-increasing,-] {+numerous,+} and sometimes conflicting,
+      legal and regulatory requirements in environmental, social and governance ('ESG') matters, and
+      violation of these regulations could harm our business.
+    P29 → C27 [body] SOFTENED  — SOFTENED: "could" → "may"
+      The economic, regulatory and political impact of the United Kingdom's exit from the European
+      [-Union, which occurred-] {+Union+} on January 31, [-2020, could-] {+2020 has+} adversely
+      {+affected and may continue to+} affect [-us.-] {+our business.+}
+
+====================================================================================================
+BLOCK  (old #1, new #1)
+  Our success largely depends on our ability to achieve our global business strategy as it evolves,
+  and our results of operations and financial condition could suffer if the Company were unable to
+  successfully establish and execute on its strategy and generate anticipated revenue growth, cost
+  savings, efficiencies and other benefits.
+    P42 → C40 [heading] REWORDED
+      Our success largely depends on our ability to achieve our global business strategy as it
+      evolves, and our results of operations and financial condition could suffer if the Company
+      were unable to successfully establish and execute on its strategy and generate anticipated
+      revenue [-growth-] {+growth, cost savings, efficiencies+} and [-cost savings and
+      efficiencies.-] {+other benefits.+} Our future growth, profitability, and cash flows largely
+      depend upon our ability to successfully establish and execute our global business
+      [-strategy.-] {+strategy, including executing on our expected product, service and transaction
+      pipelines.+} As discussed under Item 1, 'Business - Business Strategy', we seek to be an
+      advisory, broking and solutions provider of choice through an integrated global platform. [-At
+      the end of 2024, we updated our strategy, as described in this Annual Report on Form 10-K
+      under Item 1.-] While we have confidence that our strategic plan reflects opportunities that
+      we believe to be appropriate and achievable, our strategy may not deliver projected growth in
+      revenue and profitability due to inadequate execution, incorrect assumptions, global or local
+      economic conditions, competition, changes in the industries in which we operate, sub-optimal
+      resource allocation or other reasons, including the other risks described in this 'Risk
+      Factors' section. [-In addition, our strategy continues to evolve, and it is possible that we
+      will be unable to successfully execute the associated strategy changes, due to factors
+      discussed above or elsewhere in this 'Risk Factors' section. In pursuit of our growth
+      strategy, we expect to invest significant time and resources into new product or service
+      offerings, as well as investments in technology and infrastructure to support these offerings,
+      and we may not realize our expected return on these offerings or that these offerings may fail
+      to yield sufficient return to cover the cost of investment. The failure to continually develop
+      and execute optimally on our global business strategy could have a material adverse effect on
+      our business, financial condition and results of operations.-]
+    P43 → C41 [heading] REWORDED
+      [-We may not be able to fully realize the anticipated benefits of our strategy or our expected
+      product, service and transaction pipelines. We-] {+Further, we+} have stated certain financial
+      goals, including with respect to our cash flows, our growth and margin targets, and our share
+      repurchases. We have stated, and may in the future state, other goals for future periods. Our
+      initiatives aiming to implement our strategy and to achieve future financial objectives pose
+      potential operational risks and may result in {+the+} distraction of management and
+      colleagues. [-We cannot be certain whether we will be able to realize benefits from current
+      revenue-generating or cost-saving initiatives, including our recently-completed Transformation
+      program and our continued strategic efforts to achieve operational efficiencies, and
+      ultimately realize our strategic objectives.-] Furthermore, we may not repurchase as many of
+      our outstanding shares as anticipated due to market or business conditions or due to other
+      factors, including decisions to prioritize acquisitions, investments or other uses of capital.
+      There can be no assurance that our actual results will meet our stated financial goals.
+    — → C43 [body] REWORDED
+      {+As our strategy evolves, we may be unable to successfully execute the associated strategic
+      changes, including as a result of factors discussed in this ‘Risk Factors’ section. Our
+      investments of significant time and resources into new product or service offerings, as well
+      as in technology and infrastructure to support these offerings may not deliver the expected
+      return or sufficient return to cover the cost of investment. These investments include those
+      made organically as well as those made through inorganic acquisitions such as the acquisitions
+      of Newfront Insurance Holdings, Inc. (‘Newfront’) and Cushon. If we are unable to develop and
+      execute optimally on our global business strategy it could have a material adverse effect on
+      our business, financial condition and results of operations.+}
+
+====================================================================================================
+BLOCK ** REMOVED **  (old #3, new #None)
+  Our ability to successfully manage ongoing organizational changes could impact our business
+  results and may involve significant or evolving costs and/or disruption to the management and/or
+  operations of our business and generate fewer benefits than originally expected.
+    P45 → — [heading]
+      Our ability to successfully manage ongoing organizational changes could impact our business
+      results and may involve significant or evolving costs and/or disruption to the management
+      and/or operations of our business and generate fewer benefits than originally expected. We
+      have in the past few years undergone several significant business and organizational changes,
+      including the conclusion of our multi-year operational Transformation program at the end of
+      fiscal year 2024 and the implementation of a new management and organizational structure, and
+      have other planned or future initiatives aimed at transforming and updating our systems and
+      processes and gaining efficiencies. These initiatives may have adverse impacts on the business
+      or different results than intended. In connection with these future changes, we will manage a
+      number of large-scale and complex projects in furtherance of our strategic objectives, which
+      may include multiple and connected phases dependent on factors that are outside of our
+      control. As a result, we cannot guarantee the success of these projects or initiatives,
+      individually or collectively. Effectively managing these organizational changes (including
+      ensuring that they are implemented on schedule, within budget and without interruption to the
+      existing business, or that transitions to new systems do not create significant control
+      vulnerabilities during the period of transition) is critical to retaining talent, servicing
+      clients and enhancing our business success overall. We may have difficulty attracting,
+      training and retaining the talent that we need to successfully manage these changes. Further,
+      many of the risks described herein increase during periods of significant organizational
+      change and transformation. The failure to effectively manage such risks could adversely impact
+      our resources or our business or financial results.
+
+====================================================================================================
+BLOCK  (old #4, new #2)
+  The growth and portfolio optimization elements of our strategy depend, in part, on our ability to
+  execute strategic transactions, including both acquisitions and dispositions. We face risks when
+  we acquire or divest businesses, and we could have difficulty in acquiring, integrating or
+  managing acquired businesses, or with effecting internal reorganizations, all of which could harm
+  our business, financial condition, results of operations and/or reputation.
+    — → C45 [body] REWORDED
+      {+In addition, we face risks related to divesting businesses, including that we may not
+      receive adequate consideration or any earnout proceeds in return for the divested business, we
+      may continue to be subject to the liabilities of the divested business after its divestiture
+      (including with respect to work we might have performed on behalf of the divested business),
+      and we may not be able to reduce overhead or redeploy assets or retain colleagues after the
+      divestiture closes.+}
+    P47 → — [body] REWORDED
+      [-In addition, we face risks related to divesting businesses, including that we may not
+      receive adequate consideration or any earnout proceeds in return for the divested business, we
+      may continue to be subject to the liabilities of the divested business after its divestiture
+      (including with respect to work we might have performed on behalf of the divested business),
+      and we may not be able to reduce overhead or redeploy assets or retain colleagues after the
+      divestiture closes. For example, we completed the divestiture of our then-reinsurance business
+      to Gallagher in 2021 and our sale of the TRANZACT business in 2024, each of which gives rise
+      to such risks, including: in the case of TRANZACT, the risk that such post-closing transition
+      arrangements, which are complex, may impose greater-than-expected costs or liabilities, may
+      give rise to errors in execution or may be distracting to our management; the risk that such a
+      divestiture could cause disruption to our business or our relationships with clients,
+      colleagues, correspondents, suppliers, regulators, competitors and other third parties; the
+      risk that litigation associated with the transaction or with contingent liabilities we have
+      retained, if any, may arise; and other risks detailed in this Annual Report on Form 10-K and
+      in our other SEC filings. We also may not otherwise meet our operational or strategic
+      expectations at all or on the anticipated timeline following the divestiture.-]
+    P48 → C46 [body] REWORDED
+      Further, we cannot be certain that our acquisitions will be accretive to earnings or that our
+      acquisitions or joint ventures will otherwise meet our operational or strategic expectations.
+      [-Acquisitions-] {+Acquisitions, such as our Newfront and Cushon acquisitions,+} and joint
+      ventures, such as our [-recently-announced-] joint venture with Bain Capital, involve special
+      risks, including the potential assumption of unanticipated liabilities and contingencies and
+      difficulties in integrating acquired businesses or in achieving a successful joint venture.
+      {+In particular, our acquisition of Newfront requires the integration of a technology-enabled
+      brokerage platform and digital-first operating model into our existing broking operations,
+      which may pose additional challenges related to technology and systems integration, increased
+      cybersecurity exposure, and compliance with U.S. state-based licensing requirements. Our
+      acquisition of Cushon similarly involves the integration of a regulated, technology-driven
+      pension and savings platform into our wealth-related businesses and exposes us to additional
+      risks related to U.K. financial services and pension regulation, operational-resilience and
+      data-privacy requirements, and the integration of a digital investment platform into our
+      existing offerings.+} Acquired businesses or joint ventures may not achieve the levels of
+      revenue, profit, or productivity we anticipate or otherwise perform as we expect. {+Further,
+      we may have difficulty retaining, integrating, or attracting the talent needed to make those
+      transactions successful, including revenue-generating colleagues and colleagues with
+      specialized expertise.+} In addition, if the operating performance of an acquired business or
+      joint venture deteriorates significantly or capital needs increase, we may need to make
+      additional investments or write down the value of the goodwill and other acquisition-related
+      intangible assets recorded on our consolidated balance sheet.
+    P49 → C47 [body] REWORDED
+      With respect to any such acquisition transactions or joint ventures, we face risks related to
+      the potential impacts of the transaction on relationships, including with clients, colleagues,
+      correspondents, suppliers, regulators, competitors, and other third parties, as well as the
+      risk related to contingent liabilities [-(including litigation) potentially creating material
+      liabilities for-] {+as described in+} the [-Company.-] {+preceding paragraph.+} The following
+      risks, in addition to those described above, may also adversely affect our ability to
+      successfully implement and integrate these acquisitions or to manage joint ventures: material
+      changes in U.S. and foreign jurisdiction regulations (including those related to the
+      healthcare system and insurance brokerage, pension advisory, and investment services); changes
+      in general economic, business and political conditions in relevant markets, including changes
+      in the financial markets; significant competition in the marketplace; the need to manage
+      potential conflicts of interest; and compliance with extensive and evolving government
+      regulations in the U.S. and in foreign jurisdictions.
+    P50 → C48 [body] REWORDED
+      We may be unable to effectively integrate an acquired business into our organization and may
+      not succeed in managing such acquired businesses or the larger company that results from such
+      acquisitions. The process of integrating an acquired business may subject us to a number of
+      risks, including, without limitation, an inability to retain the management, key personnel and
+      other colleagues of the acquired business; an inability to establish uniform standards,
+      controls, systems, procedures and policies or to achieve anticipated savings; {+an inability
+      to successfully apply technology from one part of the business to another;+} and exposure to
+      legal claims or regulatory censure for activities of the acquired business prior to
+      acquisition.
+
+====================================================================================================
+BLOCK  (old #5, new #3)
+  The growth element of our strategy also depends, in part, on organic growth and our ability to
+  develop and grow new and existing areas of our business. We face risks when we invest in new lines
+  of business, products, services and platforms or other areas, which could harm our business,
+  financial condition, results of operations and/or reputation.
+    P52 → C50 [heading] REWORDED
+      The growth element of our strategy also depends, in part, on organic growth and our ability to
+      develop and grow new and existing areas of our business. We face risks when we invest in new
+      lines of business, products, services and platforms or other areas, which could harm our
+      business, financial condition, results of operations and/or reputation. Our business strategy
+      includes the organic growth of our existing operations when we enter into new lines of
+      business or offer new products and services within existing lines of business. We may not be
+      able to effectively execute our organic growth strategy for reasons within and outside of our
+      control. Organic growth presents additional risks, particularly in instances where the markets
+      are heavily regulated, meaningfully competitive with high bars to entry, or new or not fully
+      developed. Such risks include the investment of significant time and resources; the
+      possibility that these efforts will not be successful and could result in reputational damage
+      to us; the possibility that the marketplace does not accept our products or services; the
+      possibility that we are unable to retain clients that adopt our new products or services; and
+      the risk of new or additional liabilities associated with these efforts, including potential
+      errors and omissions or other claims. External factors, such as compliance with new or revised
+      regulations, competitive alternatives and shifting market preferences may also impact the
+      successful implementation of a line of business, product or service. If the entry into
+      businesses, products or services is not successfully integrated into our business, the
+      intended benefits and business development initiatives will not be achieved, which may
+      adversely affect our business, financial condition, results of operations [-and-] {+or+}
+      reputation.
+
+====================================================================================================
+BLOCK  (old #6, new #4)
+  Our business performance and growth plans could be negatively affected if we are not able to
+  develop and implement improvements in technology and effectively apply technology, data and
+  analytics to drive value for our clients through technology-based solutions or gain internal
+  efficiencies through the effective application of technology, analytics and related tools.
+    P53 → C51 [heading] REWORDED
+      Our business performance and growth plans could be negatively affected if we are not able to
+      develop and implement improvements in technology and effectively apply technology, data and
+      analytics to drive value for our clients through technology-based solutions or gain internal
+      efficiencies through the effective application of technology, analytics and related tools. Our
+      success depends, in part, on our ability to develop and implement innovative technology, data
+      and analytic solutions that anticipate, lead, keep pace with or respond to rapid and
+      continuing changes in technology both for internal operations, for maintaining industry
+      standards, meeting client preferences and gaining competitive advantage. We may not be
+      successful in anticipating or responding to these developments in a timely and cost-effective
+      manner or in attracting and maintaining personnel with the necessary skills in this area. Our
+      ideas may not lead to the desired internal efficiencies or be accepted in the marketplace. In
+      addition, we may not be able to implement technology-based solutions as quickly as desired if,
+      for example, greater resources are required than originally expected or resources are
+      otherwise needed elsewhere. The effort to gain technological and data expertise and develop
+      new technologies or analytic techniques in our business requires us to incur significant cost
+      and attract qualified technical talent who are in high demand. Our competitors are seeking to
+      develop competing or new technologies, and their success in this space may impact our ability
+      to differentiate our services to our clients through the use of unique technological
+      solutions. If we do not keep up with technological changes or execute effectively on our
+      strategic initiatives, our business and results of operations could be adversely impacted. For
+      example, incorporating artificial intelligence ('AI') into certain product offerings is
+      becoming more important in our operations, particularly as our competitors, including new
+      entrants focused on using technology and innovation, such as generative {+or agentic+} AI,
+      digital platforms, data analytics, robotics and blockchain, seek to simplify and improve the
+      client experience, increase efficiencies, alter business models and effect other potentially
+      disruptive changes in the industries in which we operate. {+Additionally, rapid advances in
+      generative and agentic AI may enable certain clients to perform internally, automate, or
+      obtain through low-cost digital tools analytical, benchmarking, modeling, drafting or other
+      work that they have historically relied on us to provide, which could reduce demand for some
+      of our services and adversely affect our revenues and growth.+} If we fail to keep pace with
+      rapidly evolving AI and other technological developments, our competitive position and
+      business results may be negatively impacted. In certain cases, we may decide, based on
+      perceived business needs, to make investments that may be greater than we currently
+      anticipate. If we cannot offer new technologies or data and analytic services or solutions as
+      quickly or effectively as our competitors, or if our competitors develop more cost-effective
+      technologies or analytic tools, it could have a material adverse effect on our ability to
+      obtain and complete client engagements. There are significant risks involved in our efforts to
+      keep pace with technological developments and no assurance can be provided that the usage of
+      such technology will enhance our business or assist us in being more efficient or profitable.
+      While development and enhancement of our technology systems may improve the efficiency of data
+      analytics and reduce certain costs, there is no assurance that the benefits related to such
+      advancements will outweigh such investment costs or outweigh such risks. {+In addition, we
+      face pressure from non-traditional competitors that may innovate or scale faster, deploy
+      lower-cost digital solutions, or enable clients to self-serve. Data quality, integrity,
+      lineage and availability are increasingly critical to our offerings; deficiencies could reduce
+      the effectiveness of our solutions or impair client outcomes. Certain AI use cases may
+      generate inaccurate, biased or otherwise unreliable outputs or require enhanced human
+      oversight, governance and controls, and evolving legal and regulatory frameworks may restrict
+      how we collect, use and share data and deploy AI-enabled tools.+}
+    P54 → C52 [body] REWORDED
+      The enhancement and development of technology systems may enhance cybersecurity risks and
+      operational and technological risks, as any latency, disruption or failure in such
+      technological tools could result in errors in analyses and compromise the integrity, security
+      or privacy of generated content. Additionally, the process of integrating technology systems
+      of businesses we acquire is complex and exposes us to additional risk. We may not adequately
+      identify weaknesses in the information systems or information handling, privacy and security
+      policies and protocols of targets, which could expose us to unexpected liabilities or make our
+      own systems and data more vulnerable to cybersecurity incidents. {+The use of third-party
+      generative AI tools by our employees, contractors, consultants, vendors or service providers
+      also presents a risk that confidential, personal or proprietary information could be
+      inadvertently disclosed through prompts or uploads and incorporated into external models or
+      training data, potentially compromising our ability to realize the benefit of, or adequately
+      maintain, protect and enforce, our intellectual property or confidential information, and
+      causing harm to our competitive position and business.+} For further discussion of risks
+      relating to these technology systems, please see 'Data and cybersecurity breaches or improper
+      disclosure of confidential company or personal data could result in material financial loss,
+      regulatory actions, reputational harm and/or legal liability' below.
+    P55 → C53 [body] REWORDED
+      We depend on our technology systems for conducting business, as well as for providing the data
+      and analytics we use to manage and administer our business. As a result, our business success
+      is dependent on maintaining the effectiveness of existing technology systems and on continuing
+      to develop and enhance technology systems that support our business processes and strategic
+      initiatives in a cost- and resource-efficient manner, particularly as our business processes
+      become more digital. {+The failure of business-continuity and disaster-recovery processes at
+      critical vendors or at the Company may require us to suspend or limit certain services
+      temporarily.+}
+    P56 → C54 [body] REWORDED
+      We have a number of strategic initiatives involving investments in technology and
+      infrastructure to support our own systems as well as partnerships with technology companies.
+      These investments can be costly and require significant capital expenditures, and such
+      investment may not be profitable or may be less profitable than what we have experienced
+      historically. In addition, investments in technology systems may not deliver the benefits or
+      perform as expected or may be replaced or become obsolete more quickly than expected, which
+      could result in operational difficulties or additional costs. In some cases, we also depend on
+      our partners and key vendors to provide technology and other support for these and other
+      strategic initiatives. If these partners or vendors fail to {+or are unable to fully+} perform
+      their obligations as we expect them to do or at all or such partners or vendors otherwise
+      cease to work with us, our ability to execute on our [-strategic initiatives, and our business
+      and results of operations,-] {+strategy+} could be [-adversely impacted.-] {+impaired. Vendor
+      outages, flawed software updates, migration issues, capacity constraints or delays in
+      delivering enhancements can further disrupt client delivery and increase costs.+}
+
+====================================================================================================
+BLOCK  (old #7, new #5)
+  Macroeconomic trends, including inflation, changes in interest rates and trade policies, as well
+  as political events, trade and other international disputes, war, terrorism, natural disasters,
+  public health issues and other business interruptions, can adversely affect our business, results
+  of operations or financial condition.
+    P57 → C55 [heading] REWORDED
+      Macroeconomic trends, including inflation, changes in interest rates and trade policies, as
+      well as political events, trade and other international disputes, war, terrorism, natural
+      disasters, public health issues and other business interruptions, can adversely affect our
+      business, results of operations or financial condition. Global economic events and other
+      factors, such as accommodative monetary and fiscal policy, have contributed to significant
+      inflation in many of the markets in which we operate over time. In particular, inflation in
+      the United States, Europe and other geographies has [-recently-] {+in recent years+} risen to
+      levels not experienced in decades and we have seen, and may continue to see, [-its-] {+the+}
+      impact {+of inflation+} on various aspects of our business. In some cases, such inflation has
+      had, or could have in the future, a negative effect on our operations and financial condition.
+      In order to combat inflation and restore price stability, a number of central banks around the
+      world raised interest rates and, as inflation has moderated, have begun to reduce them.
+      Potential trade wars, including tariffs and retaliatory actions, also may contribute to
+      inflation and/or hinder economic growth. If interest rates fluctuate and/or inflation rates or
+      trade barriers increase, economic growth in a number of markets where we do business may be
+      hindered and may continue to have far-reaching effects on the global economy. Weakness in the
+      economy and the possibility of a global recession has had, and may continue to have, a
+      negative effect on our business and financial condition, including on the value of our
+      ordinary shares. Additionally, fluctuations in short-term interest rates in our major markets
+      can impact our interest income derived from the investment of our owned and fiduciary cash.
+    — → C57 [body] REWORDED
+      {+Major public health issues have adversely affected, and could in the future materially
+      adversely affect, our business, results of operations and/or financial condition. We cannot
+      predict the impact of future public health crises, nor the future developments that may give
+      rise to such crises. Public health issues have disrupted and could continue to disrupt,
+      possibly materially, our business operations and services that we provide or impact our
+      business operations and results in the future. These disruptions can include office closures,
+      travel restrictions, workforce availability challenges, changes in client priorities and
+      budgets, interruption to technology and shared-service delivery, and delays by third-party
+      vendors and service providers on whom we rely.+}
+    P59 → — [body] REWORDED
+      [-Major public health issues have adversely affected, and could in the future materially
+      adversely affect, our business, results of operations and/or financial condition. The future
+      impact of a public health crisis will depend on future developments that we are unable to
+      predict. Public health issues could continue to disrupt, possibly materially, our business
+      operations and services that we provide or impact our business operations and results in the
+      future.-]
+    P60 → C58 [body] REWORDED
+      We are exposed to various risks arising out of natural disasters, including [-fires (such as
+      the recent wildfires in southern California),-] {+fires,+} earthquakes, hurricanes, floods and
+      tornadoes, many of which could be exacerbated by climate change. These consequences could,
+      among other things, implicate other risks described herein, including without limitation:
+      business continuity risks; human capital risks; regulatory and reputational risks; and risks
+      relating to alleged errors and omissions in performing client work, and thereby adversely
+      impact our business, results of operations or financial condition.
+    P61 → C59 [body] REWORDED
+      Additionally, [-U.S. and global-] {+many of the+} markets {+in which we do business+} are
+      affected by geopolitical conflict in highly unpredictable ways and are currently experiencing
+      volatility and disruption as a result of the ongoing {+Russia- Ukraine+} war [-between
+      Russia-] and [-Ukraine-] {+other geopolitical conflicts+} and [-the Middle East conflicts.-]
+      {+tensions.+} These ongoing wars and other geopolitical conflicts could lead to further market
+      disruptions and could have a material adverse effect on our business, prospects, financial
+      condition and operating results.
+    P62 → C60 [body] REWORDED
+      Further, a slowdown in the global economy, including a recession, or in a particular region or
+      industry, inflation or a tightening of the credit markets could negatively impact our
+      business, financial condition and liquidity, including by way of inhibiting our continued
+      access to preferred sources of liquidity when we would like or by [-our-] increasing our
+      borrowing costs. In particular, tightening of the credit markets could limit our ability to
+      obtain external financing to fund our operations and capital expenditures, if and when needed.
+      In addition, we could experience losses on our holdings of cash and investments due to
+      failures of financial institutions and other parties. [-Thus, a deterioration or prolonged
+      period of negative or stagnant macroeconomic conditions in the U.S. and globally could
+      adversely affect our business, results of operations or financial condition.-]
+    — → C61 [body] REWORDED
+      {+We also depend on numerous third-party vendors, technology partners and other service
+      providers to deliver our services and operate our business. Macroeconomic stress, labor
+      shortages, supply-chain constraints, sanctions or geopolitical developments can impair the
+      ability of our vendors and counterparties to perform on a timely basis or at agreed service
+      levels, which could result in service degradation, delays, contract penalties, additional
+      costs or reputational harm. While we invest in operational resilience and third-party risk
+      management, disruptions at our vendors or in our internal shared-service and technology
+      environments could adversely affect our ability to serve clients and achieve our objectives.
+      Thus, a deterioration or prolonged period of negative or stagnant macroeconomic conditions
+      globally could adversely affect our business, results of operations or financial condition.+}
+
+====================================================================================================
+BLOCK  (old #9, new #7)
+  Damage to our business, including to our reputation, arising from, among other things, the failure
+  of third parties on whom we rely to perform services or maintain positive public perceptions,
+  could adversely affect our business, operations and results.
+    P70 → C69 [heading] REWORDED
+      Damage to our business, including to our reputation, arising from, among other things, the
+      failure of third parties on whom we rely to perform services or maintain positive public
+      perceptions, could adversely affect our business, operations and results. Maintaining a
+      positive reputation is critical to our ability to attract and maintain relationships with
+      clients and colleagues. Damage to our reputation could therefore cause significant harm to our
+      business and prospects. Harm to our reputation can arise from numerous sources, including,
+      among others: colleague misconduct; litigation or regulatory action; failure to deliver
+      minimum standards of service and quality; compliance failures; and allegations of conflicts of
+      interest and unethical behavior. Such harm could also arise from negative public opinion or
+      political conditions arising from our association with third parties in any number of
+      activities or circumstances. Negative perceptions or publicity, whether or not true, may
+      result in harm to our prospects. In addition, the failure to deliver satisfactory service and
+      quality performance, on time and within budget, in one line of business could cause clients to
+      terminate the services we provide to those clients in many other lines of business. This risk
+      has increased as the Company has become larger and more complex and as we take on increasingly
+      complicated projects for our clients (such as complex outsourcing engagements and technology
+      solutions development/implementation projects that require a significant amount of dedicated
+      personnel, resources and expenses). {+It also has increased as the Company seeks to provide
+      more services to individual clients directly or through business-to-business-to-consumer
+      arrangements.+}
+
+====================================================================================================
+BLOCK  (old #11, new #9)
+  We depend on the continued services of our executive officers, senior management team, and skilled
+  individual contributors, and any changes in our management structure and in senior leadership
+  could affect our business and financial results.
+    P74 → C73 [heading] SOFTENED  — SOFTENED: "will" → "may"
+      We depend on the continued services of our executive officers, senior management team, and
+      skilled individual contributors, and any changes in our management structure and in senior
+      leadership could affect our business and financial results. Our success has depended, and our
+      future performance will continue to depend, largely upon the ongoing services of our executive
+      officers, senior management, and other highly skilled personnel. We have relied on our
+      leadership team to execute on our business plan, for strategy, growth, research and
+      development, marketing, sales, provision, maintenance, and support of our products and
+      services, and general and administrative functions, and on mission-critical individual
+      contributors. From time to time, our executive management team and the groups of skilled
+      individual contributors may change from the hiring or departure of executive officers or such
+      contributors, which could disrupt our business. The employment-related agreements with our
+      chief executive officer and certain of our executive officers (to the extent our officers are
+      party to such agreements) and other key personnel [-will-] {+may+} not require them to
+      continue to work for us for any specified period; therefore, they could terminate their
+      employment at any time. The loss of one or more of our executive officers, senior management
+      members, or other key colleagues (including any limitation on the performance of their duties)
+      could significantly delay or prevent the achievement of our development and strategic
+      objectives.
+
+====================================================================================================
+BLOCK  (old #12, new #10)
+  The loss of key colleagues or a large number of colleagues could damage or result in the loss of
+  client relationships and could result in such colleagues competing against us.
+    P76 → C75 [heading] REWORDED
+      The loss of key colleagues or a large number of colleagues could damage or result in the loss
+      of client relationships and could result in such colleagues competing against us. Our success
+      depends on our ability to attract, retain and motivate qualified personnel, including key
+      managers and colleagues. In addition, our success largely depends upon our colleagues'
+      abilities to generate business and provide quality services. Our ability to provide services
+      our clients demand requires such skills and training, in insurance, actuarial, human resources
+      and other areas, which are also in high demand among our competitors. The market for talent in
+      our industry is extremely competitive, and competitors for talent increasingly attempt to
+      hire, and to varying degrees have been successful in hiring, our colleagues or employment
+      candidates. In particular, our colleagues' business relationships with our clients are a
+      critical element of obtaining and maintaining client engagements. Labor markets have
+      {+generally+} continued to tighten globally, and we have experienced intense competition and
+      increased costs for certain types of colleagues, especially as new entrants in the insurance
+      business (among others) continue to expend significant resources in their own hiring. Also, in
+      the past, we have lost colleagues who manage substantial client relationships or possess
+      substantial experience or expertise; if we lose additional colleagues such as those, or if we
+      lose a large number of other colleagues, it could result in such colleagues competing against
+      us. {+This risk has historically increased following significant mergers or acquisitions.+} It
+      may take longer than expected to hire new colleagues to replace those who have left or these
+      new colleagues may be subject to restrictive covenants from former employers that impact the
+      amount of business they can generate while those covenants are in effect. Further, the
+      increased availability of remote working arrangements has also expanded the pool of companies
+      that can compete for our colleagues and employment candidates. Our business strategy requires
+      us to attract, onboard and retain individuals relevant for those efforts and we may not be
+      able to do that successfully. The failure to successfully attract and retain qualified
+      personnel could materially adversely affect our ability to secure and complete engagements or
+      could disrupt our business or cause increased operational risk, which would materially
+      adversely affect our results of operations and prospects.
+
+====================================================================================================
+BLOCK  (old #14, new #12)
+  Data and cybersecurity breaches or improper disclosure of confidential company or personal data
+  could result in material financial loss, regulatory actions, reputational harm and/or legal
+  liability.
+    P78 → C77 [heading] REWORDED
+      Data and cybersecurity breaches or improper disclosure of confidential company or personal
+      data could result in material financial loss, regulatory actions, reputational harm and/or
+      legal liability. We depend on information technology networks and systems to process, transmit
+      and store electronic information and to communicate among our locations around the world and
+      with our alliance partners, insurance carriers/markets, clients and third-party vendors. We
+      also maintain our clients' confidential and proprietary information and the personal data of
+      their customers and employees. Our information systems, and those of our third-party service
+      providers and vendors, are vulnerable to an increasing threat of continually evolving
+      cybersecurity risks. We regularly experience cyberattacks and are the target of computer
+      viruses, hackers, distributed denial of service attacks, malware infections, ransomware
+      attacks, phishing and spear-phishing campaigns, and other external hazards, as well as
+      improper or inadvertent workforce behavior, which could expose confidential company and
+      personal data systems and information, including information of our customers and employees,
+      to security breaches. Further, the advance of {+both+} generative {+and agentic+} AI may give
+      rise to additional vulnerabilities and potential entry points for cyber threats. With
+      generative AI tools, threat actors may have additional tools to automate breaches or
+      persistent attacks, evade detection, or generate sophisticated phishing emails or other forms
+      of digital impersonation. In addition, increasing use of generative {+and agentic+} AI models
+      in our internal systems may create new attack methods for adversaries. Because generative
+      {+and agentic+} AI [-is a-] {+are+} new [-field,-] {+fields,+} our understanding of
+      cybersecurity risks resulting from generative {+and agentic+} AI and protection methods
+      continues to develop, and features that rely on generative {+or agentic+} AI, including in
+      services provided to us by third parties, may be susceptible to unanticipated cybersecurity
+      threats from sophisticated adversaries and other cybersecurity incidents.
+    P79 → C78 [body] REWORDED
+      Many of the software applications that we use in our business are licensed from, and
+      supported, upgraded and maintained by, third-party vendors. Our third-party applications
+      include, but are not limited to, enterprise cloud storage and cloud computing application
+      services provided and maintained by third-party vendors. These third-party applications store
+      or may afford access to confidential and proprietary data of the Company, our colleagues and
+      our clients. We have processes designed to require third-party vendors that provide
+      information technology ('IT') outsourcing, offsite storage and other services to agree to
+      maintain certain standards with respect to the storage, protection and transfer of
+      confidential, personal and proprietary information, but our processes cannot eliminate all
+      risk of compromise or unauthorized access or use of such information in the event of a
+      breakdown of a vendor's data protection processes, a data breach due to the intentional or
+      unintentional non-compliance by a vendor's employee or agent, or as a result of a cyber-attack
+      on the product, software or information systems of a vendor in our software supply chain. Any
+      compromise of the product, software, data or infrastructure of a Company vendor, including a
+      software or IT vendor in our supply chain, has and could again, result in the compromise of
+      Company data or infrastructure or result in material operational disruption, although no such
+      known previous compromise has been material to our business or financial results. Further, the
+      risk and potential impact of a data breach on our third-party vendors' products, software or
+      systems increase as we move more of our data and our clients' data into our vendors' cloud
+      storage, engage in IT outsourcing, and consolidate the group of third-party vendors that
+      provide cloud storage or other IT services for the Company. Over time, the frequency, severity
+      and sophistication of the attacks against us and our vendors have increased, including due to
+      the use of AI for purposes of cybercrime, and the broader range of threat actors, including
+      state-sponsored actors and hacker activists. {+In addition, our contractual and insurance
+      protections with vendors may be limited or unenforceable, and vendor outages, flawed updates
+      or delayed patching could disrupt our operations.+}
+    P80 → C79 [body] REWORDED
+      We and our vendors regularly experience cybersecurity incidents, including successful attacks
+      from time to time, and we expect that to continue going forward. While we have experienced
+      successful attacks by various types of hacking groups in which personal and commercially
+      sensitive information, belonging to the Company or its clients, has been compromised, none of
+      these cybersecurity incidents or attacks to our knowledge have been material to our business
+      or financial results. Cybersecurity incidents include those resulting from human error or
+      malfeasance, implantation of malware and viruses, phishing and spear-phishing attacks,
+      unauthorized access to our information technology networks and systems, and unauthorized
+      access to data or individual account funds through fraud or other means of deceiving our
+      colleagues, clients, third-party service providers and vendors. We cannot ensure that such
+      cybersecurity incidents or attacks will not have a material impact on our business or
+      financial results in the future. When required by law, we have notified individuals, clients
+      and/or relevant regulatory authorities (such as insurance and financial services regulators
+      and privacy regulators) of such cybersecurity incidents or attacks. {+During an incident, we
+      may need to disconnect systems or suspend certain services, and there can be delays before
+      full scope and impact are understood. Our cyber insurance coverage may be unavailable or
+      insufficient to cover losses.+}
+    P83 → C82 [body] REWORDED
+      The methods used to obtain unauthorized access to, disable or degrade service or sabotage the
+      Company's systems are also constantly evolving, are increasingly sophisticated, and may be
+      difficult to anticipate or detect. For example, the U.S. Federal Bureau of Investigation, the
+      Cybersecurity and Infrastructure Security Agency, and other U.S. federal agencies continue to
+      issue warnings about trends in cybercriminal and nation-state activity and other threats that
+      are consistent with some of the types of incidents we have experienced. To our knowledge,
+      these incidents have not had a material impact on our business or operations thus far.
+      However, our reputation could be harmed and our business and results of operations could be
+      materially and adversely affected if we were to be the target of such attacks in the future,
+      or if, despite our controls and efforts to detect breaches, we were to be the victim of an
+      undetected breach. {+Threat actors have used, and in the future may continue to use, AI-
+      enabled tools and advanced persistent techniques to evade detection over extended periods or
+      to exploit third-party access.+}
+
+====================================================================================================
+BLOCK  (old #15, new #13)
+  Our inability to comply with complex and evolving laws and regulations related to data privacy and
+  cybersecurity could result in material financial loss, regulatory actions, reputational harm
+  and/or legal liability.
+    P86 → C85 [heading] REWORDED
+      Our inability to comply with complex and evolving laws and regulations related to data privacy
+      and cybersecurity could result in material financial loss, regulatory actions, reputational
+      harm and/or legal liability. We are subject to numerous laws and regulations in the U.S. and
+      foreign jurisdictions, only certain of which are named here, designed to protect the personal
+      information of client and company constituents and suppliers. These laws often develop in ways
+      we cannot predict, and some laws may be in conflict with one another. This may significantly
+      increase our cost of doing business, particularly as we expand our localization efforts. In
+      addition, we may not be readily able to achieve compliance with the requirements of certain
+      privacy and data security laws and regulations within the required periods for compliance.
+      Certain laws and regulations we are subject to prohibit or restrict the transmission of data
+      outside of certain countries' borders, and certain others impose heightened obligations on
+      specific categories of sensitive personal information, such as health or financial
+      information. These laws have significantly increased our responsibilities when handling
+      personal data including, without limitation, requiring us: to conduct privacy impact
+      assessments or data protection impact assessments; to restrict the transmission or cross
+      border transfers of data; to adopt and maintain new privacy policies and notices; {+to
+      maintain detailed records of processing and vendor oversight; to respond to data subject
+      rights requests within prescribed timelines;+} and to publicly disclose significant data
+      breaches.
+    P91 → C90 [body] REWORDED
+      The evolving and potentially conflicting interpretations of these laws and regulations in the
+      U.S and abroad, as well as laws applicable to the Company that are not named in these risk
+      factors, may restrict the manner in which we provide services to our clients, divert resources
+      from other important initiatives, increase the risk of non-compliance, impose significant
+      compliance and other costs that are likely to increase over time, and increase the risk of
+      fines, lawsuits or other potential liability, all of which could have a material adverse
+      effect on our business and results of operations. {+Enforcement remedies can include orders to
+      suspend or restrict processing or transfers, mandatory audits, disgorgement, corrective
+      actions and ongoing monitoring in addition to administrative fines and damages.+} Our failure
+      to adhere to or successfully develop processes in response to legal or regulatory
+      requirements, including legal or regulatory requirements that may be developed or revised due
+      to economic or geopolitical changes such as Brexit, and changing customer expectations in this
+      area, could result in substantial legal liability and impairment to our reputation or
+      business.
+    P92 → C91 [body] REWORDED
+      We are also subject to the terms of our privacy policies and contractual obligations to third
+      parties related to privacy, data protection and information security. In addition to
+      government regulation, privacy advocates and industry groups may propose new and different
+      self-regulatory standards that either legally or contractually apply to us. We also expect
+      that there will continue to be new proposed laws and regulations concerning privacy, data
+      protection and information security, but cannot yet determine the impact such future laws,
+      regulations and standards may have on our business. New laws, amendments to or re-
+      interpretations of existing laws and regulations, industry standards, contractual obligations
+      and other obligations may require us to incur additional costs and restrict our business
+      operations. Because the interpretation and application of laws and other obligations relating
+      to privacy and data protection are still uncertain, it is possible that these laws and other
+      obligations may be interpreted and applied in a manner that is inconsistent with our existing
+      data management practices. If so, in addition to the possibility of fines, lawsuits and other
+      claims, we could be required to fundamentally change our business activities and practices,
+      which could harm our business. We may be unable to make such changes and modifications in a
+      commercially reasonable manner or at all. Any inability to adequately address privacy
+      concerns, even if unfounded, or comply with applicable privacy or data protection laws,
+      regulations and policies, could result in additional cost and liability, damage to our
+      reputation, or harm to our business. {+Further, emerging disclosure, controls and assurance
+      requirements related to cybersecurity and privacy may require enhanced governance and
+      attestations; if we cannot design and operate effective compliance controls, maintain accurate
+      data inventories and maps, or obtain timely and reliable inputs from vendors and affiliates,
+      our compliance, reporting and operational risks could increase.+}
+
+====================================================================================================
+BLOCK  (old #16, new #14)
+  Our inability to successfully mitigate and recover should we experience a disaster or other
+  business continuity problem could cause material financial loss, loss of human capital, regulatory
+  actions, reputational harm and/or legal liability.
+    P93 → C92 [heading] REWORDED
+      Our inability to successfully mitigate and recover should we experience a disaster or other
+      business continuity problem could cause material financial loss, loss of human capital,
+      regulatory actions, reputational harm and/or legal liability. We are exposed to various risks
+      arising out of disasters and business continuity problems, such as [-fires (such as the recent
+      wildfires in southern California),-] {+wildfires,+} earthquakes, hurricanes, terrorist
+      attacks, acts of [-war-] {+war, conflicts,+} or civil unrest, pandemics, security breaches,
+      ransomware or destructive malware attacks, power [-loss,-] {+loss or disruption,+}
+      telecommunications failures or other natural or man-made disasters. Should we experience such
+      an event, we may incur operational challenges, and our continued success will depend, in part,
+      on the availability of our personnel, our office facilities, our outsourcing providers or
+      other vendors, access to data, and the proper functioning of our computer, telecommunication
+      and other related systems and operations.
+
+====================================================================================================
+BLOCK  (old #17, new #15)
+  Material interruption to or loss of our information processing capabilities or failure to
+  effectively maintain and upgrade our information processing hardware or systems could cause
+  material financial loss, regulatory actions, reputational harm and/or legal liability.
+    P95 → C94 [heading] REWORDED
+      Material interruption to or loss of our information processing capabilities or failure to
+      effectively maintain and upgrade our information processing hardware or systems could cause
+      material financial loss, regulatory actions, reputational harm and/or legal liability. Our
+      business and our capacity to serve our clients depend on effective information systems,
+      including the effective storage, retrieval, processing and management of information.
+      Maintaining and enhancing existing systems and developing and creating new systems and
+      products in order to keep pace with evolving technologies and evolving industry and regulatory
+      standards requires significant financial and other resources. We aim to be at the forefront of
+      a range of technology options relevant to our business and staying ahead of the technology
+      offered by our competitors, and attracting, developing and retaining skilled individuals in
+      the cybersecurity space. {+The market for such qualified individuals is competitive and we may
+      be unable to hire the talent needed to mitigate the foregoing risks.+}
+    P96 → — [body] REWORDED
+      [-The market for such qualified individuals is competitive and we may be unable to hire the
+      talent needed to mitigate the foregoing risks.-]
+
+====================================================================================================
+BLOCK  (old #19, new #17)
+  From time to time, we receive claims and are party to lawsuits arising from our work, which could
+  materially adversely affect our reputation, business, financial condition or results of
+  operations.
+    P101 → C99 [body] SOFTENED  — SOFTENED: "could" → "may"
+      Because we often assist our clients with matters involving substantial amounts of money and
+      complex regulatory requirements, including actuarial services, asset management, technology
+      solutions development and implementation and the placement of insurance coverage, claims
+      against us generally allege our potential liability for all or part of the substantial amounts
+      in question. The nature of our work, particularly our actuarial services, necessarily involves
+      the use of assumptions and the preparation of estimates relating to future and contingent
+      events, the actual outcome of which we cannot know in advance. Our actuarial and brokerage
+      services also rely on substantial amounts of data provided by clients, the accuracy and
+      quality of which we cannot ensure. In addition, computational, software programming or data
+      management errors occur from time to time in connection with the services we provide to
+      clients. Clients may seek to hold us responsible for our alleged failures to comply with legal
+      or professional [-duties. For example, if a client-] {+duties, or for+} alleged [-that-]
+      {+conflicts of interest+} we [-failed to comply with legislative requirements as part of-]
+      {+may have in carrying out+} our [-actuarial work and these failures in turn led to an
+      increase in pension scheme liabilities, such a client may seek to bring a claim against us
+      which could materially adversely affect our reputation, business or financial condition.-]
+      {+work.+}
+    P102 → C100 [body] REWORDED
+      Clients may seek to hold us responsible for alleged errors or omissions relating to any of the
+      brokerage advice and services we provide, including when claims they submit to their insurance
+      carriers are disputed or denied. This risk is likely to be higher in [-circumstances,-]
+      {+circumstances+} where there are significant disputes between clients and insurance carriers
+      over coverage and clients allege {+that a failure by us is the reason. Such alleged failures
+      can include that we misrepresented coverage terms to the client, that we failed to advise the
+      client of key policy terms, that we failed to carry out client instructions, that we failed to
+      procure insurance suitable to the client's needs, and that we failed to timely present the
+      client's+} claims [-against us.-] {+to their insurance carriers.+} In other cases, clients may
+      allege that we have failed entirely to procure insurance coverage consistent with their
+      [-instructions, and although-] {+instructions. Although+} we have established internal
+      processes and controls to prevent {+all+} such {+errors and+} omissions, we cannot guarantee
+      that these processes will always work as intended. Risk of errors or omissions may be higher
+      in circumstances where we have significant numbers of departures or new joiners or other
+      disruptions to our business, such as changes in ways of working. Such risks may also be higher
+      in parts of our business that are not well-integrated with the rest of the Company for reasons
+      of geography, culture, language, historical practice or other circumstances. Given that many
+      of our clients have very high insurance policy limits to cover their risks, alleged errors and
+      omissions claims against us arising from disputed or denied claims are often significant.
+      Moreover, in certain circumstances, our {+agreements with+} brokerage, investment and certain
+      other types of [-business-] {+clients+} may not limit the maximum liability to which we may be
+      exposed for claims involving alleged errors or omissions. As such, we [-do-] {+would+} not
+      have limited liability for the work we provide to [-the associated-] {+these+} clients.
+    P103 → C101 [body] REWORDED
+      Further, given that we frequently work with large pension funds and insurance companies as
+      well as other large clients, relatively small percentage errors or variances can create
+      significant financial variances and may result in significant claims for unintended or
+      unfunded liabilities. The risks from such variances or errors could be aggravated in an
+      environment of declining pension fund asset values and insurance company capital levels. [-In
+      almost all cases, our-] {+Our+} exposure to liability with respect to a particular engagement
+      [-is-] {+can be+} substantially greater than the revenue opportunity that the engagement
+      generates for us.
+    P104 → C102 [body] REWORDED
+      Clients may seek to hold us responsible for the financial consequences of variances between
+      assumptions and estimates and actual outcomes or for errors. For example, in the case of
+      pension plan actuarial work, a client's claims might focus on [-the client's-] {+its+} alleged
+      reliance on actuarial assumptions that it asserts in hindsight were [-unreasonable and,-]
+      {+unreasonable. The client might then argue that,+} based on such reliance, the client made
+      benefit commitments that it may later claim are not affordable or funding decisions that
+      [-result-] {+resulted+} in plan underfunding if and when actual outcomes vary from actuarial
+      assumptions.
+    P105 → C103 [body] REWORDED
+      We also continue to create new products and services (including [-a new managing general
+      underwriter and-] increasingly complex technology solutions) and to grow the business of
+      providing products and services to institutional investors, financial services companies and
+      other clients. {+We are also increasingly developing products and services where the end users
+      are individuals.+} The risk of claims from these lines of business and related products and
+      services may be greater than from our core products or services, and such claims may be for
+      significant amounts as we take on increasingly complicated projects, including those with
+      complex regulatory requirements.
+    P106 → C104 [body] REWORDED
+      We also provide advice on both asset allocation and selection of investment managers.
+      Increasingly, for many clients, we are responsible for making decisions on both of these
+      matters, or we may serve in a fiduciary capacity, either of which may increase liability
+      exposure. In addition, the Company offers affiliated investment funds, including in the U.S.
+      and Ireland, with plans to launch additional funds over time. Given that our Investments
+      business may recommend affiliated investment funds or affirmatively invest such clients'
+      assets in such funds under delegated authority, this may increase our liability exposure. We
+      may also be liable for actions of managers or other service providers to the funds. Further,
+      for certain clients, we are responsible for some portions of cash and investment management,
+      including rebalancing of investment portfolios and guidance to third parties on the structure
+      of derivatives and securities transactions. Asset classes may experience poor absolute
+      performance, and investment managers may underperform their benchmarks; in both cases the
+      investment return shortfall can be significant. Clients experiencing this underperformance,
+      including from our affiliated investment funds, may assert claims against us, and such claims
+      may be for significant amounts. In addition, our failure to properly execute our role can
+      cause monetary damage to our clients or such third parties for which we might be found liable,
+      and such claims may be for significant amounts. As we continue to expand this business
+      geographically and by way of new product, service, and advisory offerings {+(including
+      expanded services to individuals either directly or through business-to-business-to-consumer
+      arrangements),+} we will be subject to additional contractual exposures and obligations with
+      investors, asset managers, and third-party service providers, as well as increased regulatory
+      exposures. Overall, our ability to contractually limit our potential liability may be
+      restrained in certain jurisdictions or markets or in connection with claims involving breaches
+      of fiduciary duties or other alleged errors or omissions.
+
+====================================================================================================
+BLOCK  (old #20, new #18)
+  We are subject from time to time to inquiries or investigations by governmental agencies or
+  regulators that could have a material adverse effect on our business, financial condition or
+  results of operations.
+    P108 → C106 [heading] REWORDED
+      We are subject from time to time to inquiries or investigations by governmental agencies or
+      regulators that could have a material adverse effect on our business, financial condition or
+      results of operations. We have been and may continue to be subject to inquiries and
+      investigations by federal, state, international, or other governmental agencies regarding
+      aspects of our clients' businesses and/or our own businesses, including (but not limited to)
+      regulated businesses such as our insurance brokerage, [-Benefits,-] {+Benefits+} Delivery
+      [-and Administration ('BDA')-] {+& Outsourcing+} reporting unit, and investment advisory
+      services. Such inquiries or investigations can consume significant management time and result
+      in regulatory sanctions, fines or other actions as well as significant legal fees, which could
+      have a material adverse impact on our business, results of operations and liquidity. Also, we
+      face additional regulatory scrutiny as we expand our businesses geographically [-and-] as we
+      increase the scope of new products and services that we [-offer.-] {+offer and as we increase
+      the scope and nature of our clients, including more individual clients in both our broking and
+      investments businesses.+}
+    P109 → C107 [body] REWORDED
+      All of these items reflect an increased focus by government agencies (in the U.K., U.S., and
+      elsewhere) on various aspects of the operations and affairs of our businesses. We are unable
+      to predict the outcome of these inquiries or investigations. Any proposed changes that result
+      from these investigations and inquiries, or any other investigations, inquiries or regulatory
+      developments, or any potential fines or enforcement [-action,-] {+action or associated fees
+      for external advisors,+} could materially adversely affect our business and our results of
+      operations.
+
+====================================================================================================
+BLOCK  (old #21, new #19)
+  We are subject to political, geopolitical, economic, legal, regulatory, compliance, cultural,
+  market, operational and other risks that are inherent in operating our global businesses.
+    P110 → C108 [heading] REWORDED
+      We are subject to political, {+geopolitical,+} economic, legal, regulatory, compliance,
+      cultural, market, operational and other risks that are inherent in operating our global
+      businesses. We continue to expand our businesses and operations into new regions throughout
+      the world, including emerging markets. In conducting our businesses and maintaining and
+      supporting our global operations, we are subject to political, {+geopolitical,+} economic,
+      legal, regulatory, compliance, cultural, market, operational and other risks. The possible
+      effects of [-political, economic, financial and climate change related-] {+these+} disruptions
+      throughout the world could have an adverse impact on our [-businesses-] {+business+} and
+      financial results. These risks include:
+    — → C110 [body] REWORDED
+      {+geopolitical events, conflicts and tensions in a variety of geographies;+}
+    P113 → C112,C113 [body] REWORDED
+      the imposition of {+economic and trade+} sanctions by both the U.S. and foreign governments;
+      {+the imposition of trade restrictions or tariffs by both the U.S. and foreign governments;+}
+    — → C117 [body] REWORDED
+      {+difficulties in controlling operations and monitoring colleagues in geographically dispersed
+      and culturally diverse locations;+}
+    — → C118 [body] REWORDED
+      {+the practical challenges and costs of complying, or monitoring compliance, with a wide
+      variety of foreign laws (some of which are evolving or are not as well-developed as the laws
+      of the U.S. or U.K. or which may conflict with U.S. or other sources of law);+}
+    P117 → C119 [body] REWORDED
+      [-difficulties in controlling operations and monitoring colleagues in geographically dispersed
+      and culturally diverse locations; and-] the practical challenges and costs of [-complying, or
+      monitoring compliance,-] {+complying+} with [-a wide variety of foreign laws (some of which
+      are evolving or are not as well-developed as the laws of the U.S. or U.K. or which may
+      conflict with U.S. or other sources of law), and-] regulations applicable to insurance brokers
+      and other business operations [-abroad (in more than 140 countries,-] {+in countries where we
+      do business,+} including many in emerging [-markets), including-] {+markets; and the practical
+      challenges and costs of compliance with all other+} laws, rules and regulations relating to
+      the conduct of business, {+including+} trade sanction laws administered by the [-U.S. Office
+      of Foreign Assets Control, the-] {+U.S.,+} E.U., [-the U.K.-] {+U.K.,+} and [-the United
+      Nations ('U.N.'), and-] {+other governments, as well as+} the requirements of the U.S. Foreign
+      Corrupt Practices Act [-('FCPA'), as well as other-] {+('FCPA') and+} anti-bribery and
+      corruption [-rules and requirements-] {+laws+} in [-all of the-] {+other+} countries [-in
+      which-] {+where+} we [-operate.-] {+carry out business.+}
+    — → C120 [body] REWORDED
+      {+In addition, as a result of the global scale of our businesses and operations, we are
+      exposed to many types of fraud-related risks that may be committed by colleagues, vendors,
+      suppliers, distributors and other persons with whom we do business. Our businesses are
+      dependent on our ability to process a large number of increasingly complex transactions across
+      the globe, which, when coupled with geographic and industry vulnerabilities in the different
+      jurisdictions in which we operate, can subject us to potentially fraudulent activity. If, for
+      example, any of our financial, accounting, or other data processing systems are subjected to
+      fraudulent manipulation or purposeful sabotage by our colleagues or one or more outsiders,
+      these systems could fail or have other significant shortcomings, which could materially
+      adversely affect our ongoing business and operations both in the U.S. and abroad. We are
+      similarly dependent on our colleagues. We could be materially adversely affected if one or
+      more of our colleagues causes a significant operational break-down or failure, either as a
+      result of human error or where an individual purposefully sabotages or fraudulently
+      manipulates our operations or systems. Third parties with whom we do business could also be
+      sources of operational risk to us, including by conducting fraudulent activities within such
+      parties’ own systems or carried out by its employees. Any of these occurrences could adversely
+      affect our ability to operate one or more of our businesses, while simultaneously exposing us
+      to potential liability to clients and customers, reputational damage, as well as legal,
+      judicial and regulatory intervention or fines.+}
+
+====================================================================================================
+BLOCK  (old #22, new #20)
+  Economic and trade sanctions imposed by governments, or changes to such sanction regulations (such
+  as sanctions imposed on Russia and China), and related counter-sanctions, could have a material
+  adverse impact on our operations or financial results.
+    P118 → C121 [heading] REWORDED
+      [-Sanctions-] {+Economic and trade sanctions+} imposed by governments, or changes to such
+      sanction regulations (such as sanctions imposed on Russia and China), and related counter-
+      sanctions, could have a material adverse impact on our operations or financial results.
+      International conflicts and related geopolitical tensions increase the risk of sanctions
+      impacting our business. In February 2022, Russia invaded Ukraine, which led to a series of
+      economic and other sanctions on Russia imposed by the U.S., the E.U., the U.K., and other
+      authorities. There also continue to be diplomatic and trade tensions between the U.S. and {+a
+      large number of countries including+} China, which have been exacerbated by [-Chinese-]
+      {+geopolitical developments and+} military [-exercises around Taiwan,-] {+activity in the
+      Asia-Pacific region,+} and which could lead to an increase in sanctions and the implementation
+      of other trade {+or investment+} measures. There has been an increase in [-U.S.-] sanctions
+      designations {+and other restrictive measures+} in relation to Russia and [-China and-]
+      {+other jurisdictions, as well as+} counter-sanctions [-from both Russia and China-] {+imposed
+      in response. Additionally, sanctions issued+} in response to [-these sanctions. Additionally,
+      in October 2023, conflict escalated-] {+conflicts and instability+} in the Middle East
+      [-between Israel and Hamas, and subsequently Hezbollah and Iran. Sanctions issued in response
+      to these Middle East-] {+as well as other existing or emerging+} conflicts {+or potential
+      conflicts globally+} could have an adverse impact on our operations.
+    P119 → C122 [body] REWORDED
+      Sanctions imposed by the U.S., the E.U., the U.K. and other authorities on Russia, as well as
+      Russian counter-sanctions, are extensive. Russian actions and the resulting sanctions could
+      adversely affect the global economy and financial markets and lead to instability and lack of
+      liquidity in capital markets. The ramifications of the hostilities and sanctions, however, may
+      not be limited to Russia and Russian companies but may spill over to and negatively impact
+      other regional and global economic markets (including Europe and the United States), companies
+      in other countries (particularly those that have done business with Russia) and various
+      sectors, industries and markets for securities and commodities globally, [-such as oil-]
+      {+including the energy+} and [-natural gas.-] {+transportation sectors.+} Accordingly, the
+      actions discussed above and the potential for a wider conflict could increase financial market
+      volatility and could cause severe negative effects on regional and global economic markets,
+      industries and companies. In addition, retaliatory actions and other [-countermeasures by
+      Russia,-] {+countermeasures,+} including cyberattacks and [-espionage against other countries
+      and companies around the world, including where we do business,-] {+espionage,+} may
+      negatively impact [-such-] {+more+} countries and companies like us. The extent and duration
+      of the Russian actions or future escalation of such hostilities, the extent and impact of
+      existing and future sanctions, market disruptions and volatility, and the result of any
+      diplomatic negotiations cannot be predicted.
+    P120 → C123 [body] REWORDED
+      {+In addition, sanctions regimes are increasingly complex, evolve rapidly and may be imposed,
+      relaxed, modified or reinstated in response to political or diplomatic developments, including
+      in jurisdictions such as Venezuela and Syria. Governments have also increasingly proposed or
+      implemented sector-specific and services-based sanctions, including measures affecting the
+      transportation, insurance or financing of energy commodities.+} Touchpoints with sanctioned
+      individuals, entities or locations can be difficult to identify and, given the increased scope
+      and complexity of sanctions and the [-manual and varied nature-] {+pace+} of [-some of our
+      processes,-] {+regulatory change,+} there is an increased risk of non-compliance. A number of
+      volatile geopolitical events are likely to affect the implementation of sanctions such as
+      [-the escalation of sanctions towards Belarus,-] Russia's invasion of Ukraine, [-the Israel-
+      Hamas conflict,-] negotiations between the E.U., U.S. and Iran over a new nuclear deal, as
+      well as continuing tensions between the U.S. and China with their sanctions and subsequent
+      counter-sanctions. Some [-of these jurisdictions, such as China,-] {+affected jurisdictions+}
+      may include significant businesses {+or client activity+} for us. As a result, we cannot
+      predict the impacts of any changes in the U.S., E.U., U.K. or other sanctions, {+counter-
+      sanctions or related regulatory changes,+} and whether such changes could have a material
+      adverse impact on our operations or financial results.
+
+====================================================================================================
+BLOCK  (old #23, new #21)
+  Our business will be negatively affected if we are not able to anticipate and keep pace with rapid
+  changes in government laws or regulations, or if government laws or regulations decrease the need
+  for our services, increase our costs or limit our compensation.
+    P121 → C124 [heading] REWORDED
+      Our business will be negatively affected if we are not able to anticipate and keep pace with
+      rapid changes in government laws or regulations, or if government laws or regulations decrease
+      the need for our services, increase our costs or limit our compensation. A material portion of
+      our revenue is affected by statutory or regulatory changes. Some examples of statutory or
+      regulatory changes that could materially impact us are any changes to the U.S. Patient
+      Protection and Affordable Care Act ('PPACA'), the Healthcare and Education Reconciliation Act
+      of 2010 ('HCERA'), which we refer to collectively as 'Healthcare Reform', or to the Medicare
+      laws and regulations. While the U.S. Congress has not passed legislation replacing or
+      fundamentally amending Healthcare Reform (other than changes to the individual mandate), such
+      legislation, or another version of Healthcare Reform, could be implemented in the future. In
+      addition, some U.S. political candidates and representatives elected to office have expressed
+      a desire to amend all or a portion of Healthcare Reform or otherwise establish alternatives to
+      employer-sponsored health insurance or replace it with government-sponsored health insurance,
+      often referred to as 'Medicare for All'. If we are unable to adapt our services to potential
+      new laws and regulations, or judicial modifications, with respect to Healthcare Reform or
+      otherwise, our ability to provide effective services in these areas may be impacted. In
+      addition, more restrictive marketing rules or interpretations of the Centers for Medicare and
+      Medicaid [-Services,-] {+Services ('CMS'),+} or judicial decisions that restrict or otherwise
+      change existing provisions of U.S. healthcare regulation, could have an adverse impact on our
+      healthcare-related [-businesses.-] {+businesses if we are unable to adapt to such changes. CMS
+      has recently proposed and finalized additional marketing-related requirements for Medicare
+      Advantage and Part D plans, including Contract Year 2026 proposed rules released in November
+      2024 that expand the definition of 'marketing', increase compliance obligations, introduce new
+      beneficiary-protection provisions, and heighten enforcement risk. CMS also issued earlier
+      rules in April 2024 aimed at curbing marketing misconduct and agent/broker incentive
+      structures, and certain elements of those April 2024 rules are currently on hold due to
+      ongoing litigation. These developments contribute to increased regulatory uncertainty.
+      Additionally, CMS finalized further program changes in April 2025, some of which apply
+      beginning in 2025-2027 and include updated marketing and communication standards. We could
+      also be adversely affected if changes in regulations or government policies impact us directly
+      or indirectly, for example, by adversely impacting markets in which we participate, and we are
+      not able to adapt to such changes.+}
+    P122 → C125 [body] REWORDED
+      In addition, on April 23, 2024, the United States Department of Labor ('DOL') released a final
+      rule (the 'Retirement Security Rule') that, among other things, expands the definition of an
+      investment advice fiduciary under the Employee Retirement Income Security Act ('ERISA') and
+      broadens the scope of advice that must meet fiduciary standards. As we continue to review the
+      Retirement Security Rule, uncertainty exists regarding the Retirement Security Rule's impact
+      on one or more of our businesses, the conduct of which may become subject to fiduciary
+      standards. Industry trade groups brought legal challenges to the Retirement Security Rule and,
+      in late July 2024, two federal district courts issued stays halting the implementation of the
+      entirety of the Retirement Security Rule until further notice. The DOL [-has-] appealed these
+      decisions to the United States Court of Appeals for the Fifth [-Circuit.-] {+Circuit in
+      September 2024. However, in November 2025, the DOL withdrew its appeals, and the United States
+      Court of Appeals for the Fifth Circuit dismissed the appeals, leaving the district court stays
+      in place. As a result, the Retirement Security Rule remains stayed and is not currently in
+      effect while the underlying litigation continues.+}
+    P124 → C127 [body] REWORDED
+      Changes in government and accounting regulations in the U.S. and the U.K., two of our
+      principal geographic markets, affecting the value, use or delivery of benefits and human
+      capital programs, may materially adversely affect the demand for, or the profitability of, our
+      various [-services.-] {+services if we are not able to adapt to such changes.+} In addition,
+      we have significant operations throughout the world, which further subject us to applicable
+      laws and regulations of countries outside the U.S. and the U.K. Changes in legislation or
+      regulations and actions by regulators in particular countries, including changes in
+      administration and enforcement policies, could require operational improvements or
+      modifications, which may result in higher costs or hinder our ability to operate our business
+      in those countries.
+    P125 → C128 [body] REWORDED
+      Given the uncertainties relating to legal, statutory and regulatory changes that affect health
+      insurance plans across the globe, the impact is difficult to determine, but it could have
+      material negative effects on [-us,-] {+us if we are not able to adapt to such changes,+}
+      including:
+    P130 → C133 [body] SOFTENED  — SOFTENED: "would" → "could"
+      Any of these effects could materially harm our business and results of [-operations.-]
+      {+operations without appropriate adaptation of our business.+} And, if such legal, statutory
+      or regulatory changes do occur, or if insurance carriers decide to limit our ability to sell
+      their plans or determine not to sell individual health insurance plans altogether, our
+      business, results of operations and financial condition [-would-] {+could+} be materially
+      harmed.
+
+====================================================================================================
+BLOCK  (old #24, new #22)
+  Our compliance systems and controls cannot guarantee that we comply fully with all applicable
+  federal and state or foreign laws and regulations, and actions by regulatory authorities or
+  changes in applicable laws and regulations in the jurisdictions in which we operate could impact
+  our operations and/or have an adverse effect on our business.
+    P131 → C134 [heading] REWORDED
+      Our compliance systems and controls cannot guarantee that we comply fully with all applicable
+      federal and state or foreign laws and regulations, and actions by regulatory authorities or
+      changes in applicable laws and regulations in the jurisdictions in which we operate could
+      impact our operations and/or have an adverse effect on our business. Our activities are
+      subject to extensive regulation under the laws of the U.S., the U.K., the E.U. and its member
+      states, and the other jurisdictions around the world in which we operate. In addition, we own
+      an interest in a number of associates and companies where we do not exercise management
+      control. Regulators across the world also continue to seek to regulate brokers, fund managers
+      and investment advisers who operate in their jurisdictions. The foreign and U.S. laws and
+      regulations applicable to our operations are complex, continually evolving and may increase
+      the costs of regulatory compliance, limit or restrict the products or services we sell or
+      subject our business to the possibility of regulatory actions or proceedings. These laws and
+      regulations include insurance and financial industry regulations, antitrust and competition
+      laws, economic and trade sanctions laws relating to countries and regions in which certain
+      subsidiaries do business or may do business ('Sanctioned Jurisdictions') such as Crimea, the
+      Luhansk People's Republic and the Donetsk People's Republic (and other occupied territories of
+      Ukraine), Cuba, Iran, {+North Korea,+} Russia, Sudan, Syria and Venezuela, anti-corruption
+      laws such as the FCPA, the U.K. Bribery Act 2010, and similar local laws prohibiting corrupt
+      payments to governmental officials and the Foreign Account Tax Compliance provisions of the
+      Hiring Incentives to Restore Employment Act in the U.S., as well as laws and regulations
+      related to {+fraud,+} data privacy, artificial intelligence, cybersecurity and telemarketing.
+      [-Because of changes in regulation and company practice, our non-U.S. subsidiaries are
+      providing more services with connections to various countries, including some Sanctioned
+      Jurisdictions, that our U.S. subsidiaries are unable to perform.-]
+
+====================================================================================================
+BLOCK  (old #25, new #23)
+  Allegations of conflicts of interest or anti-competitive behavior, including in connection with
+  accepting market derived income (‘MDI’), may have a material adverse effect on our business,
+  financial condition, results of operation or reputation.
+    P133 → C136 [heading] REWORDED
+      Allegations of conflicts of interest or anti-competitive behavior, including in connection
+      with accepting market derived income ('MDI'), may have a material adverse effect on our
+      business, financial condition, results of operation or reputation. The ways in which
+      [-insurance-] intermediaries are compensated {+can+} receive scrutiny from [-regulators-]
+      {+regulators, clients and other interested parties+} in part because of the potential for
+      anti-competitive behavior and conflicts of interest. We could suffer significant financial or
+      reputational harm if we fail to properly identify and manage any such potential conflicts of
+      interest or allegations of anti-competitive behavior. Conflicts of interest exist or could
+      exist any time the Company or any of its colleagues have or may have an interest in a
+      transaction or engagement that is inconsistent with our clients' interests. This could occur,
+      for example, when the Company is providing services to multiple parties in connection with a
+      transaction. In addition, as we provide more solutions-based services, there is greater
+      potential for conflicts with advisory services. Managing conflicts of interest is an important
+      issue for the Company which can be a challenge for a large and complex company such as ours.
+      Due to the broad scope of our businesses and our client base, we regularly address potential
+      conflicts of interest, including, without limitation, situations where our services to a
+      particular client or our own investments or other interests are in conflict, or [-are-]
+      {+could be+} perceived to be in conflict, with the interests of another client. If conflicts
+      of interest are not carefully managed, it could lead to failure or perceived failure to
+      protect the client's interests, with attendant regulatory and reputational risks that could
+      materially adversely affect us and our operations. There is no guarantee that all potential
+      conflicts of interest will be identified, and undetected conflicts may result in damage to our
+      professional reputation and result in legal liability, which may have a material adverse
+      effect on our business. Identifying conflicts of interest may also prove difficult as we
+      continue to bring systems and information together and integrate newly acquired businesses. We
+      may not be able to adequately address such conflicts of interest.
+
+====================================================================================================
+BLOCK  (old #26, new #24)
+  Our global operations expose us to numerous, and sometimes conflicting, legal and regulatory
+  requirements in environmental, social and governance (‘ESG’) matters, and violation of these
+  regulations could harm our business.
+    P138 → C141 [heading] SOFTENED  — SOFTENED: "will" → "can"
+      Our global operations expose us to [-increasing,-] {+numerous,+} and sometimes conflicting,
+      legal and regulatory requirements in environmental, social and governance ('ESG') matters, and
+      violation of these regulations could harm our business. [-Increasing focus on ESG matters
+      has-] {+Divergent+} and [-will continue to result-] {+evolving policy regimes across
+      jurisdictions (including pro-ESG mandates and disclosure regimes+} in {+some markets and anti-
+      ESG laws, procurement restrictions or 'boycott' statutes in others) can create conflicting
+      obligations, increase+} the [-adoption-] {+risk+} of [-legal-] {+non-compliance, constrain
+      certain business activities or relationships,+} and [-regulatory requirements that may be
+      designed to mitigate, among other things, the effects of climate change on the environment-]
+      {+negatively affect our reputation+} and [-ensure sustainable supply chains, which require
+      additional disclosure and reporting.-] {+results.+} As a result of our global operations, we
+      can be subject to conflicting regulatory requirements from which conflicts may be exacerbated
+      in markets with anti-ESG regulations. If new laws or regulations are more stringent than or
+      conflict with current legal or regulatory requirements, we may experience increased compliance
+      burdens and costs to meet such obligations. In addition, our selection of voluntary disclosure
+      frameworks and standards, and the interpretation or application of those frameworks and
+      standards, may change from time to time or may not meet the expectations of investors or other
+      stakeholders. From time to time we may set, change or withdraw commitments or goals relating
+      to sustainability (i.e., our ESG efforts relating to our internal operations) or our
+      membership or support for certain sustainability-related organizations or initiatives. Our
+      ability to develop and achieve our sustainability commitments and goals are subject to
+      numerous risks, many of which are outside of our control, such as: the availability and cost
+      of low- or non-greenhouse gas-intensive energy sources; infrastructure and technologies;
+      evolving regulatory requirements affecting sustainability standards or disclosures; the
+      sustainability posture of others in our value chain such as suppliers and other
+      counterparties; and the availability and reliability of information upon which we determine
+      our commitments, goals, and achievements.
+    P139 → C142 [body] REWORDED
+      Our processes and controls for reporting sustainability matters across our operations are
+      evolving along with standards for identifying, measuring and reporting sustainability metrics,
+      including sustainability-related disclosures that may be required by the SEC, European and
+      other regulators, and such standards may change over time, which could result in significant
+      revisions to our current goals, reported progress in achieving such goals, or ability to
+      achieve such goals on a timely basis or at all. Methodologies for reporting sustainability
+      data may be updated and previously-reported sustainability data may be adjusted to reflect:
+      improvement in availability, measurement or quality of data, changing assumptions and use of
+      estimates, changes in the nature and scope of our operations and other changes in
+      circumstances. As we {+continue our+} work to prepare to comply with new and amended
+      applicable legal and regulatory requirements, including European Sustainability Reporting
+      Standards under the E.U. Corporate Sustainability Reporting Directive ('CSRD'), the E.U.
+      Corporate Sustainability Due Diligence Directive, California's [-Health and Safety Code as
+      amended by-] S.B. [-219-] {+253+} and IFRS Sustainability Standards issued by the
+      International Sustainability Standards Board that may become applicable to us in our global
+      operations, as well as focus on our own sustainability assessments and priorities, we may
+      disclose additional metrics against which we may measure ourselves or be measured and tracked
+      by others over time. We cannot predict future legal, regulatory and other developments in
+      these areas, and any changes to the regulatory framework or our disclosure obligations could
+      also negatively impact our business and results.
+
+====================================================================================================
+BLOCK  (old #28, new #26)
+  The economic, regulatory and political impact of the United Kingdom’s exit from the European Union
+  on January 31, 2020 has adversely affected and may continue to affect our business.
+    P146 → C149 [heading] SOFTENED  — SOFTENED: "could" → "may"
+      The economic, regulatory and political impact of the United Kingdom's exit from the European
+      [-Union, which occurred-] {+Union+} on January 31, [-2020, could-] {+2020 has+} adversely
+      {+affected and may continue to+} affect [-us.-] {+our business.+} The Company is heavily
+      invested in the U.K. through our businesses and activities. Brexit has resulted in greater
+      restrictions on business conducted between the U.K. and E.U. countries and has increased
+      regulatory complexities. Uncertainty remains as to how changes to the U.K.'s access to the
+      E.U. Single Market and the wider trading, legal, regulatory, tax, social and labor
+      environments, especially in the U.K. and E.U., will be impacted over time, including the
+      resulting impacts on our business and that of our clients. {+In addition, due to the nature of
+      our Brexit model, we require additional administration, document production, qualifications,
+      supervision, regulatory engagement and governance across our U.K. and E.U. businesses, which
+      has adversely affected our operations and financial results.+}
+    P147 → — [body] REWORDED
+      [-These Brexit-related changes may adversely affect our operations and financial results.-]
+
+====================================================================================================
+BLOCK  (old #30, new #28)
+  Our outstanding debt could adversely affect our cash flows and financial flexibility, and we may
+  not be able to obtain financing on favorable terms or at all.
+    P155 → C157 [heading] REWORDED
+      Our outstanding debt could adversely affect our cash flows and financial flexibility, and we
+      may not be able to obtain financing on favorable terms or at all. WTW had total consolidated
+      debt outstanding of approximately [-$5.3-] {+$6.3+} billion as of December 31, [-2024,-]
+      {+2025,+} and our related interest expense was $259 million for the year ended December 31,
+      [-2024.-] {+2025.+}
+    P161 → C163 [body] REWORDED
+      The maintenance and growth of our business [-depends-] {+depend+} on our access to capital,
+      which will depend in large part on cash flow generated by our business and the availability of
+      equity and debt financing. Also, we could be at risk to rising interest rates in the future to
+      the extent that we borrow at floating rates under our existing borrowing agreements or
+      refinance existing debt at higher rates. There can be no assurance that our operations will
+      generate sufficient positive cash flow to finance all of our capital needs or that we will be
+      able to obtain equity or debt financing on favorable terms or at all, which could have a
+      material adverse effect on us.
+
+====================================================================================================
+BLOCK  (old #31, new #29)
+  A downgrade to our corporate credit rating, the credit ratings of our outstanding debt or other
+  market speculation may adversely affect our borrowing costs and financial flexibility and, under
+  certain circumstances, may require us to offer to buy back some of our outstanding debt.
+    P163 → C165 [body] REWORDED
+      In addition, under the indentures for our 4.400% senior notes due 2026, our 4.650% senior
+      notes due 2027, our 4.500% senior notes due 2028, our 2.950% senior notes due 2029, our
+      {+4.550% senior notes due 2031, our+} 5.350% senior notes due 2033, {+our 5.150% senior notes
+      due 2036,+} our 6.125% senior notes due 2043, our 5.050% senior notes due 2048, our 3.875%
+      senior notes due 2049 and our 5.900% senior notes due 2054, if we experience a ratings decline
+      together with a change of control event, we would be required to offer to purchase these notes
+      from holders unless we had previously redeemed those notes. We may not have sufficient funds
+      available or access to funding to repurchase tendered notes in [-that-] {+the event of a
+      ratings decline together with a change of control+} event, which could result in a default
+      under the notes. Any future debt that we incur may contain covenants regarding, among other
+      things, repurchases in the event of a change of control triggering event.
+
+====================================================================================================
+BLOCK  (old #33, new #31)
+  Changes in accounting principles or in our accounting estimates and assumptions could negatively
+  affect our financial position and results of operations.
+    P169 → C171 [body] REWORDED
+      In addition, we have a substantial amount of goodwill on our consolidated balance sheet as a
+      result of acquisitions we have completed. We review goodwill for impairment annually or
+      whenever events or circumstances indicate impairment may have [-occurred, including an
+      impairment that resulted in goodwill impairment charges of $1.0 billion on our BDA reporting
+      unit during the year ended December 31, 2024 in connection with the completed sale of
+      TRANZACT.-] {+occurred.+} Application of the impairment test requires judgment, including the
+      identification of reporting units, assignment of assets, liabilities and goodwill to reporting
+      units and the determination of the fair value of each reporting unit. A significant
+      deterioration in a key estimate or assumption or a less significant deterioration to a
+      combination of assumptions, or the sale of a part of a reporting unit, could result in an
+      impairment charge in the future, which could have a significant adverse impact on our reported
+      earnings.
+
+====================================================================================================
+BLOCK  (old #34, new #32)
+  Our quarterly revenue and cash flow could fluctuate, including as a result of factors outside of
+  our control, while our expenses may remain relatively fixed or be higher than expected.
+    P170 → C172 [heading] REWORDED
+      Our quarterly revenue and cash flow could fluctuate, including as a result of factors outside
+      of our control, while our expenses may remain relatively fixed or be higher than expected.
+      Quarterly variations in our revenue, cash flow and results of operations have occurred in the
+      past and could occur as a result of a number of factors, such as: the significance of client
+      engagements commenced and completed during a quarter; seasonality of certain types of
+      services; the number of business days in a quarter; colleague hiring and utilization rates;
+      our clients' ability to terminate engagements without penalty; the size and scope of
+      assignments; our ability to enhance our billing, collection and working capital management
+      efforts; differences in timing of renewals; {+duration and timing of large scale projects on
+      quarterly revenue;+} non-recurring revenue from disposals and book-of-business sales; and
+      general economic conditions.
+    P171 → C173 [body] STRENGTHENED  — STRENGTHENED: "could" → "would"
+      We derive significant revenue from commissions for brokerage services, but do not determine
+      the insurance premiums on which our commissions are generally based. Commission levels
+      generally follow the same trend as premium levels, as they are a percentage of the premiums
+      paid by the insureds. Fluctuations in the premiums charged by the insurance carriers can
+      therefore have a direct and potentially material impact on our results of operations. Due to
+      the cyclical nature of the insurance market and the impact of other market conditions on
+      insurance premiums, commission levels may vary widely between accounting periods. A period of
+      low or declining premium rates, generally known as a 'soft' or 'softening' market, generally
+      leads to downward pressure on commission revenue and can have a material adverse impact on our
+      commission revenue and operating margin. [-We could be negatively impacted by soft-] {+Soft+}
+      market conditions across certain sectors and geographic [-regions.-] {+regions would
+      negatively impact our business.+} In addition, insurance carriers may seek to reduce their
+      expenses by reducing the commission rates payable to insurance agents or brokers such as us.
+      The reduction of these commission rates, along with general volatility and/or declines in
+      premiums, may significantly undermine our profitability. Because we do not determine the
+      timing or extent of premium pricing changes, it is difficult to accurately forecast our
+      commission revenue, including whether they will significantly decline. As a result, we may
+      have to adjust our plans for future acquisitions, capital expenditures, dividend payments,
+      loan repayments and other expenditures to account for unexpected changes in revenue, and any
+      decreases in premium rates may adversely affect the results of our operations.
+    P173 → C175 [body] REWORDED
+      We account for certain joint ventures or other significant investments in businesses under the
+      equity method of accounting. This means that our share of net income or loss in the investee
+      increases or decreases, as applicable, the carrying value of the investment. By operating a
+      business through this arrangement, we do not have the same level of control over operating
+      decisions as we would if we owned the business outright. We {+generally+} recognize these
+      types of equity method investments within other assets on the consolidated balance sheets and
+      their proportionate share of earnings in [-other income/(loss),-] {+interest in earnings of
+      associates,+} net {+of tax+} in the consolidated statements of operations. {+Where we have
+      significant operating losses and a required minimum funding agreement in place, we recognize a
+      liability for these losses which cannot exceed the remaining required minimum funding.+} As a
+      result, the amount of net equity income {+or loss+} recognized from these investments can vary
+      substantially from period to period. Any losses experienced by these entities could cause
+      significant variations in our quarterly operating results and the value of our investment.
+
+====================================================================================================
+BLOCK  (old #35, new #33)
+  We are a holding company and therefore, may not be able to receive dividends or other
+  distributions in needed amounts from our subsidiaries.
+    P175 → C177 [heading] REWORDED
+      We are a holding company and therefore, may not be able to receive dividends or other
+      distributions in needed amounts from our subsidiaries. The Company is organized as a holding
+      company, a legal entity that is separate and distinct from our operating subsidiaries. As a
+      holding company without significant operations of our own, we are dependent upon dividends and
+      other payments from our operating subsidiaries to meet our obligations for paying principal
+      and interest on outstanding debt obligations, for paying dividends to shareholders, for
+      repurchasing our ordinary shares and for corporate expenses. Legal and regulatory
+      restrictions, foreign exchange controls, as well as operating requirements of our
+      subsidiaries, may limit our ability to obtain cash from these subsidiaries. For example,
+      Willis Limited, our U.K. brokerage subsidiary regulated by the FCA, is currently required to
+      maintain [-$90-] {+$100+} million in unencumbered and available financial resources, of which
+      at least [-$57-] {+$53+} million must be in cash, for regulatory purposes. In the event our
+      operating subsidiaries are unable to pay dividends and other payments to the Company, we may
+      not be able to service debt, pay obligations or pay dividends on, or repurchase, our ordinary
+      shares. In the event we are unable to generate cash from our operating subsidiaries for any of
+      the reasons discussed above, our overall liquidity could deteriorate.
+
+====================================================================================================
+BLOCK  (old #37, new #35)
+  Legislative or regulatory action or developments in case law in the U.S. or elsewhere could have a
+  material adverse impact on our worldwide effective corporate tax rate.
+    — → C183 [body] REWORDED
+      {+On July 4, 2025, the ‘Act to provide for reconciliation pursuant to title II of H. Con. Res.
+      14’ (‘H.R. 1’) was enacted into law and generally became effective on January 1, 2026, with
+      certain exceptions. H.R. 1 included numerous changes to existing tax law affecting businesses,
+      including extending and modifying certain key provisions of the Tax Cuts and Jobs Act of 2017,
+      both domestic and international, expanding certain Investment Retirement Account incentives
+      while accelerating the phase-out of others.+}
+    P181 → — [body] REWORDED
+      [-For example, in August 2022, the U.S. enacted the Inflation Reduction Act of 2022 (‘IRA’),
+      which, among other effects, creates a new corporate alternative minimum tax of at least 15% on
+      adjusted financial statement income for certain corporations with average book income of more
+      than $1 billion. The book minimum tax applied to us beginning in 2023 and did not have a
+      material impact on our effective tax rate.-]
+    P182 → C184 [body] REWORDED
+      In addition, the U.S. Congress, the Organization for Economic Co-operation and Development
+      ('OECD'), the World Trade Organization and other government agencies in non-U.S. jurisdictions
+      where we and our affiliates do business have had an extended focus on issues related to the
+      taxation of multinational corporations. One example is around base erosion and profit
+      shifting, where payments are made between affiliates from a jurisdiction with high tax rates
+      to a jurisdiction with lower tax rates. [-Several jurisdictions have enacted-] {+In January
+      2026, the OECD announced the release of a new package of administrative guidance under the
+      Pillar Two global minimum tax rules (the 'side-by-side' package). As countries in which we do
+      business enact+} legislation [-that is aligned with, and in some cases exceeds the scope of,
+      the recommendations in-] {+consistent with+} the OECD's [-2015 reports addressing 15-]
+      {+Pillar Two global minimum tax rules, WTW's income may be subject to additional taxation or
+      other unfavorable tax consequences. The Pillar Two rules and related guidance, as well as
+      how+} specific [-actions as part of-] {+jurisdictions in which we do business may address or
+      implement the Pillar Two recommendations, is+} a [-comprehensive plan to create an agreed set
+      of international rules for fighting base erosion and profit shifting.-] {+developing area with
+      significant uncertainty.+}
+    — → C185 [body] REWORDED
+      {+Future developments related to Pillar Two or other legislative enactments may adversely
+      impact WTW.+}
+    P183 → — [body] REWORDED
+      [-Finally, on October 8, 2021, the OECD announced an international agreement with more than
+      140 countries to implement a two-pillar solution to address tax challenges arising from
+      digitalization of the economy. The agreement introduced rules that would result in the
+      reallocation of certain taxing rights over multinational companies from their home countries
+      to the markets where they have business activities and earn profits, regardless of physical
+      presence (‘Pillar One’) and introduced a global corporate minimum tax of 15% for certain large
+      multinational companies starting in 2024 (‘Pillar Two’). On December 20, 2021, the OECD/G20
+      Inclusive Framework on Base Erosion and Profit Shifting released the Model Global Anti-Base
+      Erosion rules (the ‘OECD Model Rules’) under Pillar Two. On December 12, 2022, E.U. member
+      states reached an agreement to implement Pillar Two which agreement requires E.U. member
+      states to enact domestic legislation to put Pillar Two into effect. In 2023, many E.U.
+      countries enacted the necessary legislation (based on the OECD Model Rules) to implement
+      Pillar Two in 2024. Ireland, in particular, enacted Pillar Two by signing Finance (No. 2) Bill
+      2023 into law in December 2023. Other countries and territories have indicated they will
+      introduce Pillar Two beginning in 2025.-]
+    P184 → — [body] REWORDED
+      [-These changes, when enacted and implemented by various countries in which we do business,
+      could increase uncertainty and may adversely affect our tax rate and cash flow in future
+      years.-]
+
+====================================================================================================
+BLOCK  (old #39, new #37)
+  As an Irish public limited company, certain decisions related to our capital structure will
+  require the approval of shareholders, which may limit our flexibility to manage our capital
+  structure.
+    P187 → C188 [heading] REWORDED
+      As an Irish public limited company, certain decisions related to our capital structure will
+      require the approval of shareholders, which may limit our flexibility to manage our capital
+      structure. Irish law generally provides that a board of directors may allot and issue shares
+      (or rights to subscribe for or convert into shares) if authorized to do so by a company's
+      constitution or by an ordinary resolution of shareholders. Such authorization may be granted
+      in respect of up to the entirety of a company's authorized but unissued share capital and for
+      a maximum period of five years, at which point it must be renewed by [-another-] {+an+}
+      ordinary [-resolution. The Company's constitution authorizes our directors-] {+resolution of
+      shareholders. In addition, when an Irish company issues shares for cash+} to [-allot-] {+new
+      shareholders, it is generally required first to offer those+} shares [-up-] {+on the same or
+      more favorable terms+} to [-the maximum of the Company's authorized but unissued share
+      capital-] {+existing shareholders on a pro-rata basis. It is possible+} for [-a period of five
+      years. This authorization will need-] {+such statutory pre-emption rights+} to be [-renewed-]
+      {+disapplied in a company's constitution or+} by [-ordinary-] {+a special+} resolution [-upon
+      its expiration and at periodic intervals thereafter. Under Irish law, an allotment authority
+      may be given for up to five years at each renewal, but governance considerations may result in
+      renewals for shorter periods or in respect-] of [-less than the maximum permitted number of
+      shares being sought or approved.-] {+shareholders.+}
+    — → C189 [body] REWORDED
+      {+The Company’s constitution, when originally adopted, authorized our directors to allot
+      shares up to the maximum of the Company’s authorized but unissued share capital and disapplied
+      statutory pre-emption rights for a period of five years. Since the expiry of this initial
+      five-year period, we seek these allotment and pre-emption shareholder authorizations at
+      appropriate levels and intervals. However, if we are unable to obtain these authorizations
+      from our shareholders or are otherwise limited by the terms of our authorizations, then our
+      ability to issue shares under our equity compensation plans and, if applicable, facilitate
+      funding acquisitions or otherwise raise capital could be adversely affected.+}
+

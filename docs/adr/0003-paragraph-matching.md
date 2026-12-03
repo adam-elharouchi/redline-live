@@ -32,17 +32,26 @@ We chose **two levels + word-set overlap + one-to-many**:
 - MOVED (position change > N) is a margin note only.
 - Word-level marks: `difflib` on normalized word tokens; in a one-to-many match, the old paragraph is diffed against the new ones joined in order.
 
-**Threshold:** **0.5, provisional** *(Claude-chosen, approved 2026-11-30)*. TODO(data): confirm with the sweep below. If the sweep favors another value, the sweep wins and this ADR is updated.
-1. In 1–2 fixture pairs, hand-label which paragraphs are truly the same one.
-2. Run the matcher at 0.3, 0.4, …, 0.9 and record false matches and missed matches at each.
-3. Pick the value whose errors fall on the "miss" side (ADR-0004).
-4. Paste the table here.
+**Threshold: 0.5** *(confirmed by the sweep, Adam's pick 2026-12-02; both levels use the same value)*.
 
-| Threshold | False matches | Missed matches |
-|---|---|---|
-| 0.3 | | |
-| … | | |
-| 0.9 | | |
+### Sweep (2026-12-02, `backend/scripts/threshold_sweep.py`)
+Labels: UHS FY2024 vs FY2025 Item 1A (`tests/eval/matches.json`): 63 identical pairs + 24 hand pairs = 87 truth pairs, 1 removed and 4 new paragraphs. One pair was labeled (AVY lists exist but are unlabeled).
+
+| Threshold | False matches | Missed matches | False / missed with the block level held at 0.3 |
+|---|---|---|---|
+| 0.3 | 6 | 1 | 6 / 1 |
+| 0.4 | 6 | 2 | 6 / 2 |
+| **0.5** | **6** | **2** | 6 / 2 |
+| 0.6 | 6 | 4 | 6 / 4 |
+| 0.7 | 2 | 8 | 2 / 4 |
+| 0.8 | 0 | 19 | 0 / 8 |
+| 0.9 | 0 | 33 | 0 / 16 |
+
+What the errors are:
+- The 6 false matches at 0.3–0.6 are one cluster: UHS's "Texas: We own 7 hospitals…", "Nevada: We own 10…", "California: We own 5…" paragraphs share a sentence template and differ in numbers. True pairs score 0.81–0.87, cross pairs 0.61–0.72, so one-to-many keeps them all. This is the §6.3 accepted risk (template text absorbed as "modified"), and it would take a threshold above 0.72 to remove it, at the cost of missing real reworded paragraphs (P6, P9 score 0.51).
+- The 2 misses at 0.5 are unreachable by any threshold: a split whose second half shares 36% of the words (P21→C23), and a merge of a 6-word lead-in into a long paragraph (P54→C56, Jaccard 0.03). Merges in that direction are a limitation of one-to-many from old to new.
+- From 0.7 up, half of the misses are *blocks* failing to match (the paragraphs inside score 0.91–1.0), which is why the "blocks held at 0.3" column halves them. At 0.5 the block threshold makes no difference, so both levels use one value.
+- Data point, not a decision: 4 of the 6 false matches would disappear under a "keep only the best match once an old paragraph has a strong one" assignment rule. That is an assignment change, not a threshold change, and is left for the hand check (Definition of done) to justify or not.
 
 ## Consequences
 - What gets easier: splits and merges inside a risk don't produce false NEW RISK tags; cost is ~3,300 comparisons per filing (~40,000 in the fallback), well under 1 s with word sets built once.
