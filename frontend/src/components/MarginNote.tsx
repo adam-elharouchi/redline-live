@@ -17,9 +17,16 @@ const CLASS: Record<Severity, string> = {
 };
 
 export function MarginNote({ severity, text }: MarginNoteProps) {
+  // `SOFTENED: "will" → "can"` is label + change on two lines: in a 200 px gutter the one-line
+  // form breaks after the arrow, which reads as a different note.
+  const full = text ?? severity;
+  const colon = full.indexOf(": ");
+  const label = colon === -1 ? full : full.slice(0, colon);
+  const change = colon === -1 ? null : full.slice(colon + 2);
   return (
     <span className={`note note--${CLASS[severity]}`} data-severity={severity}>
-      {text ?? severity}
+      <span className="note__label">{label}</span>
+      {change !== null && <span className="note__change">{change}</span>}
     </span>
   );
 }

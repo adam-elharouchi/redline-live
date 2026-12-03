@@ -16,7 +16,11 @@ for (const width of WIDTHS) {
 
     test("feed", async ({ page }) => {
       await page.goto(`/${process.env["SHOTS_QUERY"] ?? ""}`);
-      await page.waitForSelector("[data-shot=feed]");
+      // loaded = a data row or the real empty copy (not LOADING…); the deployed app answers
+      // from another continent, so this is not a fixed delay
+      await page.waitForSelector(
+        "[data-shot=feed] .row[data-status], .feed__empty:not(:has-text('LOADING'))",
+      );
       await page.waitForTimeout(800);
       await page.screenshot({ path: `${OUT}/${String(width)}-feed.png`, fullPage: false });
     });
@@ -37,7 +41,7 @@ for (const width of WIDTHS) {
 
     test("empty", async ({ page }) => {
       await page.goto("/?empty=1");
-      await page.waitForSelector("[data-shot=feed]");
+      await page.waitForSelector(".feed__empty:not(:has-text('LOADING'))");
       await page.waitForTimeout(300);
       await page.screenshot({ path: `${OUT}/${String(width)}-empty.png`, fullPage: false });
     });

@@ -18,6 +18,7 @@ export function App() {
       <StatusBar
         replay={state.replay}
         connection={state.connection}
+        loaded={state.loaded}
         lastPollAt={state.lastPollAt}
         watchlist={state.watchlist}
         activeRunId={state.activeRunId}

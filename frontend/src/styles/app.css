@@ -109,6 +109,10 @@
   .bar__poll {
     display: none;
   }
+  /* The replay banner alone fills a 390 px bar; the count would be clipped, so it goes. */
+  .bar[data-mode="replay"] .bar__count {
+    display: none;
+  }
   .row {
     grid-template-columns: 11ch 7ch 5ch minmax(0, 1fr);
     grid-template-rows: auto auto;
@@ -261,6 +265,14 @@
   color: var(--graphite);
   border-left: 2px solid var(--graphite);
   padding-left: var(--s-2);
+}
+.note__label,
+.note__change {
+  display: block;
+  white-space: nowrap;
+}
+.note__change {
+  font-weight: 500;
 }
 .note--insert {
   color: var(--diff-insert);

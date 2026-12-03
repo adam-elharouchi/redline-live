@@ -11,6 +11,8 @@ import type { ReplayInfo } from "../lib/types";
 export interface StatusBarProps {
   replay: ReplayInfo | null;
   connection: Connection;
+  /** False until the first snapshot: the counts on the right are unknown, so they stay off. */
+  loaded: boolean;
   lastPollAt: string | null;
   watchlist: number;
   activeRunId: number | null;
@@ -21,14 +23,16 @@ export interface StatusBarProps {
 export function StatusBar({
   replay,
   connection,
+  loaded,
   lastPollAt,
   watchlist,
   activeRunId,
   error,
   formatTime,
 }: StatusBarProps) {
-  const down = connection !== "live";
-  const mode = replay !== null ? "replay" : down ? "reconnecting" : "live";
+  // "connecting" is the first second of a page load, not a drop: the bar says nothing yet.
+  const down = connection === "reconnecting";
+  const mode = replay !== null ? "replay" : down ? "reconnecting" : connection;
   const watchHref = activeRunId === null ? null : `/?replay=${String(activeRunId)}`;
   return (
     <header className="bar" data-mode={mode}>
@@ -38,19 +42,19 @@ export function StatusBar({
           `REPLAY · ${String(replay.speed)}× · ${replay.replay_date}`
         ) : down ? (
           "RECONNECTING…"
-        ) : (
+        ) : connection === "live" ? (
           <>
             <span className="bar__dot" aria-hidden="true">
               ●
             </span>{" "}
             LIVE
           </>
-        )}
+        ) : null}
       </span>
       {replay !== null && down && <span className="bar__down">RECONNECTING…</span>}
       {error !== null && <span className="bar__error">{error}</span>}
       <span className="bar__meta">
-        {replay === null && watchHref !== null && (
+        {loaded && replay === null && watchHref !== null && (
           <a
             className="bar__watch"
             href={watchHref}
@@ -62,13 +66,13 @@ export function StatusBar({
             WATCH REPLAY IN PROGRESS →
           </a>
         )}
-        {replay === null && (
+        {loaded && replay === null && (
           <span className="bar__poll">
             LAST POLL {lastPollAt === null ? "—" : `${formatTime(lastPollAt)} ET`}
           </span>
         )}
         {replay !== null && <span className="bar__poll">START {replay.start_time_et} ET</span>}
-        <span>{String(watchlist)} COMPANIES</span>
+        {loaded && <span className="bar__count">{String(watchlist)} COMPANIES</span>}
       </span>
     </header>
   );
