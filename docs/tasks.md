@@ -162,7 +162,7 @@ Tests: 131 backend (unit + integration), 13 frontend (reducer). Session 6 hours:
 
 *Cut by ADR-0007:* Playwright smoke + screenshots in CI (local only).
 
-**After ship (2026-12-03), ADR-0008:** the default view became the watchlist (one row per company, hover preview, click for the redline) after Adam's review of the deployed feed. `api/preview.py` + `GET /api/filings/<id>/preview`, `companies` on the snapshot, `lib/roster.ts`, `Watchlist.tsx`, `PreviewPane.tsx`; 4 backend + 4 frontend tests added; checked at 390/768/1440.
+**After ship (2026-12-03), ADR-0008:** the default view became the watchlist (one row per company, hover preview, click for the redline) after Adam's review of the deployed feed. `api/preview.py` + `GET /api/filings/<id>/preview`, `companies` on the snapshot, `lib/roster.ts`, `Watchlist.tsx`, `PreviewPane.tsx`; 4 backend + 4 frontend tests added; checked at 390/768/1440. `docs/demo.gif` re-recorded from replay run 6 on the live site (880 px, 27 frames, 14 s, 2.1 MB): MELI, TRMB and UHS tick in, hover TRMB fills the preview pane, click opens the redline, scroll to the first margin note. Runs 5 and 6 FINISHED, all 5 filings READY.
 
 ---
 
