@@ -107,7 +107,7 @@
 *Cut by ADR-0007:* I6, I8, U12, the `: ping` keepalive. **Adam kept them all** (2026-12-02: "don't cut anything"); all four are built and green.
 
 **Session 5 status (2026-12-03):** 5.2–5.9 done in **3.5 h** (4.45 estimated); the commit is `session-5: diff, severity, sse resume, replay`. Spent so far: pre-work 1.65 + S3 2.5 + S4 3.0 + Wed night 1.6 + S5 3.5 = **12.25 h**; S6 estimated 4.35 → 16.6 h against the 17 h budget.
-- 5.1 **incomplete at Adam's call**: Q2 and Q3 (1–2) answered correctly; Q1's three specifics and the test name in Q3.3 were left open when Adam said "move to the matcher". Claude explained the answers at the end of the session at Adam's request.
+- 5.1 **incomplete at Adam's call**: Q2 and Q3 (1–2) answered correctly; Q1's three specifics and the test name in Q3.3 were left open when Adam said "move to the matcher". Claude explained the answers at the end of the session at Adam's request; Adam then restated all three correctly (2026-12-03), so 5.1 is closed.
 - 5.3: threshold **0.5** confirmed; table and notes in ADR-0003. Only UHS was labeled (AVY lists exist, unlabeled).
 - 5.5: severity.md example #5 corrected to `"will" → "can"` (the rule was right, the doc had applied it to one of two edits).
 - 5.8: the replay day has **9** fixture filings, not 10 (CRL filed 2026-02-18), and with the §9.4 start of 16:03 ET **5** fire in the demo (MELI, TRMB, UHS, NVDA, GS); DESIGN.md §9.1/§11.4 annotated. The warm-cache replay against EDGAR (5.9, second half) is not done yet: the local run used the fixture seed.
