@@ -106,7 +106,11 @@ def test_i9_replay_twice_live_untouched_zero_fetches_and_cleanup(
     assert [r["accession"] for r in live_feed["rows"]] == [CUR]
     assert all(r["replay_run_id"] is None for r in live_feed["rows"])
     broker = EventBroker(lambda: connect(db_url))
-    live_chunks = list(stream_events(lambda: connect(db_url), broker, 0, None, max_events=1))
+    live_chunks = [
+        c
+        for c in stream_events(lambda: connect(db_url), broker, 0, None, max_events=1)
+        if not c.startswith(":")  # drop the ": connected" comment
+    ]
     assert len(live_chunks) == 1 and '"replay_run_id": null' in live_chunks[0]
     assert count(conn, "SELECT 1 FROM events WHERE replay_run_id IS NULL") == 1
     run_feed = feed_snapshot(conn, run2)

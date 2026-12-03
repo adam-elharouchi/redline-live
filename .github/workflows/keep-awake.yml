@@ -1,0 +1,24 @@
+# Keep-awake ping (DESIGN.md §10.2, ADR-0002): Render's free web service sleeps after 15 min
+# without inbound traffic, which would stop the poller and worker threads. One GET to
+# /healthz every ~10 min keeps them running with no visitors. GitHub schedules can run late;
+# a late ping lets the service sleep until the next one (~1 min wake, accepted risk).
+# GitHub disables scheduled workflows after 60 days without repo activity:
+#   gh workflow enable keep-awake.yml
+name: keep-awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: GET /healthz
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 90 --retry 2 \
+                 https://redline-live.onrender.com/healthz)
+          echo "healthz -> $code"
+          test "$code" = "200"

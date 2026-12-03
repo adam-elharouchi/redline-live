@@ -1,0 +1,7 @@
+dist
+node_modules
+screenshots
+test-results
+playwright-report
+package-lock.json
+src/styles/tokens.css

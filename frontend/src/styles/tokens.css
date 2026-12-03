@@ -1,0 +1,27 @@
+:root {
+  --paper: #f7f4ec;
+  --ink: #1a1a1a;
+  --graphite: #6e6a60;
+  --rule: #d9d3c4;
+  --accent: #b3261e;              /* UI accent: live indicator, focus, active row */
+
+  /* diff semantics: data colors, used ONLY for diff marks */
+  --diff-insert: #1f4e8c;         /* inserted text: double underline */
+  --diff-delete: #b3261e;         /* deleted text: strikethrough */
+  --diff-modified: #b07d12;       /* left margin bar on modified paragraphs */
+
+  --font-body: "Source Serif 4", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --text-xs: 0.75rem;  --text-sm: 0.875rem; --text-md: 1rem;
+  --text-lg: 1.25rem;  --text-xl: 1.75rem;  --text-2xl: 2.5rem;
+  --tracking-label: 0.08em;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  --radius: 0;
+  --hairline: 1px solid var(--rule);
+  --dur: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}

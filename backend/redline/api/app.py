@@ -5,9 +5,12 @@
     GET /api/stream?after=<id>&replay=<run>
                                           SSE. `Last-Event-ID` (reconnect) wins over `after`.
                                           Replays every event after the cursor, then live.
-                                          `: ping` comment every PING_INTERVAL_S (§8.4).
+                                          `: connected` first, then `: ping` every
+                                          PING_INTERVAL_S (§8.4).
                                           `event: reset` once for an unusable cursor (§8.3).
     GET /healthz                          200 "ok" (keep-awake ping target, §10.2)
+    GET /, /filings/<id>                  the built frontend's index.html (§10.1)
+    GET /assets/<file>                    hashed build assets, cached for a year
 
 One `EventBroker` per process (ADR-0007: one gunicorn process). Each open stream holds a
 gthread thread, so viewers ≤ threads (§8.6).
@@ -17,17 +20,23 @@ from __future__ import annotations
 
 import encodings.idna  # noqa: F401  # werkzeug needs the codec; importing it lazily from a
 import json  # request thread while the broker thread boots raised "unknown encoding: idna"
+import os
 import queue
 import time
 from collections.abc import Callable, Iterator
+from pathlib import Path
 from typing import Any
 
 import psycopg
-from flask import Flask, Response, abort, jsonify, request
+from flask import Flask, Response, abort, jsonify, request, send_from_directory
 
 from redline.api.broker import LIVE, Event, EventBroker, Subscriber, events_after
 from redline.api.feed import feed_snapshot, redline_for
+from redline.config import BACKEND_DIR
 from redline.db.connection import connect
+
+# The built frontend (DESIGN.md §10.1: Flask serves it). FRONTEND_DIST overrides the default.
+DEFAULT_DIST = BACKEND_DIR.parent / "frontend" / "dist"
 
 PING_INTERVAL_S = 20.0  # §8.4
 
@@ -38,6 +47,10 @@ def sse(event: Event) -> str:
 
 RESET = "event: reset\ndata: {}\n\n"
 PING = ": ping\n\n"
+# First frame on every stream: the browser's EventSource fires `onopen` only once a byte
+# arrives (proxies hold the headers back too), and the bar would read RECONNECTING… until
+# the first event or ping. A comment is ignored by the client.
+CONNECTED = ": connected\n\n"
 
 
 def cursor_is_usable(conn: psycopg.Connection, after: int, replay_run_id: int | None) -> bool:
@@ -79,6 +92,7 @@ def stream_events(
                 yield RESET
                 return
             missed = events_after(conn, after, replay_run_id)
+        yield CONNECTED
         last = after
         for event in missed:
             yield sse(event)
@@ -119,10 +133,12 @@ def create_app(
     connect_fn: Callable[[], psycopg.Connection] | None = None,
     broker: EventBroker | None = None,
     start_broker: bool = True,
+    dist_dir: Path | None = None,
 ) -> Flask:
     connect_fn = connect_fn or connect
     broker = broker or EventBroker(connect_fn)
-    app = Flask("redline")
+    dist = dist_dir or Path(os.environ.get("FRONTEND_DIST", str(DEFAULT_DIST)))
+    app = Flask("redline", static_folder=None)
     app.config["BROKER"] = broker
     app.config["CONNECT"] = connect_fn
     if start_broker:
@@ -132,10 +148,27 @@ def create_app(
     def healthz() -> Any:
         return "ok"
 
+    @app.get("/")
+    @app.get("/filings/<int:_filing_id>")
+    def index(_filing_id: int | None = None) -> Any:
+        if not (dist / "index.html").is_file():
+            return Response("frontend not built: run `npm run build` in frontend/", 503)
+        resp = send_from_directory(dist, "index.html", max_age=0)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+    @app.get("/assets/<path:filename>")
+    def assets(filename: str) -> Any:
+        return send_from_directory(dist / "assets", filename, max_age=60 * 60 * 24 * 365)
+
     @app.get("/api/feed")
     def feed() -> Any:
+        replay_run_id = _replay_arg()
         with connect_fn() as conn:
-            return jsonify(feed_snapshot(conn, _replay_arg()))
+            snapshot = feed_snapshot(conn, replay_run_id)
+        if replay_run_id is not None and snapshot["replay"] is None:
+            abort(404, "no such replay run")  # deleted by cleanup (§12 row 11)
+        return jsonify(snapshot)
 
     @app.get("/api/filings/<int:filing_id>")
     def filing(filing_id: int) -> Any:

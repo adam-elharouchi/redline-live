@@ -70,10 +70,44 @@ def feed_snapshot(conn: psycopg.Connection, replay_run_id: int | None) -> dict[s
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
         last_event_id = max_event_id(conn)
         rows = conn.execute(FEED_SQL.format(view=where), (*params, FEED_LIMIT)).fetchall()
+        # Status bar (CLAUDE.md layout): watchlist count, last completed poll, and the
+        # §10.5 replay control: the RUNNING run a live viewer can join.
+        watchlist = conn.execute("SELECT count(*) AS n FROM companies").fetchone()
+        poll = conn.execute(
+            "SELECT max(finished_at) AS t FROM poll_runs WHERE status = 'OK'"
+        ).fetchone()
+        active = conn.execute(
+            "SELECT id FROM replay_runs WHERE status = 'RUNNING' ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+        run = None
+        if replay_run_id is not None:
+            run = conn.execute(
+                "SELECT id, replay_date, start_time_et, speed, status FROM replay_runs "
+                "WHERE id = %s",
+                (replay_run_id,),
+            ).fetchone()
     return {
         "rows": [feed_row(r) for r in rows],
         "last_event_id": last_event_id,
         "replay_run_id": replay_run_id,
+        "watchlist": int(watchlist["n"]) if watchlist else 0,
+        "last_poll_at": poll["t"].isoformat() if poll and poll["t"] else None,
+        "active_run_id": int(active["id"]) if active else None,
+        "replay": replay_json(run),
+    }
+
+
+def replay_json(run: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The replay_runs row behind a replay view: what the `REPLAY · 60× · 2026-02-25` banner
+    shows (DESIGN.md §9.3). None when the run doesn't exist (deleted by cleanup)."""
+    if run is None:
+        return None
+    return {
+        "id": run["id"],
+        "replay_date": run["replay_date"].isoformat(),
+        "start_time_et": run["start_time_et"].strftime("%H:%M"),
+        "speed": run["speed"],
+        "status": run["status"],
     }
 
 
@@ -88,8 +122,21 @@ def redline_for(conn: psycopg.Connection, filing_id: int) -> dict[str, Any] | No
     diff = conn.execute(
         "SELECT result, computed_at FROM diffs WHERE filing_id = %s", (filing_id,)
     ).fetchone()
+    prior = None
+    if row["prev_filing_id"] is not None:
+        p = conn.execute(
+            "SELECT accession_number, form, accepted_at FROM filings WHERE id = %s",
+            (row["prev_filing_id"],),
+        ).fetchone()
+        if p is not None:  # the redline header's `vs 10-K 2025-04-25`
+            prior = {
+                "accession": p["accession_number"],
+                "form": p["form"],
+                "accepted_at": p["accepted_at"].isoformat(),
+            }
     return {
         "filing": feed_row(row),
+        "prior": prior,
         "redline": diff["result"] if diff else None,
         "computed_at": diff["computed_at"].isoformat() if diff else None,
     }

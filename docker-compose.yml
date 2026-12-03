@@ -26,6 +26,7 @@ services:
     working_dir: /app/backend
     volumes:
       - ./backend:/app/backend
+      - ./frontend/dist:/app/frontend/dist:ro # `npm run build` output, served by Flask
     env_file:
       - path: ./backend/.env
         required: false

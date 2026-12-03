@@ -18,7 +18,7 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from redline.api.app import PING, RESET, create_app, stream_events
+from redline.api.app import CONNECTED, PING, RESET, create_app, stream_events
 from redline.api.broker import EventBroker
 from redline.db.connection import connect
 from redline.db.events import insert_event
@@ -135,10 +135,11 @@ def test_i7_resume_sends_exactly_the_missed_events(
     )
     assert resp.mimetype == "text/event-stream"
     body = resp.response
-    chunks = [next(body), next(body)]
+    chunks = [next(body), next(body), next(body)]  # ": connected" + 2 events
     resp.close()
+    assert chunks[0].decode() == CONNECTED
     assert ids([c.decode() if isinstance(c, bytes) else c for c in chunks]) == all_ids[3:]
-    payload = json.loads(chunks[0].decode().split("data: ", 1)[1])
+    payload = json.loads(chunks[1].decode().split("data: ", 1)[1])
     assert payload["status"] == "READY" and payload["payload"]["ticker"] == "NVDA"
 
 
@@ -176,6 +177,7 @@ def test_i8_snapshot_then_stream_has_no_gap_and_no_duplicate(
 
     got: list[str] = []
     gen = stream_events(connect_and_inject, broker, after=cursor, replay_run_id=None, max_events=3)
+    assert next(gen) == CONNECTED  # the hello comment comes before any event
     got.append(next(gen))  # PARSING (from the catch-up read)
     got.append(next(gen))  # DIFFING (catch-up read; the queued copy is dropped by id)
     # (3) committed after the handoff: arrives through the broker only.
@@ -246,5 +248,6 @@ def test_reset_for_a_deleted_replay_run_or_a_cursor_below_all_events(
 def test_ping_comment_keeps_an_idle_stream_alive(conn: psycopg.Connection, connect_fn) -> None:
     broker = EventBroker(connect_fn)
     gen = stream_events(connect_fn, broker, 0, None, ping_interval=0.05)
+    assert next(gen) == CONNECTED
     assert next(gen) == PING
     gen.close()

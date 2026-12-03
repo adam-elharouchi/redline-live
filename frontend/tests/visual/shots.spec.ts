@@ -1,0 +1,45 @@
+// Screenshot loop at the three CLAUDE.md widths. Routes:
+//   feed     /                         (or /?replay=<id> via SHOTS_QUERY)
+//   redline  /filings/<id>             (SHOTS_FILING_ID; defaults to the first feed row)
+//   empty    /?empty=1                 (the feed with no rows)
+import { test } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+
+const WIDTHS = [390, 768, 1440] as const;
+const OUT = "screenshots";
+
+mkdirSync(OUT, { recursive: true });
+
+for (const width of WIDTHS) {
+  test.describe(`${String(width)}px`, () => {
+    test.use({ viewport: { width, height: width < 768 ? 844 : 900 } });
+
+    test("feed", async ({ page }) => {
+      await page.goto(`/${process.env["SHOTS_QUERY"] ?? ""}`);
+      await page.waitForSelector("[data-shot=feed]");
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: `${OUT}/${String(width)}-feed.png`, fullPage: false });
+    });
+
+    test("redline", async ({ page }) => {
+      const id = process.env["SHOTS_FILING_ID"];
+      if (id === undefined) {
+        await page.goto(`/${process.env["SHOTS_QUERY"] ?? ""}`);
+        await page.waitForSelector("[data-shot=feed] a[href^='/filings/']");
+        await page.locator("[data-shot=feed] a[href^='/filings/']").first().click();
+      } else {
+        await page.goto(`/filings/${id}`);
+      }
+      await page.waitForSelector("[data-shot=redline]");
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: `${OUT}/${String(width)}-redline.png`, fullPage: false });
+    });
+
+    test("empty", async ({ page }) => {
+      await page.goto("/?empty=1");
+      await page.waitForSelector("[data-shot=feed]");
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: `${OUT}/${String(width)}-empty.png`, fullPage: false });
+    });
+  });
+}
