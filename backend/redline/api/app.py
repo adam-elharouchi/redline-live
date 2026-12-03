@@ -15,7 +15,8 @@ gthread thread, so viewers ≤ threads (§8.6).
 
 from __future__ import annotations
 
-import json
+import encodings.idna  # noqa: F401  # werkzeug needs the codec; importing it lazily from a
+import json  # request thread while the broker thread boots raised "unknown encoding: idna"
 import queue
 import time
 from collections.abc import Callable, Iterator
