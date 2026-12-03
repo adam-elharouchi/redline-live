@@ -114,6 +114,8 @@
 - 5.9: redlines written to `backend/tests/eval/redlines/{UHS,WTW,TRMB}.txt`; **Adam checked them 2026-12-03: "they look good."** Flagged for the record as probable false tags accepted under ADR-0003/0004: UHS P6 STRENGTHENED (heavy rewrite), TRMB ESG→Sustainability rename (REMOVED + NEW RISK, block Jaccard 0.35).
 - Tests: 126 (unit 86 incl. U6 ×13, U7 ×12, U8 ×14, U12 ×4; integration 40 incl. I6, I7, I8, I9).
 
+**Deployed Thursday night (2026-12-03, ~0.5 h, pulled forward from 6.6):** Render web service `redline-live` (Oregon, free, Python 3.13.3, root `backend`, build `pip install -e .`, start `python -m redline.db.migrate && python -m redline.edgar.setup && gunicorn --workers 1 --worker-class gthread --threads 16 --bind 0.0.0.0:$PORT "redline.api.app:create_app()"`, health check `/healthz`, auto-deploy **after CI checks pass**) on Supabase project `cvjjknfjngtiekporkla` via the transaction pooler. Live at **https://redline-live.onrender.com**: `/healthz` 200, `/api/feed` 200 (empty), `/api/stream` sends `: ping`. Migration and the 12 companies rows ran from the start command (Render free has no pre-deploy command). Fixes on the way: the default build command (`requirements.txt`), a dropped `g` in `gunicorn`, and an `idna` codec import race at boot (commit 4bd8caa). Still to do: GitHub Actions keep-awake ping (6.6), poller/worker threads in the gunicorn process (6.5), and the warm-cache replay against EDGAR (needs the pooler URI in `backend/.env`, or a one-off run from Render).
+
 **Thursday-night gate:** if the checkpoint isn't green, use ADR-0007's pre-authorized fallbacks (greedy 1:1, then single-level matching), then the rest of §13. Friday becomes UI + deploy only.
 
 ---
