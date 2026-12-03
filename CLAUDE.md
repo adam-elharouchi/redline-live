@@ -221,7 +221,7 @@ CI runs on every push: ruff, pytest (Postgres service container), `python -m red
   - Narrower: tapping a filing opens the same galley under it.
 - **Masthead (top):** `Redline` in Source Serif 4 at `--text-xl` with `● LIVE` beside it (or `REPLAY · 60× · 2026-02-26`, or `RECONNECTING…`), a 2 px ink rule, then the dateline under a 1 px rule: `THURSDAY, 3 DECEMBER 2026 · LAST POLL 14:45 ET` left, `ITEM 1A, 10-K VS PRIOR 10-K · 12 COMPANIES WATCHED` right.
 - **Redline view:**
-  - A filing text column of 68ch max in Source Serif 4 on the left, with margin notes in a 200 px right gutter.
+  - The filing text in Source Serif 4 fills the page, with margin notes in a 200 px right gutter; from 1280 px the desk (ADR-0009) sits beside it on `#efe7d2` with the 3 px `--accent` rule, sticky; narrower it follows the text.
   - Margin notes are mono `--text-xs`, for example `NEW RISK`, `REMOVED`, `SOFTENED: "could" → "may"`.
   - Header line: `NVDA · 10-K · FILED 2026-02-25 · vs 10-K 2025-02-26`.
   - A summary strip lists counts by severity; clicking a count filters to those paragraphs.
@@ -278,7 +278,7 @@ Wire-service terse. Examples: `6 ADDED · 2 REMOVED · 11 SOFTENED`, `NO MATERIA
 - User accounts, auth, or per-user watchlists (one watchlist in config)
 - Email, SMS, Slack or push alerts
 - Any filing section other than Item 1A
-- LLM summaries or LLM-based severity. Severity is rule-based per `docs/severity.md`.
+- LLM summaries or LLM-based severity. Severity is rule-based per `docs/severity.md`. (The desk, ADR-0009, is the one place a model writes: it answers a reader's question from the brief of rule-tagged changes, and never touches the marks, the ledes or the counts.)
 - Comparing arbitrary years (only consecutive filings of the same form)
 - Charts, dashboards or analytics pages
 - Full-text search across filings

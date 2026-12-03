@@ -1,10 +1,12 @@
 // The redline view: a lawyer's markup of the printed filing (CLAUDE.md anchors). Header line
 // `TRMB · 10-K · FILED 2026-02-25 · vs 10-K 2025-04-25`, a summary strip whose counts filter
-// to those paragraphs, then the Item 1A text at 68ch with margin notes in a 200 px gutter.
+// to those paragraphs, then the Item 1A text filling the page with margin notes in a 200 px
+// gutter, and the desk (ADR-0009) beside it from 1280 px.
 import { useState } from "react";
 
 import { navigate, withView } from "../lib/router";
 import type { FeedRow, Redline as RedlineJson, Severity } from "../lib/types";
+import { Desk } from "./Desk";
 import { Paragraph, severityOf } from "./Paragraph";
 
 export interface RedlineProps {
@@ -103,15 +105,24 @@ export function Redline({ filing, redline, priorFiledOn, replayRunId, formatDate
           <span className="legend__item">CLICK A COUNT ABOVE TO FILTER</span>
         </p>
       </header>
-      <div className="redline__body">
-        {blocks.map(({ block, paragraphs }, bi) => (
-          <section key={bi} className={`block${block.tag !== null ? " block--tagged" : ""}`}>
-            {paragraphs.map((p, pi) => (
-              <Paragraph key={pi} paragraph={p} blockTag={block.tag} first={pi === 0} />
-            ))}
-          </section>
-        ))}
-        {blocks.length === 0 && <p className="redline__none">NO PARAGRAPHS MATCH</p>}
+      <div className="redline__page">
+        <div className="redline__body">
+          {blocks.map(({ block, paragraphs }, bi) => (
+            <section key={bi} className={`block${block.tag !== null ? " block--tagged" : ""}`}>
+              {paragraphs.map((p, pi) => (
+                <Paragraph key={pi} paragraph={p} blockTag={block.tag} first={pi === 0} />
+              ))}
+            </section>
+          ))}
+          {blocks.length === 0 && <p className="redline__none">NO PARAGRAPHS MATCH</p>}
+        </div>
+        {/* keyed by filing: a new filing is a new conversation */}
+        <Desk
+          key={filing.id}
+          filingId={filing.id}
+          ticker={filing.ticker}
+          company={filing.company}
+        />
       </div>
     </article>
   );

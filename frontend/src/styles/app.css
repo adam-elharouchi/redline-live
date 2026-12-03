@@ -473,7 +473,6 @@
   text-decoration: underline;
 }
 .redline__head {
-  max-width: calc(68ch + var(--s-6) + 200px);
   padding-bottom: var(--s-4);
   border-bottom: var(--hairline);
   margin-bottom: var(--s-6);
@@ -520,10 +519,29 @@
   text-decoration: underline;
 }
 
-/* Text column 68ch + 200 px gutter for notes. */
+/* The page: the text with its 200 px gutter for notes fills the width; the desk sits beside it
+   from 1280 px (ADR-0009), under it narrower. */
+.redline__page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+@media (min-width: 1280px) {
+  .redline__page {
+    grid-template-columns: minmax(0, 1fr) minmax(40ch, 30%);
+    gap: var(--s-7);
+  }
+  .desk {
+    position: sticky;
+    top: var(--s-5);
+    max-height: calc(100vh - var(--s-6));
+    overflow-y: auto;
+  }
+}
 .para {
   display: grid;
-  grid-template-columns: minmax(0, 68ch) 200px;
+  grid-template-columns: minmax(0, 1fr) 200px;
   column-gap: var(--s-6);
   align-items: start;
   margin: 0 0 var(--s-4);
@@ -664,5 +682,176 @@
   }
   .legend__mobile {
     display: inline;
+  }
+}
+
+/* ---------- the desk (ADR-0009) ---------- */
+.desk {
+  background: #efe7d2;
+  border-left: 3px solid var(--accent);
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+}
+.desk__head {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: var(--s-4);
+}
+.desk__title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.desk__sub {
+  margin: var(--s-1) 0 0;
+  color: var(--graphite);
+}
+.desk__profile {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+.desk__field {
+  display: grid;
+  grid-template-columns: 17ch minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s-3);
+}
+.desk__label {
+  display: block;
+  color: var(--graphite);
+}
+.desk__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+.desk__choice {
+  padding: var(--s-1) 0;
+  border-bottom: 1px solid transparent;
+  color: var(--graphite);
+}
+.desk__choice:hover {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+.desk__choice--on {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.desk__offline {
+  margin: 0 0 var(--s-4);
+  color: var(--graphite);
+}
+.desk__prompts {
+  list-style: none;
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.desk__prompt {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  letter-spacing: 0;
+  font-style: italic;
+  text-align: left;
+  line-height: 1.4;
+  padding: 0 0 0 var(--s-3);
+  border-left: 2px solid var(--rule);
+}
+.desk__prompt:hover {
+  border-left-color: var(--accent);
+  text-decoration: underline;
+}
+.desk__thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.desk__exchange {
+  padding: var(--s-3) 0 var(--s-4);
+  border-top: var(--hairline);
+}
+.desk__q {
+  margin: 0 0 var(--s-3);
+  font-weight: 500;
+}
+.desk__a p {
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.desk__writing,
+.desk__error {
+  color: var(--graphite);
+}
+.desk__a .desk__writing {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+}
+.desk__error {
+  margin: 0;
+}
+.desk__ask {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--ink);
+}
+.desk__input {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--s-2) var(--s-3);
+  resize: vertical;
+}
+.desk__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.desk__input:disabled {
+  color: var(--graphite);
+}
+.desk__row {
+  display: flex;
+  gap: var(--s-4);
+  align-items: baseline;
+}
+.desk__send {
+  padding: var(--s-1) 0;
+  border-bottom: 1px solid var(--ink);
+}
+.desk__send:disabled {
+  color: var(--graphite);
+  border-bottom-color: transparent;
+  cursor: default;
+}
+.desk__clear {
+  color: var(--graphite);
+}
+.desk__clear:hover {
+  text-decoration: underline;
+}
+.desk__foot {
+  margin: var(--s-4) 0 0;
+  color: var(--graphite);
+}
+@media (max-width: 767px) {
+  .desk {
+    padding: var(--s-4);
+  }
+  .desk__field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
   }
 }
