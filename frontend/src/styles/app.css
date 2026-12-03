@@ -129,7 +129,8 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
   line-height: 1.6;
-  max-width: 100ch;
+  /* wrap the text near 100ch while the hairline spans the full width */
+  padding-right: max(var(--s-4), calc(100% - 100ch));
 }
 
 /* A new row: one 600 ms --paper → #efe7d2 flash, no motion (CLAUDE.md). */
