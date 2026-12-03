@@ -408,6 +408,9 @@
   .waiting__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* Beside the pane the list is narrow until ~1280 px: same layout for the rows. */
+@media (max-width: 1279px) {
   .row {
     grid-template-columns: 7ch minmax(0, 1fr) 9ch;
     row-gap: var(--s-2);

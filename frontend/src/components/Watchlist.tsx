@@ -112,7 +112,7 @@ export function Watchlist({
     if (latest.status !== "READY") {
       return latest.status === "FAILED"
         ? (latest.status_reason ?? "FAILED")
-        : `${statusText(latest.status)} · RECEIVED ${etTime(latest.accepted_at)} ET`;
+        : `ACCEPTED BY EDGAR ${etTime(latest.accepted_at)} ET · REDLINE IN A FEW MINUTES`;
     }
     const load = loadOf(entry);
     if (load.kind !== "ok") return load.kind === "loading" ? "LOADING…" : null;
@@ -249,11 +249,9 @@ export function Watchlist({
               {waiting.map(({ company }) => (
                 <li key={company.ticker} className="waiting__item">
                   <span className="waiting__ticker">{company.ticker}</span>
-                  <span className="waiting__due">
-                    {company.last_10k_at === null
-                      ? "NO 10-K ON FILE"
-                      : `DUE ~${dueMonth(company.last_10k_at)}`}
-                  </span>
+                  {company.last_10k_at !== null && (
+                    <span className="waiting__due">DUE ~{dueMonth(company.last_10k_at)}</span>
+                  )}
                   <span className="waiting__name">{company.name}</span>
                 </li>
               ))}
