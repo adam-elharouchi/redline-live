@@ -81,6 +81,19 @@ SHOTS_BASE_URL=https://redline-live.onrender.com SHOTS_QUERY='?replay=3' npm run
 
 Environment: `DATABASE_URL` (Postgres; on Supabase use the session pooler, the client sets `prepare_threshold=None`) and `EDGAR_USER_AGENT` (your name and contact, see below). `backend/.env.example` lists them; `.env` is never committed.
 
+## MCP server
+
+`python -m redline.mcp_server` (from `backend/`, needs `pip install -e ".[mcp]"`) speaks the Model Context Protocol over stdio and exposes two read-only tools on the live data; replay rows are never visible through it.
+
+- `get_redline(ticker)`: the latest live 10-K redline for a watchlist ticker. Counts, summary, and every changed paragraph with word marks as text (deletions `[-…-]`, insertions `{+…+}`), its tag and margin note.
+- `list_new_risks(since)`: live 10-Ks accepted since a date whose redline has `NEW RISK` blocks, with each block's heading and opening text.
+
+Claude Desktop or Claude Code config (the server reads `DATABASE_URL` from `backend/.env`):
+
+```json
+{ "mcpServers": { "redline-live": { "command": "python", "args": ["-m", "redline.mcp_server"], "cwd": "/path/to/redline/backend" } } }
+```
+
 ## Known limitations
 
 The tagger is tuned to **minimize false alarms** at the cost of missed changes (ADR-0004), because a wrong tag that moves a portfolio is worse than a quiet one. Known misses:

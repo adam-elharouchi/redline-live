@@ -12,4 +12,4 @@ WORKDIR /app/backend
 
 COPY pyproject.toml ./
 COPY redline/__init__.py redline/__init__.py
-RUN pip install -e ".[dev]"
+RUN pip install -e ".[dev,mcp]"

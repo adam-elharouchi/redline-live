@@ -139,6 +139,8 @@
 
 Tests: 131 backend (unit + integration), 13 frontend (reducer). Session 6 hours: ~4.5 h against the 4 h budget (Render preload failure and the resume proof took the extra).
 
+**Stretch #1 MCP server (2026-12-03, after the DoD walk):** `backend/redline/mcp_server.py`, `python -m redline.mcp_server` over stdio with `mcp==2.3.0` (CLAUDE.md pin; in 2.x `FastMCP` is `MCPServer`). Tools `get_redline(ticker)` (latest live READY 10-K: counts, summary, changed paragraphs as `[-deleted-]` / `{+inserted+}` text with tag and note) and `list_new_risks(since)` (live READY 10-Ks since a date with `added_count > 0`, NEW RISK headings + excerpts). Every query carries `replay_run_id IS NULL`. Six integration tests in `tests/integration/test_mcp_db.py`, including "tools never see replay rows" and a real `MCPServer.call_tool`. Driven over stdio against production: both tools answer; the live view holds no 10-K yet, so `get_redline("TRMB")` reports "no live 10-K redline for TRMB yet" even though TRMB exists in four replay runs. `mcp` is now in the dev image and the CI install (`.[dev,mcp]`).
+
 **Thursday-night gate:** if the checkpoint isn't green, use ADR-0007's pre-authorized fallbacks (greedy 1:1, then single-level matching), then the rest of §13. Friday becomes UI + deploy only.
 
 ---
