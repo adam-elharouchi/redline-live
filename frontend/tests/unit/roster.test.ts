@@ -6,9 +6,9 @@ import { defaultEntry, rosterOf } from "../../src/lib/roster";
 import type { Company, FeedRow } from "../../src/lib/types";
 
 const companies: Company[] = [
-  { ticker: "GS", name: "GOLDMAN SACHS GROUP INC" },
-  { ticker: "NVDA", name: "NVIDIA CORP" },
-  { ticker: "TRMB", name: "TRIMBLE INC." },
+  { ticker: "GS", name: "GOLDMAN SACHS GROUP INC", last_10k_at: null },
+  { ticker: "NVDA", name: "NVIDIA CORP", last_10k_at: null },
+  { ticker: "TRMB", name: "TRIMBLE INC.", last_10k_at: null },
 ];
 
 function row(id: number, ticker: string, accepted_at: string, status: FeedRow["status"]): FeedRow {
@@ -51,7 +51,7 @@ describe("rosterOf", () => {
 
   it("adds a row for a filing whose ticker is not in the company list", () => {
     const roster = rosterOf(companies, [row(9, "MELI", "2026-02-25T21:05:31Z", "READY")]);
-    expect(roster[0]?.company).toEqual({ ticker: "MELI", name: "MELI" });
+    expect(roster[0]?.company).toEqual({ ticker: "MELI", name: "MELI", last_10k_at: null });
     expect(roster).toHaveLength(4);
   });
 

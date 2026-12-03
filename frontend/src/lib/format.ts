@@ -30,3 +30,25 @@ export function etDate(iso: string): string {
 export function statusText(status: string): string {
   return status === "PARSING" || status === "DIFFING" ? `${status}…` : status;
 }
+
+const datelineFmt = new Intl.DateTimeFormat("en-GB", {
+  timeZone: ET,
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** "THURSDAY, 3 DECEMBER 2026" in ET: the masthead's dateline. */
+export function etDateline(d: Date): string {
+  return datelineFmt.format(d).toUpperCase();
+}
+
+const monthFmt = new Intl.DateTimeFormat("en-US", { timeZone: ET, month: "short" });
+
+/** "FEB": the month a year after the last 10-K, when the next one is roughly due. */
+export function dueMonth(lastIso: string): string {
+  const d = new Date(lastIso);
+  d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return monthFmt.format(d).toUpperCase();
+}

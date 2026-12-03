@@ -19,18 +19,20 @@ for (const width of WIDTHS) {
       await page.goto(`/${process.env["SHOTS_QUERY"] ?? ""}`);
       // loaded = a data row or the real empty copy (not LOADING…); the deployed app answers
       // from another continent, so this is not a fixed delay
-      await page.waitForSelector("[data-shot=feed] .row[data-status]");
+      await page.waitForSelector(
+        "[data-shot=feed] [data-status], .feed__empty:not(:has-text('LOADING'))",
+      );
       await page.waitForTimeout(800);
       await page.screenshot({ path: `${OUT}/${String(width)}-feed.png`, fullPage: false });
     });
 
     test("preview", async ({ page }) => {
       await page.goto(`/${process.env["SHOTS_QUERY"] ?? ""}`);
-      const row = page.locator("[data-shot=feed] .row[data-status=READY]").first();
+      const row = page.locator("[data-shot=feed] [data-status=READY]").first();
       await row.waitFor();
       if (width >= 1024) await row.hover();
       else await row.click();
-      await page.waitForSelector(".preview__items, .preview__meta:not(:has-text('LOADING'))");
+      await page.waitForSelector(".galley, .preview__meta:not(:has-text('LOADING'))");
       await page.waitForTimeout(800);
       await page.screenshot({ path: `${OUT}/${String(width)}-preview.png`, fullPage: false });
     });
@@ -51,7 +53,9 @@ for (const width of WIDTHS) {
 
     test("empty", async ({ page }) => {
       await page.goto("/");
-      await page.waitForSelector("[data-shot=feed] .row[data-status]");
+      await page.waitForSelector(
+        "[data-shot=feed] [data-status], .feed__empty:not(:has-text('LOADING'))",
+      );
       await page.waitForTimeout(300);
       await page.screenshot({ path: `${OUT}/${String(width)}-empty.png`, fullPage: false });
     });

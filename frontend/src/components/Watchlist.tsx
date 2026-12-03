@@ -1,15 +1,17 @@
-// The watchlist (ADR-0008): one mono row per watched company, its latest 10-K in this view,
-// its status and the counts of what changed. Hovering a row (wide screens) shows the preview
-// pane beside the list; clicking a READY row opens the full redline. On a narrow screen a tap
-// opens the preview under the row, and the redline link is in there. Still newswire: hairline
-// rules, ~32 px rows, a one-line note above the table saying what the view is.
+// The watchlist as a printed wire page (ADR-0008): the newest filing leads at the top with
+// its counts as marks and a one-line lede; the other filings in this view follow as rows
+// with their ledes; the companies with nothing filed yet sit in a compact WATCHING block
+// with the month their next 10-K is roughly due. Hovering a filing (wide screens) fills the
+// preview pane beside the list; clicking a READY one opens the redline. On a narrow screen
+// a tap opens the preview under the row, and the redline link is in there.
 import { useEffect, useState } from "react";
 
-import { etDate, statusText } from "../lib/format";
+import { dueMonth, etDate, etTime, statusText } from "../lib/format";
 import { defaultEntry, type RosterEntry, rosterOf } from "../lib/roster";
 import { navigate, withView } from "../lib/router";
-import type { Company, FeedRow as Row, ReplayInfo } from "../lib/types";
-import { usePreview } from "../lib/usePreview";
+import type { Company, FeedRow as Row } from "../lib/types";
+import { type PreviewLoad, usePreviews } from "../lib/usePreview";
+import { Marks } from "./Marks";
 import { PreviewPane } from "./PreviewPane";
 
 export interface WatchlistProps {
@@ -19,12 +21,12 @@ export interface WatchlistProps {
   flashIds: ReadonlySet<number>;
   onFlashEnd: (id: number) => void;
   replayRunId: number | null;
-  replay: ReplayInfo | null;
   latestReplayRunId: number | null;
   loaded: boolean;
 }
 
 const WIDE = "(min-width: 1024px)";
+const LOADING: PreviewLoad = { kind: "loading" };
 
 function useWide(): boolean {
   const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
@@ -41,18 +43,29 @@ function useWide(): boolean {
   return wide;
 }
 
-function Link({ href, children }: { href: string; children: string }) {
+function TickerLink({ entry, replayRunId }: { entry: RosterEntry; replayRunId: number | null }) {
+  const { latest, company } = entry;
+  if (latest?.status !== "READY") return <>{company.ticker}</>;
+  const href = withView(`/filings/${String(latest.id)}`, replayRunId);
   return (
     <a
       href={href}
       onClick={(e) => {
         e.preventDefault();
+        e.stopPropagation();
         navigate(href);
       }}
     >
-      {children}
+      {company.ticker}
     </a>
   );
+}
+
+function StatusMarks({ entry }: { entry: RosterEntry }) {
+  const { latest } = entry;
+  if (latest === null) return null;
+  if (latest.status === "READY") return <Marks counts={latest.counts} summary={latest.changes} />;
+  return <span className="marks marks--none">{statusText(latest.status)}</span>;
 }
 
 export function Watchlist({
@@ -61,22 +74,26 @@ export function Watchlist({
   flashIds,
   onFlashEnd,
   replayRunId,
-  replay,
   latestReplayRunId,
   loaded,
 }: WatchlistProps) {
   const wide = useWide();
   const roster = rosterOf(companies, rows);
+  const filed = roster.filter((e) => e.latest !== null);
+  const waiting = roster.filter((e) => e.latest === null);
+  const [lead, ...rest] = filed;
+  const previews = usePreviews(
+    filed.flatMap((e) => (e.latest?.status === "READY" ? [e.latest.id] : [])),
+  );
+  const loadOf = (e: RosterEntry | null): PreviewLoad =>
+    e?.latest?.status === "READY" ? (previews.get(e.latest.id) ?? LOADING) : LOADING;
+
   const [hovered, setHovered] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const inReplay = replayRunId !== null;
-  const filed = roster.filter((e) => e.latest !== null).length;
-
   const byTicker = (t: string | null) => roster.find((e) => e.company.ticker === t) ?? null;
   const shown: RosterEntry | null = wide
-    ? (byTicker(hovered) ?? defaultEntry(roster))
+    ? (byTicker(hovered) ?? defaultEntry(filed))
     : byTicker(expanded);
-  const load = usePreview(shown?.latest?.status === "READY" ? shown.latest.id : null);
 
   const open = (entry: RosterEntry) => {
     const { latest } = entry;
@@ -89,146 +106,163 @@ export function Watchlist({
     setExpanded(expanded === entry.company.ticker ? null : entry.company.ticker);
   };
 
+  const ledeOf = (entry: RosterEntry): string | null => {
+    const { latest } = entry;
+    if (latest === null) return null;
+    if (latest.status !== "READY") {
+      return latest.status === "FAILED"
+        ? (latest.status_reason ?? "FAILED")
+        : `${statusText(latest.status)} · RECEIVED ${etTime(latest.accepted_at)} ET`;
+    }
+    const load = loadOf(entry);
+    if (load.kind !== "ok") return load.kind === "loading" ? "LOADING…" : null;
+    return load.data.preview?.lede ?? latest.changes;
+  };
+
+  // Shared behaviour: hover drives the pane, click opens (wide) or expands (narrow).
+  const handlers = (entry: RosterEntry) => ({
+    tabIndex: 0,
+    onMouseEnter: () => {
+      setHovered(entry.company.ticker);
+    },
+    onMouseLeave: () => {
+      setHovered(null);
+    },
+    onFocus: () => {
+      setHovered(entry.company.ticker);
+    },
+    onClick: () => {
+      open(entry);
+    },
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open(entry);
+      }
+    },
+    onAnimationEnd: () => {
+      if (entry.latest !== null && flashIds.has(entry.latest.id)) onFlashEnd(entry.latest.id);
+    },
+  });
+  const stateClasses = (entry: RosterEntry) => {
+    const { latest } = entry;
+    const ready = latest?.status === "READY";
+    return [
+      latest !== null && flashIds.has(latest.id) ? "is-flash" : "",
+      ready || !wide ? "is-ready" : "",
+      wide && shown?.company.ticker === entry.company.ticker ? "is-shown" : "",
+      !wide && expanded === entry.company.ticker ? "is-expanded" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  };
+  const inlinePreview = (entry: RosterEntry) =>
+    !wide &&
+    expanded === entry.company.ticker && (
+      <PreviewPane entry={entry} load={loadOf(entry)} replayRunId={replayRunId} aside={false} />
+    );
+  const cue = (entry: RosterEntry) =>
+    wide ? (
+      entry.latest?.status === "READY" && <span className="row__open">REDLINE →</span>
+    ) : (
+      <span className="row__open">{expanded === entry.company.ticker ? "CLOSE" : "PREVIEW"}</span>
+    );
+
   return (
     <div className="watch">
-      <section className="feed" data-shot="feed" role="table" aria-label="Watched companies">
-        {loaded && inReplay && replay !== null && (
-          <p className="feed__note">
-            REPLAY OF THE 10-Ks ACCEPTED ON {replay.replay_date}, AT {String(replay.speed)}× · NOT
-            LIVE DATA · <Link href="/">← LIVE FEED</Link>
-          </p>
-        )}
-        {loaded && !inReplay && filed === 0 && (
-          <p className="feed__note">
+      <section className="feed" data-shot="feed" aria-label="Watched companies">
+        {!loaded ? (
+          <p className="feed__empty">LOADING…</p>
+        ) : lead === undefined ? (
+          <p className="feed__empty">
             NO 10-K FROM THE {String(roster.length)} WATCHED COMPANIES YET · POLLING EDGAR EVERY 15
             MIN
-            {latestReplayRunId !== null && (
+            {replayRunId === null && latestReplayRunId !== null && (
               <>
                 {" · "}
-                <Link href={`/?replay=${String(latestReplayRunId)}`}>
+                <a
+                  href={`/?replay=${String(latestReplayRunId)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(`/?replay=${String(latestReplayRunId)}`);
+                  }}
+                >
                   WATCH THE 2026-02-25 REPLAY →
-                </Link>
+                </a>
               </>
             )}
           </p>
-        )}
-        <div className="row row--head" role="row">
-          <span className="row__ticker" role="columnheader">
-            TICKER
-          </span>
-          <span className="row__company" role="columnheader">
-            COMPANY
-          </span>
-          <span className="row__date" role="columnheader">
-            LATEST 10-K
-          </span>
-          <span className="row__status" role="columnheader">
-            STATUS
-          </span>
-          <span className="row__changes" role="columnheader">
-            CHANGES VS PRIOR 10-K
-          </span>
-          <span className="row__open" role="columnheader" />
-        </div>
-        {!loaded ? (
-          <p className="feed__empty">LOADING…</p>
         ) : (
-          roster.map((entry) => {
-            const { company, latest } = entry;
-            const ready = latest?.status === "READY";
-            const href =
-              latest === null ? null : withView(`/filings/${String(latest.id)}`, replayRunId);
-            const flash = latest !== null && flashIds.has(latest.id);
-            const isExpanded = !wide && expanded === company.ticker;
-            const isShown = wide && shown?.company.ticker === company.ticker;
-            const changes =
-              latest === null
-                ? ""
-                : latest.status === "FAILED"
-                  ? (latest.status_reason ?? "FAILED")
-                  : ready
-                    ? (latest.changes ?? "—")
-                    : "";
-            return (
-              <div key={company.ticker} className="entry">
-                <div
-                  className={[
-                    "row",
-                    flash ? "row--flash" : "",
-                    ready || !wide ? "row--ready" : "",
-                    isShown ? "row--shown" : "",
-                    isExpanded ? "row--expanded" : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                  data-status={latest?.status ?? "NONE"}
-                  role="row"
-                  tabIndex={0}
-                  onMouseEnter={() => {
-                    setHovered(company.ticker);
-                  }}
-                  onMouseLeave={() => {
-                    setHovered(null);
-                  }}
-                  onFocus={() => {
-                    setHovered(company.ticker);
-                  }}
-                  onClick={() => {
-                    open(entry);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      open(entry);
-                    }
-                  }}
-                  onAnimationEnd={() => {
-                    if (flash) onFlashEnd(latest.id);
-                  }}
-                >
-                  <span className="row__ticker" role="cell">
-                    {ready && href !== null ? (
-                      <a
-                        href={href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          navigate(href);
-                        }}
-                      >
-                        {company.ticker}
-                      </a>
-                    ) : (
-                      company.ticker
-                    )}
-                  </span>
-                  <span className="row__company" role="cell">
-                    {company.name}
-                  </span>
-                  <span className="row__date" role="cell">
-                    {latest === null ? "—" : etDate(latest.accepted_at)}
-                  </span>
-                  <span className="row__status" role="cell">
-                    {latest === null ? "NO 10-K YET" : statusText(latest.status)}
-                  </span>
-                  <span className="row__changes" role="cell">
-                    {changes}
-                  </span>
-                  <span className="row__open" role="cell">
-                    {ready && wide && "REDLINE →"}
-                    {!wide && latest !== null && (isExpanded ? "CLOSE" : "PREVIEW")}
-                  </span>
-                </div>
-                {isExpanded && (
-                  <PreviewPane entry={entry} load={load} replayRunId={replayRunId} aside={false} />
-                )}
+          <>
+            <article
+              className={`lead ${stateClasses(lead)}`}
+              data-status={lead.latest?.status}
+              {...handlers(lead)}
+            >
+              <p className="lead__kicker">
+                LATEST · FILED {etDate(lead.latest?.accepted_at ?? "")}{" "}
+                {etTime(lead.latest?.accepted_at ?? "")} ET
+              </p>
+              <div className="lead__head">
+                <h2 className="lead__name">{lead.company.name}</h2>
+                <span className="lead__ticker">
+                  <TickerLink entry={lead} replayRunId={replayRunId} />
+                </span>
+                <span className="lead__marks">
+                  <StatusMarks entry={lead} />
+                </span>
+                {cue(lead)}
               </div>
-            );
-          })
+              <p className="lead__lede">{ledeOf(lead)}</p>
+            </article>
+            {inlinePreview(lead)}
+            {rest.map((entry) => (
+              <div key={entry.company.ticker} className="entry">
+                <article
+                  className={`row ${stateClasses(entry)}`}
+                  data-status={entry.latest?.status}
+                  {...handlers(entry)}
+                >
+                  <span className="row__ticker">
+                    <TickerLink entry={entry} replayRunId={replayRunId} />
+                  </span>
+                  <span className="row__body">
+                    <span className="row__name">{entry.company.name}</span>
+                    <span className="row__lede">{ledeOf(entry)}</span>
+                  </span>
+                  <span className="row__marks">
+                    <StatusMarks entry={entry} />
+                  </span>
+                  {cue(entry)}
+                </article>
+                {inlinePreview(entry)}
+              </div>
+            ))}
+          </>
+        )}
+        {loaded && waiting.length > 0 && (
+          <section className="waiting" aria-label="Companies with no 10-K in this view">
+            <h3 className="waiting__head">
+              WATCHING · {String(waiting.length)} WITH NO 10-K IN THIS VIEW
+            </h3>
+            <ul className="waiting__grid">
+              {waiting.map(({ company }) => (
+                <li key={company.ticker} className="waiting__item">
+                  <span className="waiting__ticker">{company.ticker}</span>
+                  <span className="waiting__due">
+                    {company.last_10k_at === null
+                      ? "NO 10-K ON FILE"
+                      : `DUE ~${dueMonth(company.last_10k_at)}`}
+                  </span>
+                  <span className="waiting__name">{company.name}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </section>
       {wide && loaded && shown !== null && (
-        <PreviewPane entry={shown} load={load} replayRunId={replayRunId} aside />
+        <PreviewPane entry={shown} load={loadOf(shown)} replayRunId={replayRunId} aside />
       )}
     </div>
   );

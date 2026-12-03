@@ -3,7 +3,7 @@
 import { Redline } from "./components/Redline";
 import { StatusBar } from "./components/StatusBar";
 import { Watchlist } from "./components/Watchlist";
-import { etDate, etTime } from "./lib/format";
+import { etDate, etDateline, etTime } from "./lib/format";
 import { useRoute } from "./lib/router";
 import { useFeed } from "./lib/useFeed";
 import { useFiling } from "./lib/useFiling";
@@ -25,6 +25,7 @@ export function App() {
         activeRunId={state.activeRunId}
         error={state.error}
         formatTime={etTime}
+        dateline={etDateline(new Date())}
       />
       {route.filingId !== null ? (
         <FilingView id={route.filingId} replayRunId={route.replayRunId} />
@@ -35,7 +36,6 @@ export function App() {
           flashIds={state.flashIds}
           onFlashEnd={flashDone}
           replayRunId={route.replayRunId}
-          replay={state.replay}
           latestReplayRunId={state.latestReplayRunId}
           loaded={state.loaded}
         />

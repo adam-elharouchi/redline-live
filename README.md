@@ -46,7 +46,7 @@ Everything runs in one Render free web service: gunicorn with one gthread worker
   - [ADR-0005](docs/adr/0005-sse-delivery.md): Server-Sent Events with Last-Event-ID resume, fed by polling the events table
   - [ADR-0006](docs/adr/0006-edgar-detection.md): detect filings with per-company submissions JSON; fail over to the latest-filings feed
   - [ADR-0007](docs/adr/0007-tuesday-scope-cut.md): Tuesday scope cut, which parts of the approved design shipped
-  - [ADR-0008](docs/adr/0008-watchlist-view.md): the default view is the watchlist with a hover preview, not a bare event feed
+  - [ADR-0008](docs/adr/0008-watchlist-view.md): the default view is the watchlist set as a printed wire page, with a hover preview
 - [docs/severity.md](docs/severity.md): the exact tagging rules with real examples · [docs/tasks.md](docs/tasks.md): the session log with what was verified when.
 
 ## Commands

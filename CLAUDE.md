@@ -214,18 +214,18 @@ CI runs on every push: ruff, pytest (Postgres service container), `python -m red
 ```
 
 ### Layout
-- **Watchlist (default view, ADR-0008):** a full-width table with one row per watched company. Columns: `TICKER` · `COMPANY` · `LATEST 10-K` · `STATUS` · `CHANGES VS PRIOR 10-K`. Every row is mono, about 32 px high, with hairline rules between rows. Companies that have filed come first (newest first); the rest read `NO 10-K YET`.
-  - STATUS moves through `RECEIVED → PARSING → DIFFING → READY` (or `FAILED`), updating in place.
-  - A new filing flashes its company's row once, 600 ms `--paper` → `#efe7d2`. No sliding.
-  - ≥ 1024 px: a preview pane beside the list (sticky). Hovering a row shows what changed in its latest 10-K: the filing line, the counts, then up to 6 `NEW RISK` / `REMOVED` / `STRENGTHENED` / `SOFTENED` lines in the marks' colours, and `OPEN THE FULL REDLINE →`. Clicking a READY row opens the redline.
-  - Narrower: tapping a row opens the same preview under it.
-- **Status bar (top):** `● LIVE` (accent dot), last poll time, and the watchlist count. During replay it reads `REPLAY · 60× · 2026-02-26` in place of `● LIVE`.
+- **Watchlist (default view, ADR-0008):** a printed wire page. The newest filing in the view leads: `LATEST · FILED <date> <time> ET`, the company name in Source Serif 4 at `--text-lg`, its counts set as the redline's marks (`1 ADDED` double-underlined blue, `3 REMOVED` struck red, `3 STRENGTHENED` with the ochre bar), and a one-line rule-based lede in italic serif (`Added: … · Removed: … · Strengthened: "may" → "can"`). The other filings follow as rows (ticker · name and lede · marks), newest first; companies with nothing filed sit in a three-column `WATCHING` block (`GS · DUE ~FEB`). Data stays mono; the filing's own words are serif.
+  - STATUS moves through `RECEIVED → PARSING → DIFFING → READY` (or `FAILED`), updating in place as the row's lede.
+  - A new filing flashes its lead or row once, 600 ms `--paper` → `#efe7d2`. No sliding.
+  - ≥ 1024 px: the preview pane beside the list, on `#efe7d2` with a 3 px `--accent` rule, sticky. Hovering a filing shows the marked galley: the changed sentences with their strike / double-underline marks and the reviewer's note under each, then `READ THE FULL REDLINE →`. Clicking a READY filing opens the redline.
+  - Narrower: tapping a filing opens the same galley under it.
+- **Masthead (top):** `Redline` in Source Serif 4 at `--text-xl` with `● LIVE` beside it (or `REPLAY · 60× · 2026-02-26`, or `RECONNECTING…`), a 2 px ink rule, then the dateline under a 1 px rule: `THURSDAY, 3 DECEMBER 2026 · LAST POLL 14:45 ET` left, `ITEM 1A, 10-K VS PRIOR 10-K · 12 COMPANIES WATCHED` right.
 - **Redline view:**
   - A filing text column of 68ch max in Source Serif 4 on the left, with margin notes in a 200 px right gutter.
   - Margin notes are mono `--text-xs`, for example `NEW RISK`, `REMOVED`, `SOFTENED: "could" → "may"`.
   - Header line: `NVDA · 10-K · FILED 2026-02-25 · vs 10-K 2025-02-26`.
   - A summary strip lists counts by severity; clicking a count filters to those paragraphs.
-- **Mobile:** the watchlist drops STATUS · CHANGES into a second line per row. The redline moves margin notes inline, above each paragraph.
+- **Mobile:** the watchlist's marks drop under the lede; the WATCHING block is one column. The redline moves margin notes inline, above each paragraph.
 
 ### Copy voice
 Wire-service terse. Examples: `6 ADDED · 2 REMOVED · 11 SOFTENED`, `NO MATERIAL CHANGES`, `PARSE FAILED: ITEM 1A NOT FOUND`. No exclamation marks or marketing copy.

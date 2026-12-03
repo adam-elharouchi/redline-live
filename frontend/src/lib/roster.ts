@@ -22,7 +22,7 @@ export function rosterOf(companies: Company[], rows: FeedRow[]): RosterEntry[] {
   for (const r of latest.values()) {
     if (!known.has(r.ticker)) {
       known.add(r.ticker);
-      extra.push({ ticker: r.ticker, name: r.company });
+      extra.push({ ticker: r.ticker, name: r.company, last_10k_at: null });
     }
   }
   const entries = [...companies, ...extra].map((c) => ({

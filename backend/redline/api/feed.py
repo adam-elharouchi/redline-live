@@ -72,7 +72,17 @@ def feed_snapshot(conn: psycopg.Connection, replay_run_id: int | None) -> dict[s
         rows = conn.execute(FEED_SQL.format(view=where), (*params, FEED_LIMIT)).fetchall()
         # Status bar (CLAUDE.md layout): watchlist count, last completed poll, and the
         # §10.5 replay control: the RUNNING run a live viewer can join.
-        companies = conn.execute("SELECT ticker, name FROM companies ORDER BY ticker").fetchall()
+        # Each company's newest 10-K on file in any status (its BASELINE too), live rows
+        # only: the watchlist's WATCHING block says when the next one is roughly due.
+        companies = conn.execute(
+            """
+            SELECT c.ticker, c.name,
+                   (SELECT max(f.accepted_at) FROM filings f
+                    WHERE f.company_id = c.id AND f.form = '10-K'
+                      AND f.replay_run_id IS NULL) AS last_10k_at
+            FROM companies c ORDER BY c.ticker
+            """
+        ).fetchall()
         tickers = [r["ticker"] for r in companies]
         # The empty live feed points first-time visitors at the latest finished replay.
         latest = conn.execute(
@@ -98,7 +108,14 @@ def feed_snapshot(conn: psycopg.Connection, replay_run_id: int | None) -> dict[s
         "watchlist": len(tickers),
         "tickers": tickers,
         # The watchlist view lists every company, filed or not (ADR-0008).
-        "companies": [{"ticker": r["ticker"], "name": r["name"]} for r in companies],
+        "companies": [
+            {
+                "ticker": r["ticker"],
+                "name": r["name"],
+                "last_10k_at": r["last_10k_at"].isoformat() if r["last_10k_at"] else None,
+            }
+            for r in companies
+        ],
         "last_poll_at": poll["t"].isoformat() if poll and poll["t"] else None,
         "active_run_id": int(active["id"]) if active else None,
         "latest_replay_run_id": int(latest["id"]) if latest else None,

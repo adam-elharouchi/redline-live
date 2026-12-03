@@ -72,6 +72,8 @@ export interface Redline {
 export interface Company {
   ticker: string;
   name: string;
+  /** The newest 10-K on file in the live view (any status): when the next is roughly due. */
+  last_10k_at: string | null;
 }
 
 /** One line of the hover preview (GET /api/filings/<id>/preview, api/preview.py). */
@@ -80,11 +82,15 @@ export interface PreviewItem {
   heading: string;
   /** An excerpt for a block, the `"may" → "could"` change for a paragraph, or null. */
   text: string | null;
+  /** The marked sentence around the change: the galley the pane shows. */
+  spans: Span[];
 }
 
 export interface Preview {
   items: PreviewItem[];
   more: number;
+  /** One rule-based line from the headings: `Added: tariffs · Removed: climate change`. */
+  lede: string | null;
 }
 
 export interface PreviewResponse {
