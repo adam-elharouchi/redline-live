@@ -59,7 +59,8 @@
 }
 .row {
   display: grid;
-  grid-template-columns: 7ch minmax(0, 1fr) 12ch 12ch minmax(0, 32ch) 9ch;
+  /* COMPANY never collapses: it and CHANGES share what the fixed columns leave. */
+  grid-template-columns: 7ch minmax(14ch, 1fr) 12ch 12ch minmax(0, 1.5fr) 9ch;
   column-gap: var(--s-4);
   align-items: center;
   min-height: 32px;
@@ -252,12 +253,6 @@
   background: #faf7f0;
 }
 
-/* Tablet: no pane; COMPANY and CHANGES share the width. */
-@media (max-width: 1023px) {
-  .row {
-    grid-template-columns: 7ch minmax(12ch, 1fr) 12ch 12ch minmax(0, 1.5fr) 8ch;
-  }
-}
 /* Mobile: STATUS · CHANGES drop to a second line. */
 @media (max-width: 767px) {
   .bar {
